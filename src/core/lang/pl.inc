@@ -32,6 +32,7 @@
 {"manual_note", "Ta aplikacja została wgrana do czytnika bez Marketu. Instalacja zastąpi ją wersją %s."},
 {"detail", "Aplikacja"},
 {"version", "Wersja %s"},
+{"languages", "Języki: %s"},
 {"install", "Zainstaluj"},
 {"update", "Aktualizuj"},
 {"reinstall", "Przeinstaluj"},

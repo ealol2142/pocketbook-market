@@ -32,6 +32,12 @@ body:
       label: Models you tried it on
       placeholder: PB634, PB700
   - type: input
+    id: languages
+    attributes:
+      label: Languages of the application
+      description: Two-letter codes, shown in the market.
+      placeholder: en, de, sk
+  - type: input
     id: icon
     attributes:
       label: Link to the icon

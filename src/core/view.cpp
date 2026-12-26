@@ -74,6 +74,26 @@ std::string categoryName(const std::string& category) {
     return key == name ? category : name;
 }
 
+std::string languageNames(const std::vector<std::string>& codes, const std::string& current, size_t max) {
+    static const struct {
+        const char *code, *name;
+    } NAMES[] = {{"en", "English"},    {"sk", "Slovenčina"}, {"cs", "Čeština"},    {"de", "Deutsch"},  {"pl", "Polski"},
+                 {"fr", "Français"},   {"es", "Español"},    {"it", "Italiano"},   {"uk", "Українська"}, {"ru", "Русский"},
+                 {"hu", "Magyar"},     {"nl", "Nederlands"}, {"pt", "Português"},  {"ro", "Română"},   {"sl", "Slovenščina"},
+                 {"hr", "Hrvatski"},   {"da", "Dansk"},      {"sv", "Svenska"},    {"no", "Norsk"},    {"fi", "Suomi"},
+                 {"tr", "Türkçe"}};
+    auto has = [&codes](const std::string& c) { return std::find(codes.begin(), codes.end(), c) != codes.end(); };
+    std::vector<std::string> names;
+    for (const auto& n : NAMES)
+        if (has(n.code)) names.insert(n.code == current ? names.begin() : names.end(), n.name);
+    if (names.size() > max) names.resize(max);
+    std::string out;
+    for (const std::string& n : names) out += (out.empty() ? "" : ", ") + n;
+    const size_t more = codes.size() - names.size();  // also those without a name here
+    if (more) out += (out.empty() ? "+" : " +") + std::to_string(more);
+    return out;
+}
+
 std::string fitText(const Compatibility& c) {
     if (c.fit == Fit::Tested) return T("fit_tested");
     if (c.fit == Fit::Likely) return T("fit_likely");

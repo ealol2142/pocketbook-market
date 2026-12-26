@@ -32,6 +32,7 @@
 {"manual_note", "Cette appli a été copiée sur la liseuse sans le Market. L'installation la remplace par la version %s."},
 {"detail", "Appli"},
 {"version", "Version %s"},
+{"languages", "Langues : %s"},
 {"install", "Installer"},
 {"update", "Mettre à jour"},
 {"reinstall", "Réinstaller"},

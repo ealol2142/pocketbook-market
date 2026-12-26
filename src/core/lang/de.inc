@@ -32,6 +32,7 @@
 {"manual_note", "Diese App wurde ohne den Market auf den Reader kopiert. Die Installation ersetzt sie durch Version %s."},
 {"detail", "App"},
 {"version", "Version %s"},
+{"languages", "Sprachen: %s"},
 {"install", "Installieren"},
 {"update", "Aktualisieren"},
 {"reinstall", "Neu installieren"},

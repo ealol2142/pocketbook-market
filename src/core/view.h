@@ -41,6 +41,9 @@ std::string catalogDate(long long serial);
 std::string catalogName(const Catalog& c);
 std::string sizeText(long long bytes);  // "850 kB", "12,3 MB"
 std::string categoryName(const std::string& category);
+// The languages of an application by their own names, "Slovenčina, English, Deutsch +12": the current one first, then
+// those of the market, at most max of them. "" when they are not known.
+std::string languageNames(const std::vector<std::string>& codes, const std::string& current, size_t max);
 // "Tested on your model", "It should work", "Needs firmware 6.10 …"
 std::string fitText(const Compatibility& c);
 // Whether the lists offer the application: it runs on this reader, or it is already there.

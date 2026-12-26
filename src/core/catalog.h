@@ -50,6 +50,7 @@ struct App {
     std::string main;                 // installed file by which the application is recognised
     std::vector<std::string> data;    // its settings, deleted only when the user asks for it
     std::vector<std::string> tested;  // models it was tried on, "634"
+    std::vector<std::string> languages;  // of its texts, "sk"; empty = not known
     std::vector<MenuItem> menu;
     std::vector<Build> builds;
     std::vector<Shot> shots;

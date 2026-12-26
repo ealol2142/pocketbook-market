@@ -39,6 +39,7 @@
  "Táto appka bola do čítačky nahraná bez marketu. Inštalácia ju nahradí verziou %s."},
 {"detail", "App", "Aplikace", "Appka"},
 {"version", "Version %s", "Verze %s", "Verzia %s"},
+{"languages", "Languages: %s", "Jazyky: %s", "Jazyky: %s"},
 {"install", "Install", "Instalovat", "Inštalovať"},
 {"update", "Update", "Aktualizovat", "Aktualizovať"},
 {"reinstall", "Reinstall", "Přeinstalovat", "Preinštalovať"},

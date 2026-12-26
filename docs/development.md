@@ -14,6 +14,7 @@ icon can be added before signing.
    (`tools/make_app_icons.py`). Pictures of the application are optional: `catalog/shots/<id>-1.png` to `-9.png`, upright
    and at most 2000 points. The next step makes the `.mkp` files from them. Only applications with a licence that allows
    distribution belong in the catalogue. In `tested` name only models on which somebody has really run the application.
+   `languages` are the two-letter codes of the languages its texts are in, looked up in its source or package.
 2. `cmake -B build && cmake --build build && python tools/build_catalog.py` downloads the packages, fills in their sizes
    and SHA-256 and checks them with the same code as on the reader.
    Fields of a build: `to` is the folder the package belongs in, `from` picks only one folder (with `/` at the end) or one

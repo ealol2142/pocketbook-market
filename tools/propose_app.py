@@ -275,6 +275,7 @@ def prepare(form, notes):
         "author": about["owner"]["login"], "source": "https://github.com/" + repo, "name": {"en": title}, "summary": {"en": summary},
         "description": {"en": re.sub(r"\s+", " ", form.get("Longer description in English", "") or summary + ".").strip()[:400]},
         "main": main, "tested": sorted(set(re.findall(r"(?<!\d)\d{3,4}(?:K3|-\d)?(?!\d)", form.get("Models you tried it on", ""), re.I)))[:20],
+        "languages": sorted(set(re.findall(r"\b[a-z]{2}\b", form.get("Languages of the application", "").lower()))) or ["en"],
         "menu": [{"id": "U_" + re.sub(r"\W", "_", app_id), "path": main, "title": {"en": title}}], "builds": builds,
     }
     with open(os.path.join(root, "catalog", "apps", app_id + ".json"), "w", encoding="utf-8", newline="\n") as f:
@@ -283,6 +284,7 @@ def prepare(form, notes):
     notes += icon_notes
     if any("max_firmware" in b for b in builds):
         notes.append("- Only up to firmware 6.10: newer ones start the program only from a script with `glibc.rtld.execstack=2`.")
+    notes.append("- Languages: " + ", ".join(app["languages"]))
     if not app["tested"]:
         notes.append("- No reader it was tried on is given.")
     return app_id

@@ -1,11 +1,11 @@
 {
-  "version": "0.5.8",
-  "sk": "V kategórii Hry sú odkazy na webové hry pre e-ink, otvoria sa v prehliadači čítačky.",
-  "cs": "V kategorii Hry jsou odkazy na webové hry pro e-ink, otevřou se v prohlížeči čtečky.",
-  "en": "The category Games has links to web games made for e-ink, they open in the browser of the reader.",
-  "de": "Die Kategorie Spiele hat Links zu Webspielen für E-Ink, sie öffnen sich im Browser des Readers.",
-  "pl": "W kategorii Gry są odnośniki do gier internetowych dla e-ink, otwierają się w przeglądarce czytnika.",
-  "fr": "La catégorie Jeux propose des liens vers des jeux Web pour l’encre électronique, ouverts dans le navigateur de la liseuse.",
-  "es": "La categoría Juegos tiene enlaces a juegos web para tinta electrónica, se abren en el navegador del lector.",
-  "it": "La categoria Giochi ha link a giochi web per e-ink, che si aprono nel browser del lettore."
+  "version": "0.5.9",
+  "sk": "Pri každej appke vidno, v akých jazykoch je.",
+  "cs": "U každé aplikace je vidět, v jakých jazycích je.",
+  "en": "Each application shows the languages it is available in.",
+  "de": "Bei jeder App steht, in welchen Sprachen es sie gibt.",
+  "pl": "Przy każdej aplikacji widać, w jakich językach jest dostępna.",
+  "fr": "Chaque application indique les langues dans lesquelles elle est disponible.",
+  "es": "Cada aplicación muestra los idiomas en los que está disponible.",
+  "it": "Ogni applicazione mostra le lingue in cui è disponibile."
 }

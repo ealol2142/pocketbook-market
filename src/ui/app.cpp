@@ -642,7 +642,9 @@ void Ui::drawDetail() {
     left = margin_;
     w = width_ - 2 * margin_;
     y = std::max(y, headerH_ + margin_ + side + margin_ / 2);
-    text(rowFont, BLACK, fitText(c), margin_ / 2);
+    const std::string languages = languageNames(app->languages, lang_, 8);
+    text(rowFont, BLACK, fitText(c), languages.empty() ? margin_ / 2 : margin_ / 4);
+    if (!languages.empty()) text(subFont, DGRAY, Tf("languages", languages.c_str()), margin_ / 2);
     FillArea(margin_, y, w, 1, LGRAY);
     y += margin_ / 2;
     if (state == State::Changed) text(subFont, BLACK, Tf("changed_note", app->version.c_str()), margin_ / 2);

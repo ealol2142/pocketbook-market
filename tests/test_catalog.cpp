@@ -43,6 +43,22 @@ TEST(catalog_reads_an_app) {
     CHECK_EQ(mk::pick(a->name, "cs"), "App");
 }
 
+TEST(languages_of_an_app) {
+    auto shown = [](const std::string& field, const char* lang, size_t max) {
+        mk::Catalog c;
+        std::string err;
+        CHECK(mk::parseCatalog(catalog(app("notes", field)), c, err));
+        return mk::languageNames(c.find("notes")->languages, lang, max);
+    };
+    const std::string some = R"("languages":["de","en","ka","sk"],)";
+    CHECK_EQ(shown(some, "sk", 8), "Slovenčina, English, Deutsch +1");
+    CHECK_EQ(shown(some, "de", 2), "Deutsch, English +2");
+    CHECK_EQ(shown(some, "it", 8), "English, Slovenčina, Deutsch +1");
+    CHECK_EQ(shown(R"("languages":["ka"],)", "sk", 8), "+1");
+    CHECK_EQ(shown("", "sk", 8), "");
+    CHECK_EQ(shown(R"("languages":"en",)", "sk", 8), "");  // a wrong one refuses nothing
+}
+
 TEST(catalog_refuses_bad_entries) {
     CHECK(!parses(""));
     CHECK(!parses("[]"));

@@ -114,6 +114,7 @@ bool readApp(const cJSON* j, App& a, std::string& err) {
     else if (!installablePath(a.main, a.id)) err = "main";
     else if (!strings(j, "data", a.data) || !strings(j, "tested", a.tested)) err = "data";
     if (!err.empty()) return false;
+    if (!strings(j, "languages", a.languages)) a.languages.clear();  // only shown, never a reason to refuse
     for (const std::string& d : a.data)
         if (!removableData(d)) {
             err = "data";
