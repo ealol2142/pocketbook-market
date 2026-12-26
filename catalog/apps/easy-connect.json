@@ -31,6 +31,9 @@
   },
   "main": "applications/EasyConnect.app",
   "tested": [],
+  "languages": [
+    "en"
+  ],
   "menu": [
     {
       "id": "U_EasyConnect",

@@ -36,6 +36,10 @@
   "tested": [
     "970"
   ],
+  "languages": [
+    "en",
+    "ru"
+  ],
   "menu": [
     {
       "id": "U_InkRSS",

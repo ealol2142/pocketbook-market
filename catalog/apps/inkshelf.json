@@ -30,6 +30,9 @@
   },
   "main": "applications/inkshelf.app",
   "tested": [],
+  "languages": [
+    "en"
+  ],
   "menu": [
     {
       "id": "U_inkshelf",

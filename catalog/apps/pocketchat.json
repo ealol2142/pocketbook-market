@@ -31,6 +31,9 @@
   },
   "main": "applications/PocketChat.app",
   "tested": [],
+  "languages": [
+    "en"
+  ],
   "menu": [
     {
       "id": "U_PocketChat",

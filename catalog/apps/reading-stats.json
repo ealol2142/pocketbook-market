@@ -41,6 +41,10 @@
     "system/config/reading-stats-journal.tsv"
   ],
   "tested": [],
+  "languages": [
+    "en",
+    "fr"
+  ],
   "menu": [
     {
       "id": "U_ReadingStats",

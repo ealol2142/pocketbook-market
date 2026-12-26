@@ -30,6 +30,9 @@
   },
   "main": "applications/pocketbeam.app",
   "tested": [],
+  "languages": [
+    "en"
+  ],
   "menu": [
     {
       "id": "U_pocketbeam",

@@ -32,6 +32,9 @@
   "tested": [
     "1030"
   ],
+  "languages": [
+    "en"
+  ],
   "menu": [
     {
       "id": "U_InkCanvas",

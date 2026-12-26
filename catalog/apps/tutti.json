@@ -33,6 +33,9 @@
   "tested": [
     "700"
   ],
+  "languages": [
+    "de"
+  ],
   "menu": [
     {
       "id": "U_tutti",

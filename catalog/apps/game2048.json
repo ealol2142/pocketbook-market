@@ -30,6 +30,9 @@
   },
   "main": "applications/game2048.app",
   "tested": [],
+  "languages": [
+    "en"
+  ],
   "menu": [
     {
       "id": "U_game2048",

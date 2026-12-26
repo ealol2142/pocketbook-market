@@ -32,6 +32,9 @@
   "tested": [
     "970"
   ],
+  "languages": [
+    "ru"
+  ],
   "menu": [
     {
       "id": "U_InkToday",

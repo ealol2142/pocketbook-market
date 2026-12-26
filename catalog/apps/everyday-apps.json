@@ -39,6 +39,9 @@
   "tested": [
     "634"
   ],
+  "languages": [
+    "en"
+  ],
   "menu": [
     {
       "id": "U_Search",

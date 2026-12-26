@@ -30,6 +30,9 @@
   },
   "main": "applications/opds-client.app",
   "tested": [],
+  "languages": [
+    "en"
+  ],
   "menu": [
     {
       "id": "U_opds_client",

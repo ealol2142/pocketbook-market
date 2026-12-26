@@ -31,6 +31,9 @@
   },
   "main": "applications/hassframe.app",
   "tested": [],
+  "languages": [
+    "de"
+  ],
   "menu": [
     {
       "id": "U_hassframe",

@@ -31,6 +31,9 @@
   },
   "main": "applications/inkstation.app",
   "tested": [],
+  "languages": [
+    "en"
+  ],
   "menu": [
     {
       "id": "U_inkstation",

@@ -1,6 +1,6 @@
 {
   "id": "brogue",
-  "version": "0.3.9",
+  "version": "0.3.10",
   "category": "games",
   "license": "AGPL-3.0",
   "author": "Brian Walker, Brogue CE, misko903",
@@ -32,6 +32,14 @@
   "tested": [
     "634"
   ],
+  "languages": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "sk"
+  ],
   "menu": [
     {
       "id": "U_brogue",
@@ -44,13 +52,13 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.9/brogue-pocketbook.zip",
+      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.10/brogue-pocketbook.zip",
       "kind": "zip",
       "to": ""
     },
     {
       "platform": "rk3566",
-      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.9/brogue-pocketbook.zip",
+      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.10/brogue-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }
@@ -59,15 +67,5 @@
     "system/brogue",
     "system/brogue-test",
     "system/brogue.log"
-  ],
-  "news": {
-    "sk": "Dlhšie kroky, napríklad prieskum a odpočinok, by mali byť rýchlejšie. Čítačka počas nich nezaspáva.",
-    "cs": "Delší kroky, například průzkum a odpočinek, by měly být rychlejší. Čtečka při nich neusíná.",
-    "en": "Longer steps, such as exploring and resting, should be faster. The reader no longer dozes off during them.",
-    "de": "Längere Schritte wie Erkunden und Ausruhen sollten schneller sein. Der Reader schläft dabei nicht mehr ein.",
-    "pl": "Dłuższe kroki, takie jak zwiedzanie i odpoczynek, powinny być szybsze. Czytnik już przy nich nie zasypia.",
-    "fr": "Les étapes longues, comme l’exploration et le repos, devraient être plus rapides. La liseuse ne s’endort plus pendant ce temps.",
-    "es": "Los pasos largos, como explorar y descansar, deberían ser más rápidos. El lector ya no se duerme durante ellos.",
-    "it": "I passi lunghi, come esplorare e riposare, dovrebbero essere più veloci. Il lettore non si addormenta più nel frattempo."
-  }
+  ]
 }

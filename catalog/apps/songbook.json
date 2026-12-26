@@ -32,6 +32,9 @@
   "tested": [
     "740"
   ],
+  "languages": [
+    "en"
+  ],
   "menu": [
     {
       "id": "U_songbook",

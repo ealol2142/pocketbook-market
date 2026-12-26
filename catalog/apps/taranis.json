@@ -31,6 +31,20 @@
   },
   "main": "applications/taranis.app",
   "tested": [],
+  "languages": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hu",
+    "it",
+    "nl",
+    "pl",
+    "ru",
+    "sk",
+    "uk"
+  ],
   "menu": [
     {
       "id": "U_Taranis",

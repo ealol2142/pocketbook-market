@@ -33,6 +33,14 @@
     "system/storyback"
   ],
   "tested": [],
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "pl"
+  ],
   "menu": [
     {
       "id": "U_StoryBack",

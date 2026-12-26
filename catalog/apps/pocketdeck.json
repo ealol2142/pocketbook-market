@@ -36,6 +36,28 @@
   "tested": [
     "634"
   ],
+  "languages": [
+    "cs",
+    "da",
+    "de",
+    "en",
+    "es",
+    "fi",
+    "fr",
+    "hr",
+    "it",
+    "nl",
+    "no",
+    "pl",
+    "pt",
+    "ro",
+    "ru",
+    "sk",
+    "sl",
+    "sv",
+    "tr",
+    "uk"
+  ],
   "menu": [
     {
       "id": "U_pocketdeck",
