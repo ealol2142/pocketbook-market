@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612262116,
+ "serial": 202612262122,
  "version": "2026.12.10",
  "apps": [
   {
@@ -1251,7 +1251,8 @@
    },
    "main": "applications/market/market",
    "tested": [
-    "634"
+    "634",
+    "635"
    ],
    "languages": [
     "cs",

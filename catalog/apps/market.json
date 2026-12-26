@@ -30,7 +30,8 @@
   },
   "main": "applications/market/market",
   "tested": [
-    "634"
+    "634",
+    "635"
   ],
   "languages": [
     "cs",
