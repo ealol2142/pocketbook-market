@@ -33,10 +33,11 @@ For firmware 6.x. Browse, install, update and remove apps right on the reader, w
    that name: let the computer merge the two, so that `market.app` ends up directly in `applications`.
 3. Disconnect the reader and open PB Community Market among the applications. Its name and icon may appear only after a restart.
 
-There is one package for all readers; the market finds out by itself which processor yours has. On **InkPad One, Verta
-and PocketBook Q** (the RK3566 chip) nobody has tried it yet and only a few apps exist for these models.
+There is one package for all readers; the market finds out by itself which processor yours has. **InkPad One, Verta
+and PocketBook Q** have the RK3566 chip and only a few apps exist for them. A user confirmed that the market works on the
+Verta; on the other two nobody has tried it yet.
 
-The market itself has so far been tried only on the PB634 (Verse Pro). Does it work on yours, or does something fail?
+The market itself has so far been tried on the PB634 (Verse Pro) and the PB635 (Verta). Does it work on yours, or does something fail?
 Tap More, About the application, Feedback and scan the code with your phone, or [write here](https://github.com/misko903/pocketbook-market/issues/new/choose).
 
 ## Add your application
@@ -141,10 +142,11 @@ odstránite priamo v čítačke, bez počítača.
    nechajte ich zlúčiť, aby bol `market.app` priamo v `applications`.
 3. Čítačku odpojte a PB Community Market otvorte medzi aplikáciami. Názov a ikona sa môžu ukázať až po reštarte.
 
-Balík je jeden pre všetky čítačky, market si sám zistí, aký procesor máte. Na **InkPad One, Verte a PocketBook Q**
-(čip RK3566) ho zatiaľ nikto neskúšal a pre tieto modely je len málo appiek.
+Balík je jeden pre všetky čítačky, market si sám zistí, aký procesor máte. **InkPad One, Verta a PocketBook Q**
+majú čip RK3566 a appiek je pre ne zatiaľ málo. Že market funguje na Verte, potvrdil používateľ, na zvyšných dvoch ho ešte
+nikto neskúšal.
 
-Market bol zatiaľ vyskúšaný len na PB634 (Verse Pro). Funguje vám na inej čítačke, alebo niečo nejde? Ťuknite na
+Market bol zatiaľ vyskúšaný na PB634 (Verse Pro) a PB635 (Verta). Funguje vám na inej čítačke, alebo niečo nejde? Ťuknite na
 Viac, O aplikácii, Spätná väzba a kód naskenujte mobilom, alebo [napíšte sem](https://github.com/misko903/pocketbook-market/issues/new/choose).
 
 ## Pridajte svoju appku
