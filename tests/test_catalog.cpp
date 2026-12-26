@@ -198,6 +198,15 @@ TEST(own_updates) {
     CHECK(!add(own("brogue", "99", base + "../../../../other/repo/releases/download/v1/x.zip")));
     CHECK(!add(own("brogue", "99", base + "%2e%2e/x.zip")));
     CHECK(!add(own("notes", "99", base + "v99/x.zip")));      // not an application of the owner
+    {  // Checkers live in a repository of another name
+        const std::string checkers = "https://github.com/misko903/checkers-pocketbook/releases/download/v99/x.zip";
+        mk::Catalog d;
+        CHECK(mk::parseCatalog(catalog(app("dama")), d, err));
+        const std::string good = own("dama", "99", checkers), bad = own("dama", "99", base + "v99/x.zip");
+        CHECK(!mk::addOwnUpdates(bad, s.sign(bad, "market own 7"), {s.key}, 0, d, err));
+        CHECK(mk::addOwnUpdates(good, s.sign(good, "market own 7"), {s.key}, 0, d, err));
+        CHECK_EQ(d.find("dama")->version, "99");
+    }
     CHECK(!add(own("brogue", "99", base + "v99/x.zip"), 8));  // older than the last ones
     CHECK(!add(own("brogue", "99", base + "v99/x.zip"), 0, "market catalog 7"));
     CHECK(!add(own("brogue", "99", base + "v99/x.zip"), 0, "market own 8"));

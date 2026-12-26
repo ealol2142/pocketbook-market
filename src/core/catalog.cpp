@@ -53,6 +53,7 @@ const struct {
     {"market", "https://github.com/misko903/pocketbook-market/releases/download/"},
     {"brogue", "https://github.com/misko903/brogue-pocketbook/releases/download/"},
     {"knihovnicek", "https://github.com/misko903/knihovnicek/releases/download/"},
+    {"dama", "https://github.com/misko903/checkers-pocketbook/releases/download/"},
 };
 
 bool ownRelease(const std::string& id, const std::string& url) {

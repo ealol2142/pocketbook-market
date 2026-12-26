@@ -10,7 +10,7 @@ import datetime, hashlib, json, os, sys, urllib.request, zoneinfo
 
 import check_updates
 
-OWN = ("market", "brogue", "knihovnicek")  # as in src/core/catalog.cpp
+OWN = ("market", "brogue", "knihovnicek", "dama")  # as in src/core/catalog.cpp
 root = check_updates.root
 
 
