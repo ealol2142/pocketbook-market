@@ -36,10 +36,10 @@ see below. With the next signed catalogue also change the version and the addres
 `catalog/apps/market.json`.
 
 ## Own applications without a signature
-A robot publishes the new versions of the market, Brogue and Knihovníček by itself; the release on GitHub is the approval.
+A robot publishes the new versions of the market, Brogue, Knihovníček and Checkers (`dama`) by itself; the release on GitHub is the approval.
 `.github/workflows/own-updates.yml` runs every half an hour and after a release of the market, checks the package and signs
 `own.json` with a key of its own into the branch `own-updates`. The market takes from it, since 0.5.5, only the version, the
-news, the address, the size and the SHA-256, and only for these three applications and their repositories (`OWN` in
+news, the address, the size and the SHA-256, and only for these four applications and their repositories (`OWN` in
 `src/core/catalog.cpp`). Everything else, new applications and those of others included, still goes through the signed
 catalogue.
 - News are optional: before the release put the file `catalog/news/<id>.json` into `main`, with the field `version` and
@@ -51,6 +51,9 @@ catalogue.
   `[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32)) | gh secret set ROBOT_KEY --repo misko903/pocketbook-market`.
   A manual run of "Own updates" with the option `public` prints its public part, which belongs in
   `src/core/robot_key.inc`. If the key may have leaked, do the same again and release a market with the new public key.
+- A market that does not know one of the applications in `own.json` refuses the whole file. After adding one to `OWN`
+  release the market first and put that version into the signed catalogue, before the robot offers the new application.
+  Checkers are known since 0.5.9.
 - Older versions of the market do not know the robot and get new versions with the next signed catalogue.
 
 ## Building

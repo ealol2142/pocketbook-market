@@ -61,7 +61,7 @@ def check(path):
 
 def main(target):
     """The owner's own applications alone are no reason for a catalogue, a robot brings them: tools/own_updates.py."""
-    own = ("market.json", "brogue.json", "knihovnicek.json")
+    own = ("market.json", "brogue.json", "knihovnicek.json", "dama.json")
     report, foreign = [], False
     for path in sorted(glob.glob(os.path.join(root, "catalog", "apps", "*.json"))):
         try:
