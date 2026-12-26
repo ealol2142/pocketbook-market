@@ -79,6 +79,7 @@ its new versions are then found automatically.
 | <img src="catalog/icons/tutti.png" width="32" alt=""> | [Tutti](https://github.com/kastl0525/tutti) | Sheet music for brass bands | Tools |
 | <img src="catalog/icons/game2048.png" width="32" alt=""> | [2048](https://github.com/esix/2048-pocketbook) | Join equal numbers up to 2048 | Games |
 | <img src="catalog/icons/brogue.png" width="32" alt=""> | [Brogue](https://github.com/misko903/brogue-pocketbook) | A dungeon that is different every time | Games |
+| <img src="catalog/icons/dama.png" width="32" alt=""> | [Checkers](https://github.com/misko903/checkers-pocketbook) | The classic board game with four sets of rules | Games |
 | <img src="catalog/icons/pocketpuzzles.png" width="32" alt=""> | [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | A collection of logic puzzles | Games |
 | <img src="catalog/icons/mmiv.png" width="32" alt=""> | [World of Xeen](https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen) | Might and Magic IV and V, needs your copy of the game | Games |
 
@@ -188,6 +189,7 @@ sa už hľadajú samy.
 | <img src="catalog/icons/tutti.png" width="32" alt=""> | [Tutti](https://github.com/kastl0525/tutti) | Noty pre dychovú hudbu | Nástroje |
 | <img src="catalog/icons/game2048.png" width="32" alt=""> | [2048](https://github.com/esix/2048-pocketbook) | Spájajte rovnaké čísla až po 2048 | Hry |
 | <img src="catalog/icons/brogue.png" width="32" alt=""> | [Brogue](https://github.com/misko903/brogue-pocketbook) | Podzemie, ktoré je zakaždým iné | Hry |
+| <img src="catalog/icons/dama.png" width="32" alt=""> | [Dáma](https://github.com/misko903/checkers-pocketbook) | Klasická dáma so štyrmi druhmi pravidiel | Hry |
 | <img src="catalog/icons/pocketpuzzles.png" width="32" alt=""> | [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | Zbierka logických hier | Hry |
 | <img src="catalog/icons/mmiv.png" width="32" alt=""> | [World of Xeen](https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen) | Might and Magic IV a V, treba vlastnú kópiu hry | Hry |
 

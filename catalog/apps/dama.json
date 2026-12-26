@@ -1,0 +1,87 @@
+{
+  "id": "dama",
+  "version": "0.1.3",
+  "category": "games",
+  "license": "GPL-3.0",
+  "author": "misko903",
+  "source": "https://github.com/misko903/checkers-pocketbook",
+  "name": {
+    "sk": "Dáma",
+    "cs": "Dáma",
+    "en": "Checkers",
+    "de": "Dame",
+    "pl": "Warcaby",
+    "fr": "Dames",
+    "es": "Damas",
+    "it": "Dama"
+  },
+  "summary": {
+    "sk": "Klasická dáma so štyrmi druhmi pravidiel",
+    "cs": "Klasická dáma se čtyřmi druhy pravidel",
+    "en": "The classic board game with four sets of rules",
+    "de": "Das klassische Brettspiel mit vier Regelwerken",
+    "pl": "Klasyczna gra z czterema zestawami zasad",
+    "fr": "Le jeu classique avec quatre règles différentes",
+    "es": "El juego clásico con cuatro reglamentos",
+    "it": "Il gioco classico con quattro regolamenti"
+  },
+  "description": {
+    "sk": "Skúšobná verzia. Vyzerá ako vstavaný Šach. Slovenské, ruské, anglické a medzinárodné pravidlá, proti čítačke na piatich úrovniach alebo vo dvojici. Partia sa ukladá sama, hrá sa bez internetu.",
+    "cs": "Zkušební verze. Vypadá jako vestavěné Šachy. Česká, ruská, anglická a mezinárodní pravidla, proti čtečce na pěti úrovních nebo ve dvou. Partie se ukládá sama, hraje se bez internetu.",
+    "en": "Test version. Looks like the built-in chess. Slovak, Russian, English and international rules, against the reader on five levels or for two players. The game is stored by itself, works offline.",
+    "de": "Testversion. Sieht aus wie das eingebaute Schach. Slowakische, russische, englische und internationale Regeln, gegen den Reader auf fünf Stufen oder zu zweit. Die Partie wird von selbst gespeichert, läuft ohne Internet.",
+    "pl": "Wersja testowa. Wygląda jak wbudowane szachy. Zasady słowackie, rosyjskie, angielskie i międzynarodowe, przeciw czytnikowi na pięciu poziomach lub we dwoje. Partia zapisuje się sama, działa bez internetu.",
+    "fr": "Version de test. Ressemble aux échecs intégrés. Règles slovaques, russes, anglaises et internationales, contre la liseuse sur cinq niveaux ou à deux. La partie est enregistrée toute seule, fonctionne hors ligne.",
+    "es": "Versión de prueba. Se parece al ajedrez integrado. Reglas eslovacas, rusas, inglesas e internacionales, contra el lector en cinco niveles o entre dos jugadores. La partida se guarda sola, funciona sin conexión.",
+    "it": "Versione di prova. Somiglia agli scacchi integrati. Regole slovacche, russe, inglesi e internazionali, contro il lettore su cinque livelli o in due. La partita si salva da sola, funziona senza internet."
+  },
+  "main": "applications/dama/dama",
+  "tested": [
+    "634"
+  ],
+  "languages": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "pl",
+    "sk"
+  ],
+  "menu": [
+    {
+      "id": "U_dama",
+      "path": "applications/dama.app",
+      "title": {
+        "sk": "Dáma",
+        "cs": "Dáma",
+        "en": "Checkers",
+        "de": "Dame",
+        "pl": "Warcaby",
+        "fr": "Dames",
+        "es": "Damas",
+        "it": "Dama"
+      },
+      "icon": "applications/dama/icon.bmp",
+      "icon_focused": "applications/dama/icon_f.bmp"
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.3/checkers-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    },
+    {
+      "platform": "rk3566",
+      "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.3/checkers-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    }
+  ],
+  "data": [
+    "system/dama"
+  ]
+}
