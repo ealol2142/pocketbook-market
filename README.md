@@ -29,7 +29,8 @@ For firmware 6.x. Browse, install, update and remove apps right on the reader, w
 ## Install
 
 1. Download [market-pocketbook.zip](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) and unpack it.
-2. Connect the reader over USB and copy the folder `applications` to its storage.
+2. Connect the reader over USB and copy the folder `applications` to the root of its storage. The reader already has a folder of
+   that name: let the computer merge the two, so that `market.app` ends up directly in `applications`.
 3. Disconnect the reader and open PB Community Market among the applications. Its name and icon may appear only after a restart.
 
 There is one package for all readers; the market finds out by itself which processor yours has. On **InkPad One, Verta
@@ -136,7 +137,8 @@ odstránite priamo v čítačke, bez počítača.
 ## Inštalácia
 
 1. Stiahnite [market-pocketbook.zip](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) a rozbaľte ho.
-2. Pripojte čítačku cez USB a priečinok `applications` skopírujte do jej pamäte.
+2. Pripojte čítačku cez USB a priečinok `applications` skopírujte priamo do jej pamäte. Priečinok s týmto názvom tam už je,
+   nechajte ich zlúčiť, aby bol `market.app` priamo v `applications`.
 3. Čítačku odpojte a PB Community Market otvorte medzi aplikáciami. Názov a ikona sa môžu ukázať až po reštarte.
 
 Balík je jeden pre všetky čítačky, market si sám zistí, aký procesor máte. Na **InkPad One, Verte a PocketBook Q**
