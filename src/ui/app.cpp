@@ -124,7 +124,8 @@ void fillRound(int x, int y, int w, int h, int r, int line, int frame, int insid
     auto part = [](double d) { return std::max(0.0, std::min(1.0, d + 0.5)); };  // of the pixel inside the circle
     for (int i = 0; i < r; ++i)
         for (int j = 0; j < r; ++j) {
-            const double d = std::hypot(r - i - 0.5, r - j - 0.5), outer = part(r - d), inner = part(r - line - d);
+            const double dx = r - i - 0.5, dy = r - j - 0.5;
+            const double d = std::sqrt(dx * dx + dy * dy), outer = part(r - d), inner = part(r - line - d);
             const int gray = static_cast<int>(255 * (1 - outer) + (frame & 0xff) * (outer - inner) + (inside & 0xff) * inner);
             for (const int px : {x + i, x + w - 1 - i})
                 for (const int py : {y + j, y + h - 1 - j}) FillArea(px, py, 1, 1, gray * 0x010101);
