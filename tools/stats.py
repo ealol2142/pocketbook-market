@@ -14,6 +14,9 @@ import check_updates, own_updates
 
 root = check_updates.root
 MAX_NOTES, MAX_PAGES = 700, 20
+SAME_TITLE = re.compile(r"(what.?s (new|changed)|changes|changed|change ?log|release notes|highlights|news|čo je nové)\W*$", re.I)
+INSTALL_TITLE = re.compile(r"(how to )?(install|upgrad|updating|download|checksum|sha-?256|requirements|files|assets)", re.I)
+INSTALL_LINE = re.compile(r"\bunzip\b|\bunpack\b|pick the zip|sha256sums|applications/? (folder|directory)|^installation:", re.I)
 
 
 def offered(catalog, own):
@@ -46,23 +49,42 @@ def pattern(name):
 
 
 def plain(text, limit=MAX_NOTES):
-    """Markdown as the text a reader can show: paragraphs and lists stay, the marks, pictures and addresses do not."""
+    """Markdown as the text a reader can show: paragraphs and lists stay, the marks, pictures and addresses do not.
+
+    What is the same in every release is left out: how to install it, tables of files, checksums, titles like "What's new"."""
     text = re.sub(r"<!--.*?-->", "", (text or "").replace("\r", ""), flags=re.S)
-    text = re.sub(r"^\s*(```|~~~).*$", "", text, flags=re.M)
+    text = re.sub(r"^\s*(```|~~~).*?^\s*\1.*?$", "", text, flags=re.M | re.S)
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
+    text = re.sub(r"\(\s*\[#\d+\]\([^)]*\)\s*\)|\[#\d+\]\([^)]*\)", "", text)
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
     text = html.unescape(re.sub(r"</?[a-zA-Z][^>]*>", "", text))
     text = re.sub(r"^.*(?:Full Changelog|/compare/).*$", "", text, flags=re.M)
-    text = re.sub(r"\s+(?:by @\S+ )?in https://github\.com/\S+/pull/\d+", "", text)
-    text = re.sub(r"https?://\S+", "", text)
-    text = re.sub(r"^\s*#+\s*|^\s*>\s?|^\s*(?:[-*_]\s*){3,}$", "", text, flags=re.M)
-    text = re.sub(r"^\s*[-*+]\s+(?:\[[ xX]\]\s+)?", "• ", text, flags=re.M)
-    text = re.sub(r"\*\*|__|`|(?<!\w)\*(?=\S)|(?<=\S)\*(?!\w)", "", text)
+    text = re.sub(r"\(\s*(?:https?://[^\s)]*|#\d+)\s*\)", "", text)
+    text = re.sub(r"(?:\s+by\s+@\S+)?\s+in\s+https://github\.com/\S+/pull/\d+|https?://\S+|\s+@[\w-]+\s*$", "", text, flags=re.M)
     text = unicodedata.normalize("NFC", text)
     # So: symbols and emoji, which the fonts of the readers do not have
-    text = "".join(c for c in text if c == "\n" or unicodedata.category(c)[0] != "C" and unicodedata.category(c) not in ("So", "Mn", "Sk"))
-    lines = [re.sub(r"\s+", " ", line).strip() for line in text.split("\n")]
-    text = re.sub(r"\n{2,}", "\n", "\n".join(line for line in lines if line != "•")).strip()
+    text = "".join(c for c in text if c == "\n" or unicodedata.category(c)[0] != "C" and unicodedata.category(c) not in ("So", "Mn", "Sk")
+                   or c == "`")
+    out, join, skip = [], False, False  # join: the next line continues the last one
+    for raw in text.split("\n"):
+        heading = re.match(r"\s*#+\s+|\s*\*\*[^*]+\*\*:?\s*$", raw)
+        item = re.match(r"\s*(?:[-*+]|\d+[.)])\s+", raw)
+        line = re.sub(r"^\s*(?:#+\s+|>\s?|(?:[-*_]\s*){3,}$|[-*+]\s+(?:\[[ xX]\]\s+)?)", "", raw)
+        line = re.sub(r"\*\*|__|`|(?<!\w)\*(?=\S)|(?<=\S)\*(?!\w)", "", line)
+        line = re.sub(r"\s+", " ", line).strip()
+        if heading:
+            skip, join = bool(INSTALL_TITLE.match(line)), False
+            if not skip and line and not SAME_TITLE.match(line) and not re.search(r"\d\.\d", line):
+                out.append(line)
+        elif not line or line.startswith("|"):
+            join = False
+        elif not skip:
+            if item or not join:
+                out.append(("• " if re.match(r"\s*[-*+]\s", raw) else "") + line)
+            else:
+                out[-1] += " " + line
+            join = True
+    text = "\n".join(line for line in out if not INSTALL_LINE.search(line))
     if len(text) <= limit:
         return text
     return text[:limit].rsplit(" ", 1)[0].rstrip(" \n.,;:•") + "…"

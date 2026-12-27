@@ -22,16 +22,21 @@ class Stats(unittest.TestCase):
         self.assertEqual(stats.describe(app(), found), {"downloads": 45})
 
     def test_notes_only_of_the_offered_version(self):
-        found = [release("v1.3", "Later"), release("v1.2", "## New\r\n\r\n- **Faster** start"), release("v1.1", "Older")]
-        self.assertEqual(stats.describe(app(), found), {"downloads": 0, "version": "1.2", "notes": "New\n• Faster start"})
+        found = [release("v1.3", "Later"), release("v1.2", "## What's new\r\n\r\n- **Faster** start"), release("v1.1", "Older")]
+        self.assertEqual(stats.describe(app(), found), {"downloads": 0, "version": "1.2", "notes": "• Faster start"})
         self.assertNotIn("notes", stats.describe(app(), [release("v1.2", "v1.2")]))
 
     def test_plain(self):
         self.assertEqual(stats.plain("# Title 🎉\n\n![shot](https://a/b.png)\n* [Fix](https://a) of `file_name` &amp; <b>menu</b>\n"
                                      "- [x] done\n---\n<!-- hidden\ntext -->\n```sh\nmake\n```\n"
                                      "**Full Changelog**: https://github.com/a/b/compare/v1...v2"),
-                         "Title\n• Fix of file_name & menu\n• done\nmake")
+                         "Title\n• Fix of file_name & menu\n• done")
         self.assertEqual(stats.plain("* Dark mode by @anna in https://github.com/a/b/pull/12"), "• Dark mode")
+        self.assertEqual(stats.plain("* Header (https://github.com/a/b/pull/7) @anna\n* Fix ([#8](https://a/8))\n* Menu (#9)"),
+                         "• Header\n• Fix\n• Menu")
+        self.assertEqual(stats.plain("# Notes 1.2\n\nThe text is\nwrapped.\n- An item\n  that goes on\n\n## Added\nSearch\n"
+                                     "## Installation\nCopy it.\n\nRestart.\n### Fixed\n1. Crash\n| a | b |\n\nUnzip it."),
+                         "The text is wrapped.\n• An item that goes on\nAdded\nSearch\nFixed\n1. Crash")
         self.assertEqual(stats.plain("2 * 3 and a*b"), "2 * 3 and a*b")
         self.assertEqual(stats.plain("Žltý kôň\u202e\u200b"), "Žltý kôň")
         self.assertEqual(stats.plain("one two three", 9), "one two…")
