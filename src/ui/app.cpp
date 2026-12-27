@@ -657,13 +657,13 @@ void Ui::drawRow(int index) {
     if (own) drawIcon(row.icon, width_ - margin_ - small, y + (rowH_ - small) / 2, small, BLACK);
     else drawIcon(row.icon, margin_, y + (rowH_ - s) / 2, s, BLACK);
     const int x = own ? margin_ * 3 / 2 + big : row.icon == Icon::None ? margin_ : margin_ * 2 + s;
-    const int w = width_ - x - margin_ - (own ? small + margin_ / 2 : row.toggle >= 0 ? rowH_ * 4 / 5 + margin_ : row.count >= 0 ? rowH_ : 0);
+    const int w = width_ - x - margin_ - (own ? small + margin_ / 2 : row.toggle >= 0 ? rowH_ * 6 / 7 + margin_ / 2 : row.count >= 0 ? rowH_ : 0);
     if (row.count >= 0) {
         SetFont(rowFont, DGRAY);
         DrawTextRect(width_ - margin_ - rowH_, y, rowH_, rowH_, std::to_string(row.count).c_str(), ALIGN_RIGHT | VALIGN_MIDDLE);
     }
     if (row.toggle >= 0) {
-        const int size = rowH_ * 4 / 5;
+        const int size = rowH_ * 6 / 7;
         drawIcon(row.toggle ? Icon::On : Icon::Off, width_ - margin_ - size, y + (rowH_ - size) / 2, size, BLACK);
     }
     SetFont(rowFont, row.action ? BLACK : DGRAY);
