@@ -1,6 +1,7 @@
 name: New versions
 
-# Once a day looks for new releases of the applications. When there are some, a catalogue with them is prepared in the
+# Once a day looks for new releases that the robot could not bring by itself (own-updates.yml): a package with another name
+# or one that did not pass the check. When there are some, a catalogue with them is prepared in the
 # branch "novy-katalog" and an issue says what has changed. Nothing reaches the readers: main and its signed catalogue
 # stay as they are until a person signs the new one.
 on:
@@ -23,7 +24,9 @@ jobs:
           ref: main
           fetch-depth: 0
       - run: tools/next_catalog.sh
-      - run: python3 tools/check_updates.py "$RUNNER_TEMP/report.md"
+      - run: |
+          git fetch -q --depth 1 origin own-updates && git show FETCH_HEAD:own.json > "$RUNNER_TEMP/own.json" || true
+          python3 tools/check_updates.py "$RUNNER_TEMP/report.md" "$RUNNER_TEMP/own.json"
       - name: Prepare the catalogue
         env:
           GH_TOKEN: ${{ github.token }}

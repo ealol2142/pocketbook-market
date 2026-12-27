@@ -85,6 +85,9 @@ bool ownApp(const std::string& id);
 // version of an application of the list in catalog.cpp to another release of the same repository. What the application
 // is, which files are its own and what the menu shows stays as it is in the catalogue. All or nothing; an application
 // that the catalogue has in the same or a higher version is skipped.
+// The field "others" brings new versions of all the other applications in the same way: a person signs an application only
+// once, when it comes into the catalogue. The package must be a release of the repository that the signed catalogue has for
+// it; an entry that does not fit is left out alone. The markets up to 0.6.0 do not know this field.
 bool addOwnUpdates(const std::string& json, const std::string& minisig, const std::vector<std::string>& keys,
                    long long minSerial, Catalog& catalog, std::string& err);
 

@@ -1,0 +1,86 @@
+"""python3 tests/test_own_updates.py"""
+import contextlib, io, json, os, sys, tempfile, unittest
+from unittest import mock
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import own_updates
+
+
+def app(name, version="1.0", **build):
+    url = f"https://github.com/anna/{name}/releases/download/v{version}/{name}.zip"
+    return {"id": name, "version": version, "builds": [{"platform": "allwinner", "url": url, "size": 1, "sha256": "0", **build}]}
+
+
+class OwnUpdates(unittest.TestCase):
+    def setUp(self):
+        self.releases, self.bad, self.last, self.downloads = {}, set(), None, []
+        self.apps = [app("market"), app("notes", max_firmware="6.10"), app("clock")]
+
+    def run_robot(self):
+        """own.json after a run, or None when there is nothing new."""
+        with tempfile.TemporaryDirectory() as root, contextlib.ExitStack() as patched:
+            os.mkdir(os.path.join(root, "catalog"))
+            own_updates.save(os.path.join(root, "catalog", "catalog.json"), {"format": 1, "serial": 1, "apps": self.apps})
+            last, folder = os.path.join(root, "last.json"), os.path.join(root, "new")
+            os.mkdir(folder)
+            if self.last:
+                own_updates.save(last, self.last)
+
+            def latest(repo):
+                found = self.releases.get(repo.split("/")[1], "v1.0")
+                if isinstance(found, Exception):
+                    raise found
+                return found
+
+            def fetch(url):
+                self.downloads.append(url)
+                return url.encode()
+            for p in (mock.patch.object(own_updates, "root", root), mock.patch.object(own_updates, "fetch", fetch),
+                      mock.patch.object(own_updates.check_updates, "latest", latest),
+                      mock.patch.object(own_updates.check_updates, "exists", lambda url: "missing" not in url),
+                      mock.patch.object(own_updates, "passes", lambda catalog, a, folder: a["id"] not in self.bad)):
+                patched.enter_context(p)
+            with contextlib.redirect_stdout(io.StringIO()):
+                own_updates.main(last, folder)
+            path = os.path.join(folder, "own.json")
+            if not os.path.exists(path):
+                return None
+            self.last = own_updates.load(path)
+            return self.last
+
+    def test_new_versions(self):
+        self.assertIsNone(self.run_robot())
+        self.releases = {"market": "v2.0", "notes": "v1.1", "clock": OSError("busy")}
+        result = self.run_robot()
+        self.assertEqual([a["version"] for a in result["apps"]], ["2.0"])
+        self.assertEqual([a["id"] for a in result["others"]], ["notes"])
+        build = result["others"][0]["builds"][0]
+        self.assertEqual(build["url"], "https://github.com/anna/notes/releases/download/v1.1/notes.zip")
+        self.assertEqual(build["max_firmware"], "6.10")
+        # the published one stays, without another download, also when GitHub does not answer
+        self.downloads.clear()
+        self.assertIsNone(self.run_robot())
+        self.assertFalse([u for u in self.downloads if "/notes/" in u])
+        self.releases["notes"] = OSError("busy")
+        self.assertIsNone(self.run_robot())
+        self.releases["notes"] = "v1.2"
+        self.assertEqual(self.run_robot()["others"][0]["version"], "1.2")
+        # a person signed it meanwhile
+        self.apps[1] = app("notes", "1.2")
+        self.assertEqual(self.run_robot()["others"], [])
+
+    def test_a_bad_package_stops_only_its_application(self):
+        self.releases, self.bad = {"notes": "v1.1", "clock": "v3.0"}, {"notes"}
+        result = self.run_robot()
+        self.assertEqual([a["id"] for a in result["others"]], ["clock"])
+        self.assertEqual(result["refused"], {"notes": "1.1"})
+        self.downloads.clear()
+        self.assertIsNone(self.run_robot())
+        self.assertEqual(self.downloads, [])
+        self.releases["notes"], self.bad = "v1.2", set()
+        result = self.run_robot()
+        self.assertEqual({a["id"]: a["version"] for a in result["others"]}, {"notes": "1.2", "clock": "3.0"})
+        self.assertEqual(result["refused"], {})
+
+
+unittest.main()

@@ -25,12 +25,15 @@ int main(int argc, char** argv) {
 #include "robot_key.inc"
         };
         std::string own, sig;
+        const mk::Catalog before = c;
         if (!mk::readFile(argv[3], own) || !mk::readFile(std::string(argv[3]) + ".minisig", sig) ||
             !mk::addOwnUpdates(own, sig, keys, 0, c, err)) {
             std::cerr << "refused: " << err << "\n";
             return 1;
         }
         std::cout << "ok      own updates " << c.ownSerial << "\n";
+        for (const mk::App& a : c.apps)
+            if (a.version != before.find(a.id)->version) std::cout << "        " << a.id << " " << a.version << "\n";
         return 0;
     }
     std::set<std::string> owners;

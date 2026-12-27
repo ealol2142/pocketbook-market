@@ -1,16 +1,20 @@
-"""New versions of the owner's own applications for .github/workflows/own-updates.yml.
+"""New versions of the applications for .github/workflows/own-updates.yml.
 
 Usage: python3 tools/own_updates.py <own.json published last, or a missing file> <folder for the result>
 Looks for releases newer than in the signed catalog/catalog.json. When there is something new, the folder gets own.json
-(to be signed), catalog.json (the catalogue with the new versions put in) and packages.txt with the arguments for
-build/check_catalog. The reader takes only the version, the news and the addresses over from own.json, and only for the
-applications listed in src/core/catalog.cpp. News are optional: catalog/news/<id>.json with "version" and the languages.
+(to be signed) and catalog.json (the catalogue with the new versions put in). The packages are checked with
+build/check_catalog. The reader takes only the version, the news and the addresses over from own.json:
+  apps      the owner's own applications, listed in src/core/catalog.cpp; the market takes them since 0.5.5
+  others    all the other ones, since 0.6.1; a person signs them once, when they come into the catalogue
+  refused   versions of the others that did not pass the check, so that they are not downloaded again; not for readers
+News are optional: catalog/news/<id>.json with "version" and the languages.
 """
-import datetime, hashlib, json, os, sys, urllib.request, zoneinfo
+import copy, datetime, hashlib, json, os, subprocess, sys, urllib.request, zoneinfo
 
 import check_updates
 
 OWN = ("market", "brogue", "knihovnicek", "dama")  # as in src/core/catalog.cpp
+MAX_PACKAGE = 64 << 20  # as in the market
 root = check_updates.root
 
 
@@ -30,12 +34,41 @@ def news(app_id, version):
     return {k: v for k, v in texts.items() if k != "version"} if texts.get("version") == version else {}
 
 
-def update(app, folder):
-    """Puts the latest release into app; False when the catalogue has it already or the package is not there yet."""
-    repo, tag = check_updates.DOWNLOAD.match(app["builds"][0]["url"]).groups()
+def fetch(url):
+    with urllib.request.urlopen(url, timeout=120) as r:
+        return r.read(MAX_PACKAGE + 1)
+
+
+def entry(app):
+    fields = ["platform", "url", "size", "sha256"]
+    if app["id"] not in OWN:  # a platform may have more builds, for different firmware
+        fields += ["min_firmware", "max_firmware"]
+    return {"id": app["id"], "version": app["version"], "news": app.get("news", {}),
+            "builds": [{k: b[k] for k in fields if k in b} for b in app["builds"]]}
+
+
+def builds(b):
+    return b["platform"], b.get("min_firmware"), b.get("max_firmware")
+
+
+def put(app, published):
+    """An entry of own.json back into the application of the catalogue."""
+    app["version"], app["news"] = published["version"], published["news"]
+    for build, b in zip(app["builds"], published["builds"]):
+        build.update(b)
+
+
+def update(app, folder, known=None):
+    """Puts the latest release into app; False when the catalogue has it already or the package is not there yet.
+
+    known is a version that is not to be looked at again."""
+    release = check_updates.DOWNLOAD.match(app["builds"][0]["url"])
+    if not release:  # a file straight from the repository
+        return False
+    repo, tag = release.groups()
     new_tag = check_updates.latest(repo)
     old, new = app["version"], new_tag.lstrip("v")
-    if check_updates.number(new) <= check_updates.number(old):
+    if check_updates.number(new) <= check_updates.number(old) or new == known:
         return False
     packages = {}
     for build in app["builds"]:
@@ -44,8 +77,7 @@ def update(app, folder):
             if not check_updates.exists(url):
                 print(f"{app['id']} {new}: the release has no package yet")
                 return False
-            with urllib.request.urlopen(url, timeout=120) as r:
-                packages[url] = r.read()
+            packages[url] = fetch(url)
             with open(os.path.join(folder, hashlib.sha256(packages[url]).hexdigest()), "wb") as f:
                 f.write(packages[url])
         build["url"], build["size"] = url, len(packages[url])
@@ -54,18 +86,64 @@ def update(app, folder):
     return True
 
 
+def passes(catalog, app, folder):
+    """Whether the market would install the packages of app; its code decides."""
+    path = os.path.join(folder, "checked.json")
+    save(path, {**catalog, "apps": [app if a["id"] == app["id"] else a for a in catalog["apps"]]})
+    packages = []
+    for i, b in enumerate(app["builds"]):
+        packages += [app["id"], str(i), os.path.join(folder, b["sha256"])]
+    return subprocess.call([os.path.join(root, "build", "check_catalog"), path] + packages) == 0
+
+
+def other(app, last, refused, catalog, folder):
+    """The entry of an application of somebody else, or None. A failure concerns only this one."""
+    published = last.get(app["id"])
+    if published and check_updates.number(published["version"]) > check_updates.number(app["version"]) and \
+            [builds(b) for b in published["builds"]] == [builds(b) for b in app["builds"]]:
+        put(app, published)  # the next one is looked for from here; a package once published is never exchanged
+    else:
+        published = None
+    new = copy.deepcopy(app)
+    try:
+        if not update(new, folder, refused.get(app["id"])):
+            return published
+    except (OSError, ValueError, AttributeError) as e:  # another try comes in half an hour
+        print(f"::warning::{app['id']}: {type(e).__name__}: {e}")
+        return published
+    if not passes(catalog, new, folder):
+        refused[app["id"]] = new["version"]
+        print(f"::warning::{app['id']} {new['version']} did not pass the check")
+        return published
+    refused.pop(app["id"], None)
+    app.update(new)
+    print(app["id"], app["version"])
+    return entry(app)
+
+
 def main(last_path, folder):
-    last = load(last_path) if os.path.exists(last_path) else {"serial": 0, "apps": []}
+    last = {"serial": 0, "apps": [], "others": [], "refused": {}}
+    if os.path.exists(last_path):
+        last.update(load(last_path))
     catalog = load(os.path.join(root, "catalog", "catalog.json"))
-    apps, checks = [], []
+    signed = copy.deepcopy(catalog)
+    apps, others = [], []
+    versions = {a["id"]: a["version"] for a in catalog["apps"]}
+    refused = {i: v for i, v in last["refused"].items()
+               if i in versions and check_updates.number(v) > check_updates.number(versions[i])}
+    known = {a["id"]: a for a in last["others"]}
     for app in catalog["apps"]:
-        if app["id"] in OWN and update(app, folder):
-            builds = [{k: b[k] for k in ("platform", "url", "size", "sha256")} for b in app["builds"]]
-            apps.append({"id": app["id"], "version": app["version"], "news": app["news"], "builds": builds})
-            for i, b in enumerate(builds):
-                checks += [app["id"], str(i), os.path.join(folder, b["sha256"])]
+        if app["id"] not in OWN:
+            found = other(app, known, refused, signed, folder)
+            if found:
+                others.append(found)
+        elif update(app, folder):
+            if not passes(signed, app, folder):
+                sys.exit(f"{app['id']} {app['version']} did not pass the check")
+            apps.append(entry(app))
             print(app["id"], app["version"])
-    if not apps or apps == last["apps"]:
+    result = {"apps": apps, "others": others, "refused": refused}
+    if not any(result.values()) or all(result[k] == last[k] for k in result):
         return print("Nothing new")
     # a package replaced under a published version is not an update
     known = {a["id"]: a for a in last["apps"]}
@@ -75,10 +153,8 @@ def main(last_path, folder):
             sys.exit(f"{a['id']} {a['version']}: the package is not the one published before")
     now = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Bratislava"))
     serial = max(int(now.strftime("%Y%m%d%H%M")), last["serial"] + 1)
-    save(os.path.join(folder, "own.json"), {"format": 1, "serial": serial, "apps": apps})
+    save(os.path.join(folder, "own.json"), {"format": 1, "serial": serial, **result})
     save(os.path.join(folder, "catalog.json"), catalog)
-    with open(os.path.join(folder, "packages.txt"), "w") as f:
-        f.write("\n".join(checks) + "\n")
 
 
 if __name__ == "__main__":

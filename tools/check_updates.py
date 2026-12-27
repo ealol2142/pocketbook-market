@@ -59,19 +59,25 @@ def check(path):
     return line
 
 
-def main(target):
-    """The owner's own applications alone are no reason for a catalogue, a robot brings them: tools/own_updates.py."""
-    own = ("market.json", "brogue.json", "knihovnicek.json", "dama.json")
+def main(target, published=""):
+    """Only what the robot cannot bring by itself (tools/own_updates.py) is a reason for a catalogue. published: its own.json."""
+    done = {}
+    if published and os.path.exists(published):
+        with open(published, encoding="utf-8") as f:
+            own = json.load(f)
+        done = {a["id"]: a["version"] for a in own.get("apps", []) + own.get("others", [])}
     report, foreign = [], False
     for path in sorted(glob.glob(os.path.join(root, "catalog", "apps", "*.json"))):
         try:
             line = check(path)
+            with open(path, encoding="utf-8") as f:
+                app = json.load(f)
         except (OSError, ValueError, AttributeError) as e:  # another try comes tomorrow
             print(f"::warning::{os.path.basename(path)}: {type(e).__name__}: {e}")
             continue
         if line:
             report.append(line)
-            foreign = foreign or os.path.basename(path) not in own
+            foreign = foreign or done.get(app["id"]) != app["version"]
             print(line)
     if not foreign:
         report = []
@@ -80,4 +86,4 @@ def main(target):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])

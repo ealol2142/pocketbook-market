@@ -232,6 +232,33 @@ TEST(own_updates) {
     CHECK_EQ(c.ownSerial, 7);
 }
 
+TEST(updates_of_others) {
+    Signer s;
+    const std::string base = "https://github.com/anna/notes/releases/download/", hash(64, 'b');
+    std::string json = catalog(app("notes") + "," + app("other"));
+    json.replace(json.find("https://x/y.zip"), 15, base + "v1.2.0/notes.zip");
+    mk::Catalog signedOne;
+    std::string err;
+    CHECK(mk::parseCatalog(json, signedOne, err));
+    // the version of the application after an update to 2.0 from the address
+    auto after = [&](const std::string& id, const std::string& url, const std::string& version = "2.0", const std::string& min = "6.8") {
+        const std::string own = R"({"format":1,"serial":7,"apps":[],"others":[{"id":")" + id + R"(","version":")" + version +
+            R"(","main":"applications/evil.app","builds":[{"platform":"allwinner","min_firmware":")" + min + R"(","url":")" + url +
+            R"(","size":9,"sha256":")" + hash + R"("}]}]})";
+        mk::Catalog c = signedOne;
+        CHECK(mk::addOwnUpdates(own, s.sign(own, "market own 7"), {s.key}, 0, c, err));
+        CHECK_EQ(c.find(id)->main, "applications/" + id + ".app");
+        CHECK_EQ(c.find(id)->builds[0].sha256 == hash, c.find(id)->version == version);
+        return c.find(id)->version;
+    };
+    CHECK_EQ(after("notes", base + "v2.0/notes.zip"), "2.0");
+    CHECK_EQ(after("notes", base + "v1.0/notes.zip", "1.0"), "1.2.0");
+    CHECK_EQ(after("notes", "https://github.com/eva/notes/releases/download/v2.0/notes.zip"), "1.2.0");
+    CHECK_EQ(after("notes", base + "../../../x/y/releases/download/v2.0/notes.zip"), "1.2.0");
+    CHECK_EQ(after("notes", base + "v2.0/notes.zip", "2.0", "6.5"), "1.2.0");  // for a firmware nobody has signed
+    CHECK_EQ(after("other", base + "v2.0/notes.zip"), "1.2.0");                // its signed address is not on GitHub
+}
+
 TEST(catalogue_is_called_by_its_date) {
     mk::setLang("sk");
     CHECK_EQ(mk::catalogDate(202612242219LL), std::string("24. 12. 2026 22:19"));

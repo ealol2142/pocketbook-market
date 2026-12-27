@@ -1,11 +1,11 @@
 {
-  "version": "0.6.0",
-  "sk": "Hodnotenia: pri každej appke vidno, kde ju používatelia potvrdili a čo o nej píšu. Dá sa napísať komentár aj správa vývojárovi.",
-  "cs": "Hodnocení: u každé aplikace je vidět, kde ji uživatelé potvrdili a co o ní píšou. Lze napsat komentář i zprávu vývojáři.",
-  "en": "Reviews: each application shows where users confirmed it and what they say. You can write a comment or a message to the developer.",
-  "de": "Bewertungen: Bei jeder App steht, wo Nutzer sie bestätigt haben und was sie schreiben. Kommentare und Nachrichten an den Entwickler sind möglich.",
-  "pl": "Oceny: przy każdej aplikacji widać, gdzie potwierdzili ją użytkownicy i co o niej piszą. Można dodać komentarz lub napisać do twórcy.",
-  "fr": "Avis : chaque application indique où des utilisateurs l’ont confirmée et ce qu’ils en disent. On peut écrire un commentaire ou un message au développeur.",
-  "es": "Opiniones: cada aplicación muestra dónde la han confirmado los usuarios y qué dicen. Se puede escribir un comentario o un mensaje al desarrollador.",
-  "it": "Recensioni: ogni applicazione mostra dove gli utenti l’hanno confermata e che cosa ne dicono. Si può scrivere un commento o un messaggio allo sviluppatore."
+  "version": "0.6.1",
+  "sk": "Nové verzie všetkých appiek prichádzajú samy, krátko po vydaní u autora.",
+  "cs": "Nové verze všech aplikací přicházejí samy, krátce po vydání u autora.",
+  "en": "New versions of all applications arrive by themselves, soon after their authors release them.",
+  "de": "Neue Versionen aller Apps kommen von selbst, kurz nachdem ihre Autoren sie veröffentlichen.",
+  "pl": "Nowe wersje wszystkich aplikacji pojawiają się same, wkrótce po wydaniu przez autora.",
+  "fr": "Les nouvelles versions de toutes les applications arrivent d’elles-mêmes, peu après leur publication par l’auteur.",
+  "es": "Las nuevas versiones de todas las aplicaciones llegan solas, poco después de que el autor las publique.",
+  "it": "Le nuove versioni di tutte le applicazioni arrivano da sole, poco dopo la pubblicazione da parte dell’autore."
 }

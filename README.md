@@ -46,8 +46,8 @@ In the market tap **Add an app** and scan the code, or fill in the form right he
 
 Fill in [a short form](https://github.com/misko903/pocketbook-market/issues/new?template=appka.yml): the address on GitHub and one sentence about it, a link to its icon if you like. The repository needs a licence that allows
 distribution and a release with a zip, a tar.gz or an .app file. The package is checked within a few minutes and the
-result appears under the form. After approval the application comes to the readers with the next signed catalogue, and
-its new versions are then found automatically.
+result appears under the form. After approval the application comes to the readers with the next signed catalogue. It is
+signed by a person only this once: a robot finds its new releases, checks them and offers them within half an hour.
 
 ## Apps
 
@@ -95,7 +95,8 @@ They open in the browser of the reader; in the market you find them in the categ
 ## Is it safe?
 
 The market stores no apps. Its signed catalogue holds the address of the author's file, its size and SHA-256, and a file
-that differs is not installed. The apps come from their own authors, each under its own licence, so their behaviour is
+that differs is not installed. A person signs each app when it is added; its later releases, always from the same
+repository, are checked and signed by a robot. The apps come from their own authors, each under its own licence, so their behaviour is
 up to them.
 
 Something does not work? [Open an issue](https://github.com/misko903/pocketbook-market/issues) and attach
@@ -156,8 +157,8 @@ V markete ťuknite na **Pridať appku** a naskenujte kód, alebo formulár vypl�
 
 Vyplňte [krátky formulár](https://github.com/misko903/pocketbook-market/issues/new?template=appka.yml): stačí adresa na GitHube a jedna veta o appke, môžete pridať odkaz na ikonu. Repozitár potrebuje licenciu, ktorá
 dovoľuje šírenie, a vydanie (Release) s balíkom zip, tar.gz alebo súborom .app. Balík sa do niekoľkých minút skontroluje
-a výsledok sa ukáže pod formulárom. Po schválení príde appka do čítačiek s ďalším podpísaným katalógom a jej nové verzie
-sa už hľadajú samy.
+a výsledok sa ukáže pod formulárom. Po schválení príde appka do čítačiek s ďalším podpísaným katalógom. Človek ju podpisuje
+len raz: jej nové vydania robot sám nájde, skontroluje a do pol hodiny ponúkne.
 
 ## Appky
 
@@ -205,7 +206,8 @@ Otvoria sa v prehliadači čítačky, v markete sú v kategórii Hry. Patria svo
 ## Je to bezpečné?
 
 Market sám appky neukladá. V podpísanom katalógu je adresa súboru u autora, jeho veľkosť a SHA-256, a čo sa líši,
-nenainštaluje sa. Appky sú od svojich autorov, každá s vlastnou licenciou, a za ich správanie zodpovedajú oni.
+nenainštaluje sa. Každú appku podpisuje pri zaradení človek, jej ďalšie vydania, vždy z toho istého repozitára,
+kontroluje a podpisuje robot. Appky sú od svojich autorov, každá s vlastnou licenciou, a za ich správanie zodpovedajú oni.
 
 Niečo nefunguje? [Napíšte hlásenie](https://github.com/misko903/pocketbook-market/issues) a priložte
 `applications/market/data/log.txt` z čítačky.

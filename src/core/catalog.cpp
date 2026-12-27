@@ -1,5 +1,7 @@
 #include "catalog.h"
 
+#include <algorithm>
+#include <cstring>
 #include <cstdlib>
 #include <memory>
 #include <set>
@@ -56,15 +58,47 @@ const struct {
     {"dama", "https://github.com/misko903/checkers-pocketbook/releases/download/"},
 };
 
-bool ownRelease(const std::string& id, const std::string& url) {
+bool plainPath(const std::string& s) {  // no way out of the folder
     static const char* const PLAIN = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-/";
-    for (const auto& o : OWN) {
-        const std::string start = o.releases;
-        if (id != o.id || !startsWith(url, start)) continue;
-        const std::string rest = url.substr(start.size());  // no way out of the folder
-        return !rest.empty() && rest.find_first_not_of(PLAIN) == std::string::npos && rest.find("..") == std::string::npos;
-    }
+    return !s.empty() && s.find_first_not_of(PLAIN) == std::string::npos && s.find("..") == std::string::npos;
+}
+
+bool ownRelease(const std::string& id, const std::string& url) {
+    for (const auto& o : OWN)
+        if (id == o.id && startsWith(url, o.releases)) return plainPath(url.substr(std::strlen(o.releases)));
     return false;
+}
+
+// Whether url is a release of the same repository on GitHub as the address in the signed catalogue.
+bool sameRepository(const std::string& known, const std::string& url) {
+    static const std::string HOST = "https://github.com/", FOLDER = "/releases/download/";
+    const size_t at = known.find(FOLDER);
+    if (!startsWith(known, HOST) || at == std::string::npos || !plainPath(known.substr(HOST.size()))) return false;
+    if (std::count(known.begin() + HOST.size(), known.begin() + at, '/') != 1) return false;  // owner/repository
+    const std::string start = known.substr(0, at + FOLDER.size());
+    return startsWith(url, start) && plainPath(url.substr(start.size()));
+}
+
+// Takes the version, the news and the packages of the entry j over. False, with a unchanged, when a package is not allowed.
+bool takeVersion(const cJSON* j, bool own, App& a) {
+    App next = a;
+    next.version = str(j, "version");
+    next.news = texts(j, "news");
+    for (Build& b : next.builds) {
+        const cJSON *found = nullptr, *n = nullptr;
+        const std::string known = b.url;
+        cJSON_ArrayForEach(n, item(j, "builds")) if (str(n, "platform") == b.platform && str(n, "min_firmware") == b.minFirmware &&
+                                                     str(n, "max_firmware") == b.maxFirmware) found = n;
+        if (own && !found) cJSON_ArrayForEach(n, item(j, "builds")) if (str(n, "platform") == b.platform) found = n;
+        const cJSON* size = item(found, "size");
+        b.url = str(found, "url");
+        b.sha256 = str(found, "sha256");
+        b.size = cJSON_IsNumber(size) ? static_cast<long long>(size->valuedouble) : 0;
+        if (!(own ? ownRelease(a.id, b.url) : sameRepository(known, b.url)) || !isHash(b.sha256) || b.size <= 0 ||
+            b.size > MAX_PACKAGE) return false;
+    }
+    a = next;
+    return true;
 }
 
 bool readBuild(const cJSON* j, const std::string& id, Build& b, std::string& err) {
@@ -296,22 +330,15 @@ bool addOwnUpdates(const std::string& json, const std::string& minisig, const st
         const std::string id = str(j, "id"), version = str(j, "version");
         for (App& a : apps) {
             if (a.id != id || compareVersions(version, a.version) <= 0) continue;
-            a.version = version;
-            a.news = texts(j, "news");
-            for (Build& b : a.builds) {
-                const cJSON *found = nullptr, *n = nullptr;
-                cJSON_ArrayForEach(n, item(j, "builds")) if (str(n, "platform") == b.platform) found = n;
-                const cJSON* size = item(found, "size");
-                b.url = str(found, "url");
-                b.sha256 = str(found, "sha256");
-                b.size = cJSON_IsNumber(size) ? static_cast<long long>(size->valuedouble) : 0;
-                if (!ownRelease(id, b.url) || !isHash(b.sha256) || b.size <= 0 || b.size > MAX_PACKAGE) {
-                    err += id;
-                    return false;
-                }
+            if (!takeVersion(j, true, a)) {
+                err += id;
+                return false;
             }
         }
     }
+    cJSON_ArrayForEach(j, item(root.get(), "others"))
+        for (App& a : apps)
+            if (a.id == str(j, "id") && !ownApp(a.id) && compareVersions(str(j, "version"), a.version) > 0) takeVersion(j, false, a);
     catalog.apps = apps;
     catalog.ownSerial = serial;
     err.clear();

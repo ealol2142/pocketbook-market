@@ -1,8 +1,8 @@
 name: Own updates
 
-# New versions of the owner's own applications get to the readers without a person: publishing the release is the
-# approval. The robot signs only their versions, addresses and hashes, with its own key. A reader takes nothing else from
-# it, see addOwnUpdates in src/core/catalog.h. The result is in the branch "own-updates", main is not touched.
+# New versions of the applications get to the readers without a person, who signs an application only once, when it comes
+# into the catalogue. The robot checks the packages and signs only the versions, addresses and hashes, with its own key.
+# A reader takes nothing else from it, and only releases of the same repository, see addOwnUpdates in src/core/catalog.h. The result is in the branch "own-updates", main is not touched.
 on:
   schedule:
     - cron: "7,37 * * * *"
@@ -44,13 +44,9 @@ jobs:
             git fetch -q --depth 1 origin own-updates
             git show FETCH_HEAD:own.json > "$RUNNER_TEMP/last/own.json"
           fi
+          cmake -B build && cmake --build build -j --target check_catalog robot_sign
           python3 tools/own_updates.py "$RUNNER_TEMP/last/own.json" "$RUNNER_TEMP/new"
           if [ -e "$RUNNER_TEMP/new/own.json" ]; then echo "new=yes" >> "$GITHUB_OUTPUT"; fi
-      - name: Check the packages
-        if: steps.look.outputs.new
-        run: |
-          cmake -B build && cmake --build build -j --target check_catalog robot_sign
-          xargs build/check_catalog "$RUNNER_TEMP/new/catalog.json" < "$RUNNER_TEMP/new/packages.txt"
       - name: Sign
         if: steps.look.outputs.new
         env:
@@ -68,5 +64,5 @@ jobs:
           git rm -rfq --cached .
           cp "$RUNNER_TEMP/new/own.json" "$RUNNER_TEMP/new/own.json.minisig" .
           git add -f own.json own.json.minisig
-          git commit -qm "New versions of the owner's applications"
+          git commit -qm "New versions of the applications"
           git push -q --force origin HEAD:own-updates

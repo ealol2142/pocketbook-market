@@ -43,13 +43,20 @@ is shown only after the owner gives its form the label `approved`; an edit takes
 hides the text, and closing a form as "not planned" takes its confirmation out. Finished forms are closed by the robot, so
 the open ones wait for the owner. The file is not signed: it can show a text or "tested", never change what gets installed.
 
-## Own applications without a signature
-A robot publishes the new versions of the market, Brogue, Knihovníček and Checkers (`dama`) by itself; the release on GitHub is the approval.
-`.github/workflows/own-updates.yml` runs every half an hour and after a release of the market, checks the package and signs
-`own.json` with a key of its own into the branch `own-updates`. The market takes from it, since 0.5.5, only the version, the
-news, the address, the size and the SHA-256, and only for these four applications and their repositories (`OWN` in
-`src/core/catalog.cpp`). Everything else, new applications and those of others included, still goes through the signed
-catalogue.
+## New versions without a signature
+A person signs an application once, when it comes into the catalogue. A robot brings its new versions: the release on GitHub
+is the approval. `.github/workflows/own-updates.yml` runs every half an hour and after a release of the market, checks the
+packages with the code of the market and signs `own.json` with a key of its own into the branch `own-updates`. The market
+takes from it only the version, the news, the address, the size and the SHA-256 (`addOwnUpdates` in `src/core/catalog.h`).
+Which files belong to the application, its entry in the menu and the firmware it is for stay as a person signed them.
+- `apps`: the market, Brogue, Knihovníček and Checkers and their repositories (`OWN` in `src/core/catalog.cpp`), since 0.5.5.
+- `others`: all the other applications, since 0.6.1. The package must be a release of the same repository as in the signed
+  catalogue, otherwise the reader leaves the entry out.
+- `refused`: versions that did not pass the check. The reader keeps the older one, and the daily check
+  (`.github/workflows/updates.yml`) opens an issue about them and about packages that have got another name. Those need a
+  change in `catalog/apps` and a signature.
+- To stop an application, take it out of `catalog/apps` and sign the catalogue.
+- An application whose address is not a release on GitHub still gets its new versions with a signature.
 - News are optional: before the release put the file `catalog/news/<id>.json` into `main`, with the field `version` and
   the texts by language.
 - When the files of the package or the entries of the menu change, a new signed catalogue is needed too.
