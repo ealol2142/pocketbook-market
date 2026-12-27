@@ -1,6 +1,6 @@
 {
   "id": "dama",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "category": "games",
   "license": "GPL-3.0",
   "author": "misko903",
@@ -70,13 +70,13 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.3/checkers-pocketbook.zip",
+      "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.4/checkers-pocketbook.zip",
       "kind": "zip",
       "to": ""
     },
     {
       "platform": "rk3566",
-      "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.3/checkers-pocketbook.zip",
+      "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.4/checkers-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }

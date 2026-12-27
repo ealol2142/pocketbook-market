@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202612270147,
- "version": "2026.12.11",
+ "serial": 202612271042,
+ "version": "2026.12.12",
  "apps": [
   {
    "id": "abs-client",
@@ -157,7 +157,7 @@
   },
   {
    "id": "dama",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "category": "games",
    "license": "GPL-3.0",
    "author": "misko903",
@@ -227,37 +227,37 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.3/checkers-pocketbook.zip",
+     "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.4/checkers-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 786813,
-     "sha256": "312c78b5c568e5af777da2e1ef688d47569e1e6bd548c15034f666c3f1a715fc"
+     "size": 791984,
+     "sha256": "ea7161f689153cfde3682de37dabcd3747bfb7e3485682a177f43c14757a4295"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.3/checkers-pocketbook.zip",
+     "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.4/checkers-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 786813,
-     "sha256": "312c78b5c568e5af777da2e1ef688d47569e1e6bd548c15034f666c3f1a715fc"
+     "size": 791984,
+     "sha256": "ea7161f689153cfde3682de37dabcd3747bfb7e3485682a177f43c14757a4295"
     }
    ],
    "data": [
     "system/dama"
    ],
-   "icon": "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",
+   "icon": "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",
    "shots": [
     {
-     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/dama-d9d47b25dbd3.mkp",
-     "sha256": "d9d47b25dbd3af9a1af84ba2711b5595884c7fd2af4e6b8dba2b11d45ad9d88c"
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/dama-441c96b2ad44.mkp",
+     "sha256": "441c96b2ad44c8c299c96e0a90766cb122079ac4f8b9f860d86fc8b6d5d23c7b"
     },
     {
-     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/dama-60d8e9421474.mkp",
-     "sha256": "60d8e94214749476861c71b94df17f0230dee9de28caf0414cf11c89421e57e9"
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/dama-cfd715372c86.mkp",
+     "sha256": "cfd715372c869dc6d185ab74074ecc766e9412eb742ea2e3ebe633674005fdcb"
     },
     {
-     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/dama-058de2b4f76f.mkp",
-     "sha256": "058de2b4f76f1cdba02f681896d4e276a518a35090cb26622ca12aeaa4eadf55"
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/dama-ea3b01f28497.mkp",
+     "sha256": "ea3b01f2849748b0be64d04472937512648f10ed549be6798378bcc9c998bb36"
     }
    ]
   },
