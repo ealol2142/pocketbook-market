@@ -1,6 +1,6 @@
 {
   "id": "market",
-  "version": "0.5.9",
+  "version": "0.6.0",
   "category": "system",
   "license": "GPL-3.0",
   "author": "misko903",
@@ -46,25 +46,25 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.9/market-pocketbook.zip",
+      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.6.0/market-pocketbook.zip",
       "kind": "zip",
       "to": ""
     },
     {
       "platform": "rk3566",
-      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.9/market-pocketbook.zip",
+      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.6.0/market-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }
   ],
   "news": {
-    "sk": "V kategórii Hry sú odkazy na webové hry pre e-ink, otvoria sa v prehliadači čítačky.",
-    "cs": "V kategorii Hry jsou odkazy na webové hry pro e-ink, otevřou se v prohlížeči čtečky.",
-    "en": "The category Games has links to web games made for e-ink, they open in the browser of the reader.",
-    "de": "Die Kategorie Spiele hat Links zu Webspielen für E-Ink, sie öffnen sich im Browser des Readers.",
-    "pl": "W kategorii Gry są odnośniki do gier internetowych dla e-ink, otwierają się w przeglądarce czytnika.",
-    "fr": "La catégorie Jeux propose des liens vers des jeux Web pour l’encre électronique, ouverts dans le navigateur de la liseuse.",
-    "es": "La categoría Juegos tiene enlaces a juegos web para tinta electrónica, se abren en el navegador del lector.",
-    "it": "La categoria Giochi ha link a giochi web per e-ink, che si aprono nel browser del lettore."
+    "sk": "Hodnotenia: pri každej appke vidno, kde ju používatelia potvrdili a čo o nej píšu. Dá sa napísať komentár aj správa vývojárovi.",
+    "cs": "Hodnocení: u každé aplikace je vidět, kde ji uživatelé potvrdili a co o ní píšou. Lze napsat komentář i zprávu vývojáři.",
+    "en": "Reviews: each application shows where users confirmed it and what they say. You can write a comment or a message to the developer.",
+    "de": "Bewertungen: Bei jeder App steht, wo Nutzer sie bestätigt haben und was sie schreiben. Kommentare und Nachrichten an den Entwickler sind möglich.",
+    "pl": "Oceny: przy każdej aplikacji widać, gdzie potwierdzili ją użytkownicy i co o niej piszą. Można dodać komentarz lub napisać do twórcy.",
+    "fr": "Avis : chaque application indique où des utilisateurs l’ont confirmée et ce qu’ils en disent. On peut écrire un commentaire ou un message au développeur.",
+    "es": "Opiniones: cada aplicación muestra dónde la han confirmado los usuarios y qué dicen. Se puede escribir un comentario o un mensaje al desarrollador.",
+    "it": "Recensioni: ogni applicazione mostra dove gli utenti l’hanno confermata e che cosa ne dicono. Si può scrivere un commento o un messaggio allo sviluppatore."
   }
 }

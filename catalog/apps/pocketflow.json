@@ -2,6 +2,7 @@
   "id": "pocketflow",
   "version": "1.5.0",
   "category": "tools",
+  "menu_group": "services",
   "license": "MIT",
   "author": "ealol2142",
   "source": "https://github.com/ealol2142/PocketFlow",
@@ -9,17 +10,32 @@
     "en": "PocketFlow"
   },
   "summary": {
-    "en": "Transfer books over Wi-Fi in your browser"
+    "sk": "Prenos kníh cez Wi-Fi v prehliadači",
+    "cs": "Přenos knih přes Wi-Fi v prohlížeči",
+    "en": "Transfer books over Wi-Fi in your browser",
+    "de": "Bücher per WLAN im Browser übertragen",
+    "pl": "Przesyłanie książek przez Wi-Fi w przeglądarce",
+    "fr": "Transfert de livres par Wi-Fi via le navigateur",
+    "es": "Pasar libros por wifi desde el navegador",
+    "it": "Trasferire libri via Wi-Fi dal browser"
   },
   "description": {
-    "en": "Transfer books over Wi-Fi from a phone or computer via a browser or WebDAV. Edit EPUB covers and convert PDFs with local OCR. No account needed. Only use trusted networks. Anyone who can reach the reader can read, change or delete files without a password. Stop sharing when done. Optional cover searches send queries to Apple Books or Open Library."
+    "sk": "Pošle knihy do čítačky z mobilu alebo počítača cez prehliadač či WebDAV, bez účtu. Upraví obálky EPUB a prevedie PDF. Pozor: počas zdieľania môže ktokoľvek v tej istej sieti súbory v čítačke bez hesla čítať, meniť aj mazať. Používajte ho len v sieti, ktorej dôverujete, a potom ho ukončite.",
+    "cs": "Pošle knihy do čtečky z mobilu nebo počítače přes prohlížeč či WebDAV, bez účtu. Upraví obálky EPUB a převede PDF. Pozor: během sdílení může kdokoli ve stejné síti soubory ve čtečce bez hesla číst, měnit i mazat. Používejte ho jen v síti, které důvěřujete, a potom ho ukončete.",
+    "en": "Sends books to the reader from a phone or computer through a browser or WebDAV, without an account. Edits EPUB covers and converts PDFs. Careful: while sharing, anyone on the same network can read, change or delete the files on the reader without a password. Use it only on a network you trust and stop it when done.",
+    "de": "Schickt Bücher vom Handy oder Computer über den Browser oder WebDAV auf den Reader, ohne Konto. Bearbeitet EPUB-Cover und wandelt PDFs um. Achtung: Während der Freigabe kann jeder im selben Netz die Dateien auf dem Reader ohne Passwort lesen, ändern oder löschen. Nur in einem vertrauten Netz nutzen und danach beenden.",
+    "pl": "Wysyła książki na czytnik z telefonu lub komputera przez przeglądarkę albo WebDAV, bez konta. Edytuje okładki EPUB i konwertuje PDF. Uwaga: podczas udostępniania każdy w tej samej sieci może bez hasła czytać, zmieniać i usuwać pliki na czytniku. Używaj tylko w zaufanej sieci i potem zakończ udostępnianie.",
+    "fr": "Envoie des livres sur la liseuse depuis un téléphone ou un ordinateur, via le navigateur ou WebDAV, sans compte. Modifie les couvertures EPUB et convertit les PDF. Attention : pendant le partage, toute personne du même réseau peut lire, modifier ou supprimer les fichiers de la liseuse sans mot de passe. À utiliser sur un réseau de confiance, puis à arrêter.",
+    "es": "Envía libros al lector desde el móvil o el ordenador con el navegador o WebDAV, sin cuenta. Edita portadas EPUB y convierte PDF. Atención: mientras comparte, cualquiera en la misma red puede leer, cambiar o borrar los archivos del lector sin contraseña. Úselo solo en una red de confianza y deténgalo al terminar.",
+    "it": "Invia libri al lettore da telefono o computer tramite browser o WebDAV, senza account. Modifica le copertine EPUB e converte i PDF. Attenzione: durante la condivisione chiunque sulla stessa rete può leggere, modificare o eliminare i file del lettore senza password. Da usare solo su una rete fidata, e poi da fermare."
   },
   "main": "applications/PocketFlow.app",
   "tested": [
     "740-2"
   ],
   "languages": [
-    "en"
+    "en",
+    "ru"
   ],
   "menu": [
     {
