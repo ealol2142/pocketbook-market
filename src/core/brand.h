@@ -16,5 +16,7 @@ const char* const OWN_URL = "https://raw.githubusercontent.com/misko903/pocketbo
 
 // What users say, put together by tools/feedback.py. Not signed: it is only shown, see addFeedback.
 const char* const FEEDBACK_URL = "https://raw.githubusercontent.com/misko903/pocketbook-market/feedback/feedback.json";
+// Downloads and release notes, put together by tools/stats.py. Not signed either, see addStats.
+const char* const STATS_URL = "https://raw.githubusercontent.com/misko903/pocketbook-market/stats/stats.json";
 
 }  // namespace mk

@@ -41,7 +41,7 @@ public:
 
 private:
     enum class Screen { Main, More, List, Detail, About, Shots, Settings, Feedback, Address, Web, Comments };
-    enum class Filter { All, Updates, Installed, Category, Unsuitable, News, Search };  // Category and Search with a text
+    enum class Filter { All, Updates, Installed, Category, Unsuitable, News, Search, Popular };  // Category and Search with a text
     struct Row {
         std::string title, subtitle;
         Icon icon;
@@ -103,6 +103,14 @@ private:
     void press(int spot);
 
     void install(const App& app);  // also update and reinstall
+    // The list of the installed applications for another reader or after a reset, see readAppList in view.h.
+    std::string appList() const;  // from the storage and the memory card together; "" when there is none
+    bool storeAppList(const std::string& text) const;  // in the storage, and on the memory card when there is one
+    void saveApps();
+    std::vector<std::string> missingApps() const;  // those of the list that can be installed now
+    void askInstallApps();
+    bool offerApps();  // at the start of a market that has not installed anything yet; false when there is nothing to offer
+    void installApps(std::vector<std::string> ids, int done, std::vector<std::string> failed);  // one after another
     void updateAll(std::vector<std::string> ids, int done);  // one after another, stops at the first error
     void startInstall(const App& app, std::function<void(bool, const std::string&)> finish);
     void launch(const App& app);

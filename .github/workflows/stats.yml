@@ -1,0 +1,83 @@
+name: Downloads and web page
+
+# Counts of downloads and release notes for the readers, as stats.json in the branch "stats" (tools/stats.py), and the web
+# page of the market on GitHub Pages (tools/make_site.py). Once a day, after a change of the catalogue, and after the robot
+# has published new versions (own-updates.yml starts it). The page needs Settings, Pages, Source: GitHub Actions.
+on:
+  schedule:
+    - cron: "20 4 * * *"
+  push:
+    branches: [main]
+    paths: [catalog/**, docs/images/**, tools/stats.py, tools/make_site.py, tools/site.html, .github/workflows/stats.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency: stats
+
+jobs:
+  stats:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      pages: ${{ steps.pages.outputs.on }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: What is published
+        run: |
+          mkdir "$RUNNER_TEMP/last"
+          for name in own-updates/own feedback/feedback stats/stats; do
+            branch="${name%/*}" file="${name#*/}.json"
+            if [ -n "$(git ls-remote --heads origin "$branch")" ]; then
+              git fetch -q --depth 1 origin "$branch"
+              git show "FETCH_HEAD:$file" > "$RUNNER_TEMP/last/$file"
+            fi
+          done
+      - name: Count
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/stats.py "$RUNNER_TEMP/last/stats.json" "$RUNNER_TEMP/stats.json"
+      - name: Make the page
+        run: |
+          cp "$RUNNER_TEMP/stats.json" "$RUNNER_TEMP/last/"
+          python3 tools/make_site.py "$RUNNER_TEMP/last" "$RUNNER_TEMP/site"
+      - name: Is GitHub Pages on
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null)" = workflow ]; then
+            echo "on=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::The page is not published: choose GitHub Actions in Settings, Pages, Source"
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+      - name: Publish the numbers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan stats-new
+          git rm -rfq --cached .
+          cp "$RUNNER_TEMP/stats.json" .
+          git add -f stats.json
+          git commit -qm "Downloads and release notes"
+          git push -q --force origin HEAD:stats
+
+  page:
+    needs: stats
+    if: needs.stats.outputs.pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

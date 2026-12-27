@@ -214,6 +214,39 @@ std::string newsText(const App& app, const std::string& lang) {
            pick(app.summary, lang);
 }
 
+std::string numberText(long long n) {
+    std::string s = std::to_string(n);
+    for (int i = static_cast<int>(s.size()) - 3; i > 0; i -= 3) s.insert(i, "\xC2\xA0");
+    return s;
+}
+
+std::vector<std::string> readAppList(const std::string& text) {
+    std::vector<std::string> ids;
+    std::istringstream lines(startsWith(text, "\xEF\xBB\xBF") ? text.substr(3) : text);  // an editor may have added the mark
+    for (std::string line; std::getline(lines, line);) {
+        std::string id;
+        std::istringstream(line.substr(0, line.find('#'))) >> id;
+        if (!id.empty() && std::find(ids.begin(), ids.end(), id) == ids.end()) ids.push_back(id);
+    }
+    return ids;
+}
+
+std::string writeAppList(const std::vector<std::string>& ids, const Catalog& catalog, const std::string& lang) {
+    std::string out = "# PB Community Market\n# " + std::string(T("app_list_hint")) + "\n";
+    for (const std::string& id : ids) {
+        const App* a = catalog.find(id);
+        out += id + (a ? "  # " + pick(a->name, lang) : "") + "\n";
+    }
+    return out;
+}
+
+std::string changeAppList(const std::string& text, const std::string& id, bool present, const Catalog& catalog, const std::string& lang) {
+    std::vector<std::string> ids = readAppList(text);
+    ids.erase(std::remove(ids.begin(), ids.end(), id), ids.end());
+    if (present) ids.push_back(id);
+    return writeAppList(ids, catalog, lang);
+}
+
 std::string errorText(const std::string& err, const Catalog& catalog, const std::string& lang) {
     auto is = [&](const char* prefix) { return startsWith(err, prefix); };
     if (is("conflict: ")) {

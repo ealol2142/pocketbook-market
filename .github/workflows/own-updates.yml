@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # starts stats.yml
 
 concurrency: own-updates
 
@@ -66,3 +67,8 @@ jobs:
           git add -f own.json own.json.minisig
           git commit -qm "New versions of the applications"
           git push -q --force origin HEAD:own-updates
+      - name: Release notes and the web page
+        if: steps.look.outputs.new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run stats.yml --repo "$GITHUB_REPOSITORY" --ref main

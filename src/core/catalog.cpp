@@ -371,6 +371,21 @@ bool addFeedback(const std::string& json, Catalog& catalog) {
     return true;
 }
 
+bool addStats(const std::string& json, Catalog& catalog) {
+    const size_t MAX_NOTES = 4000;  // bytes
+    std::unique_ptr<cJSON, void (*)(cJSON*)> root(cJSON_Parse(json.c_str()), cJSON_Delete);
+    const cJSON *format = item(root.get(), "format"), *list = item(root.get(), "apps");
+    if (!cJSON_IsNumber(format) || format->valueint != 1 || !cJSON_IsObject(list)) return false;
+    for (App& a : catalog.apps) {
+        const cJSON *entry = item(list, a.id.c_str()), *n = item(entry, "downloads");
+        a.downloads = cJSON_IsNumber(n) && n->valuedouble > 0 && n->valuedouble < 1e12 ? static_cast<long long>(n->valuedouble) : 0;
+        a.notes = str(entry, "version") == a.version ? str(entry, "notes") : "";
+        if (a.notes.size() > MAX_NOTES) a.notes.clear();
+    }
+    catalog.stats = json;
+    return true;
+}
+
 std::string mainFile(const App& app, const Build& build) {
     return build.launcher ? "applications/" + app.id + "/" + app.id : app.main;
 }

@@ -33,6 +33,8 @@ enum class Icon {
     Off,
     Picture,
     Reviews,
+    Popular,
+    Save,
     Undo,    // the previous version
     Trash,
     App,     // the application icon (app_icon_data.inc)

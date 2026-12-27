@@ -21,7 +21,9 @@ For firmware 6.x. Browse, install, update and remove apps right on the reader, w
 - Installs an app with one tap and puts its icon into the right group in the menu of the reader: General, Services or Games. Some apps appear there only after the reader is turned off completely and on again; the market tells you so.
 - Works with the keys too: Forward and Back turn pages, pictures and apps. On readers with arrows a frame shows the choice and OK confirms it.
 - Looks for new versions when you open it and updates the apps and itself. This can be switched off in the settings.
-- Searches by name, description or author, accents do not matter, and lists what is new in the catalogue.
+- Searches by name, description or author, accents do not matter, and lists what is new in the catalogue and what is downloaded the most.
+- Says what an update brings before you install it.
+- Saves the list of your apps to a file, so that another reader, or this one after a reset, gets them all at once.
 - Goes back to the previous version when an update does not work for you.
 - Removes an app and asks whether to keep its settings.
 - Shows on which models users confirmed an app and what they say about it. You can confirm it, comment on it or write to its developer: scan a QR code and a form opens on your phone.
@@ -134,7 +136,9 @@ odstránite priamo v čítačke, bez počítača.
 - Appku nainštaluje jedným ťuknutím a jej ikonu zaradí do správnej skupiny v ponuke čítačky: Všeobecné, Služby alebo Hry. Niektoré appky sa tam ukážu až po úplnom vypnutí a zapnutí čítačky, market na to upozorní.
 - Dá sa ovládať aj tlačidlami: Dopredu a Dozadu listujú stránky, obrázky aj appky. Na čítačkách so šípkami ukazuje výber rámik a potvrdí ho OK.
 - Pri otvorení hľadá nové verzie, aktualizuje appky aj sám seba. V nastaveniach sa to dá vypnúť.
-- Hľadá podľa názvu, popisu aj autora, aj bez diakritiky, a ukáže, čo je v katalógu nové.
+- Hľadá podľa názvu, popisu aj autora, aj bez diakritiky, a ukáže, čo je v katalógu nové a čo sa sťahuje najviac.
+- Pred aktualizáciou ukáže, čo prinesie.
+- Zoznam vašich appiek uloží do súboru. Na inej čítačke, alebo na tejto po resete, ich potom nainštaluje všetky naraz.
 - Keď vám aktualizácia nesadne, vráti predošlú verziu.
 - Appku odstráni a opýta sa, či si má nechať jej nastavenia.
 - Ukáže, na ktorých modeloch appku potvrdili používatelia a čo o nej píšu. Môžete ju potvrdiť, okomentovať alebo napísať jej vývojárovi: naskenujete QR kód a v mobile sa otvorí formulár.
