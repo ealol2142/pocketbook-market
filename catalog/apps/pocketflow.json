@@ -1,0 +1,43 @@
+{
+  "id": "pocketflow",
+  "version": "1.5.0",
+  "category": "tools",
+  "license": "MIT",
+  "author": "ealol2142",
+  "source": "https://github.com/ealol2142/PocketFlow",
+  "name": {
+    "en": "PocketFlow"
+  },
+  "summary": {
+    "en": "Transfer books over Wi-Fi in your browser"
+  },
+  "description": {
+    "en": "Transfer books over Wi-Fi from a phone or computer via a browser or WebDAV. Edit EPUB covers and convert PDFs with local OCR. No account needed. Only use trusted networks. Anyone who can reach the reader can read, change or delete files without a password. Stop sharing when done. Optional cover searches send queries to Apple Books or Open Library."
+  },
+  "main": "applications/PocketFlow.app",
+  "tested": [
+    "740-2"
+  ],
+  "languages": [
+    "en"
+  ],
+  "menu": [
+    {
+      "id": "U_pocketflow",
+      "path": "applications/PocketFlow.app",
+      "title": {
+        "en": "PocketFlow"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/ealol2142/PocketFlow/releases/download/v1.5.0/PocketFlow-PocketBook-Market.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "from": "applications/",
+      "max_firmware": "6.10"
+    }
+  ]
+}

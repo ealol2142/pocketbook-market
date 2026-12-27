@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202612270116,
- "version": "2026.12.10",
+ "serial": 202612270146,
+ "version": "2026.12.11",
  "apps": [
   {
    "id": "abs-client",
@@ -1912,6 +1912,52 @@
      "sha256": "2469e534b240fdbb32fb59c04c688f79862ee3d52dc4413b03165da98d6d9e0d"
     }
    ]
+  },
+  {
+   "id": "pocketflow",
+   "version": "1.5.0",
+   "category": "tools",
+   "license": "MIT",
+   "author": "ealol2142",
+   "source": "https://github.com/ealol2142/PocketFlow",
+   "name": {
+    "en": "PocketFlow"
+   },
+   "summary": {
+    "en": "Transfer books over Wi-Fi in your browser"
+   },
+   "description": {
+    "en": "Transfer books over Wi-Fi from a phone or computer via a browser or WebDAV. Edit EPUB covers and convert PDFs with local OCR. No account needed. Only use trusted networks. Anyone who can reach the reader can read, change or delete files without a password. Stop sharing when done. Optional cover searches send queries to Apple Books or Open Library."
+   },
+   "main": "applications/PocketFlow.app",
+   "tested": [
+    "740-2"
+   ],
+   "languages": [
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_pocketflow",
+     "path": "applications/PocketFlow.app",
+     "title": {
+      "en": "PocketFlow"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/ealol2142/PocketFlow/releases/download/v1.5.0/PocketFlow-PocketBook-Market.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "from": "applications/",
+     "max_firmware": "6.10",
+     "size": 10515414,
+     "sha256": "a8cb76f25eea1efb215cc600ca5aa793633d1a42591a01a614b6d145286c2c80"
+    }
+   ],
+   "icon": "eNrtmXtUFPcVx+/M7OwujxVBEBAVFXwcBaRqaOuzWqMmEh/VmBijR2vRmKQmrT3GF9omOT1JGqPHmkRNfbUnxqDSNFET1Hpi1EbF+qoCIqj4ABXfIrC785vbO7PCPtyd3RnsH83x/sFZdmd+n/n9fvd37/feQXxsj+2HYjLitS9+P23c0Cc1bPCIZ3+5YOU359UbZJ0ECe0bftos0moxi9pmNlvDIpq1H7u4mChMD8aBm7uGAwAHwU29hrM0z1hUgehkoSPmRAMIdK+pZWpGekDL6JQcJzaSrAlj9tC9cogLNdcKFoBnPtl/urziooZVnCsvPb5zxat9wohCmISxR5A5Q9lteUM0hEH2nkoptGmz2xXHPp0UQ7MGaD+vFu0hMGq7gRlmXFA+shDMddfVwiVZACJYB+5DKeiusL+aOH5kFe1fiG5CT6LO+NTydDBx0HkDykFX4Ames+xCpy5/l1XM4dk0EUhc6mRBIFU2gOwrsqT71Eoy1n2eRpCo91mQ5dpMjBUOlA3EBnKpfYNpM6OXB/HhXHLEPUYQCqUOS0YTJG4zHTINy7GCWISSwThXh2Uj6XB1PKo5wlgLtCzxuEKWNIw95Hz1WDyAfHjYXa3VGmyGlDId81D22huyPwXE5ku1hhgoQudyzwvKigNa2YWr9ofiugPXRFggpSp0hrQjKzW1o3/rnDVkwru7T99GLxdhzqopwIe/hiw0BsOrvYNF99jXDtz0ojjw2xgB2l0PmVGZwfO84N94BcHT3+eKnF5R9e4bwEX8IfAB8GWk05OOHjfWjz2b3TslJsKkBNzoNZ7R1ol7wnjIZHoY/QIfqLu7Z6WYOI7jf+exxXTXRIDmB1EHo29t4GlTkFrdAXgwzWcei4UbgDMvfFQMZchLk2i5TJuYRyo9Ggcw6FEwKKK7vr/xG5pJcrXHYl0cDhBX01SGLKnRgqnrdWU0pfNFdQ2XyVj7JoDt+6YxmIMGr/hg+nfqIZfxhA24NjfdDPwMIHJ9UxiMPPXeymEpzU19DpKn0q+OaTSRfzYeRYbfAxeWa5whkyuXLeipKhHbFpcOkffRccxtvE7Ck2aw/MowgxTUjQWZJMDogJtzq2XXjtwiYTnxlptRHA2W540yaBKrBwgq4Kn3C241bnJHgMHVDXFQwtI2YB5ujEFaovKVWEWotnolvxQbNkDGml4AWVfcjLIOYH7SEIMkW+FTQMm0xczttQ+8y8W43xlgwDU340xrMGcbYdDa73pC0cK/yKMvHO4MKGM17cd47/0wG9kPWqiCbhAOsfOvE4F5RnNpK/nVO3Y345TIGfIrCQ+kk9xOWedbAzCsG0LC/V8+52OBfoaEZwcRIu0rtHunOPpvHZUgmbc83C8fIGKtbgaT7k4hpdlxN4koLwIhvojlOchzumOJ408Ur/bqZjjwkxYixP3NC6GewOtrW9BujKj3mFjVeICYa3oZEp7vC6L5TQ+ES/PcODwZBA66XpY98kdRCkBP3fnDjgsFAbJveRcNdy8VPM+TLoSMUq+EvgN400xZJ4Om34+DVltkd26Xa65uy2mpxq2wpy977DfD2rkcROTrnYcDl0dR1HMX4fbqvBeiXLWmmPwReooQCf+TCZBUJ+tmrE6AxI0Nmp+dfL25S8LxQqcPa7w0Ic15LQj8JNTLkGW2pN86Wd1mGc9MNHOu+j919iHfoomC7lDK5jvQgGaQ6pjL+esXRfHqImUuOnrf8XCix7/wIgzUKAqD5Q+GJVlm4HhImnfydr2fAZzscA/g4jZq6CWtmKiudUErJckmr7hYi4gPD8Sk+llKkeNworF50Drkt1ScdU65M0BDyY6rIkW+7UGN0kA7f0j4ZTw9ZOtt9wJ1rGpxWysQw+aiVt9Ei0GCnNI0dD+CGECU1+LOzvQQw6sl2RjDgcczCdHzRKCuG6vHb7pRnkwv0S4oNXxXqnyBEFQX+18HmZTW+lTKMF32onaHKSBDtrO3rRaI3+m/e8QoNVYtiiVE6tfBui0a+SM/iTfZlmG9vwJaOYr5oxTJ0qMApSBtikAMJx5PB6uQU2+XfXpqklMB2He+Hq9IlsEHgiICxnZ2ZSQdvd5FjnrJ6Wmu8Ur/PrOdcjTjZpwPoafon8Gc8rxwM3TzU+PZL/37qz8OMysEsc9a1O7GaDEk3BTPmU0vlR444rbCA3t3f7l64XPdQE1Upow5lSiF0rMMMI+zXelohbVpl9yu0dq3ig13twJiesw6TZMKqSnly0ij2pmi32xRo4csxnR8esU9b+2og3GxA8AQYqxK5ASeF0yCyW2CaLZGxsQn/3jG+ioPga2bURED3Lg6+vDR+BcnvuhtE3Jmzl265dAdtbaSdLTufBhnBY6bbtd8LcCcEtPXG/RhnKKk+obSwvTfUJZl2UDr0ZNBt28it1zD8NGaN6NmPoBwDP+HDHLd4QBRdWqaDty4bCLjmJnn+jNEzXFYExikpJZRtF5MG44fT83xa9Nypn6KOt3KkyHJ53sDNKuiB/04yeTvfZRJEEx8yka93XkPBsM8Ey8MVT68pNG0NOei0yjDieeygLN+reShE8MTW/tYUuv41ESOImX3s4wZZDCH/T2qVAa5Us6Zvft8bVdhXhplvvhNurvzjQwnFrQROdt3KPuTnIpdmmKzCJHvMYdskGHHkh5gNk1+8JDeCdZRfx8x7ydqr/IOM+q7dqx4hhbiR+V+ZAwFQcTi3ETSOS3eumngPYbKkGuxfCzptfjtviPIKgCLVv2cHAqSV6Jen2pglMpYnE1D2D506zVZeX+mjo93Cv88CMAK0P8fyCRj8arTZdzTnxbK9g7l54ao1PD71cLPfp2mvAqEdjMrUWIGY2KXw/nxyvuxd72GkGqunTm0bckU0lFKjyxpyNaQX8/6YbQdIXICtFymDCGfKyk6eeLo4W/zls6d3DcSXDJHaDtiS+gSwR9DffXaZbMyhnN7r+SEqDAvGWJJSJu+V2mRGc4fPxOVBw0fVU7ameGFXg/Gdr1L58OiE7vP2o1NIhBDUXwJi52KTzK8MsokkOIRRUu4LbpFpzFvb72sHsimZd+XbWLk1MuN2vv0lDETpr7623lLP99/ztUt1itC/Ni1l0fvD5DajImQx/bY/s/tvzr98b8="
   },
   {
    "id": "pocketpuzzles",
