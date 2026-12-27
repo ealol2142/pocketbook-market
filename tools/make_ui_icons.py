@@ -34,6 +34,8 @@ ICONS = {
     "More": '<path d="M14 27H86M14 50H86M14 73H86"/>',
     **{name.capitalize(): DRAWN[name] for name in ("library", "reading", "audio", "tools", "games")},
     "Web": '<circle cx="50" cy="50" r="40"/><ellipse cx="50" cy="50" rx="17" ry="40"/><path d="M10 50H90M16 30H84M16 70H84"/>',
+    "Search": '<circle cx="42" cy="42" r="30"/><path d="M64 64L89 89"/>',
+    "New": '<path d="M50 9L62 37L91 40L69 60L76 89L50 73L24 89L31 60L9 40L38 37Z"/>',
 }
 
 if __name__ == "__main__":

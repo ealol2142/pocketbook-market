@@ -6,6 +6,8 @@ Looks for releases newer than in the signed catalog/catalog.json. When there is 
 build/check_catalog. The reader takes only the version, the news and the addresses over from own.json:
   apps      the owner's own applications, listed in src/core/catalog.cpp; the market takes them since 0.5.5
   others    all the other ones, since 0.6.1; a person signs them once, when they come into the catalogue
+  dates     since when the catalogue has each application and its version, for "What is new" since 0.6.1;
+            catalog/dates.json has those from the time before this field
   refused   versions of the others that did not pass the check, so that they are not downloaded again; not for readers
 News are optional: catalog/news/<id>.json with "version" and the languages.
 """
@@ -121,8 +123,18 @@ def other(app, last, refused, catalog, folder):
     return entry(app)
 
 
+def dates(catalog, known, minute):
+    path = os.path.join(root, "catalog", "dates.json")
+    known = {**(load(path) if os.path.exists(path) else {}), **known}
+    result = {}
+    for app in catalog["apps"]:
+        d = known.get(app["id"], {"version": app["version"], "added": minute, "updated": minute})
+        result[app["id"]] = d if d["version"] == app["version"] else {**d, "version": app["version"], "updated": minute}
+    return result
+
+
 def main(last_path, folder):
-    last = {"serial": 0, "apps": [], "others": [], "refused": {}}
+    last = {"serial": 0, "apps": [], "others": [], "refused": {}, "dates": {}}
     if os.path.exists(last_path):
         last.update(load(last_path))
     catalog = load(os.path.join(root, "catalog", "catalog.json"))
@@ -142,8 +154,10 @@ def main(last_path, folder):
                 sys.exit(f"{app['id']} {app['version']} did not pass the check")
             apps.append(entry(app))
             print(app["id"], app["version"])
-    result = {"apps": apps, "others": others, "refused": refused}
-    if not any(result.values()) or all(result[k] == last[k] for k in result):
+    now = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Bratislava"))
+    minute = int(now.strftime("%Y%m%d%H%M"))
+    result = {"apps": apps, "others": others, "refused": refused, "dates": dates(catalog, last["dates"], minute)}
+    if all(result[k] == last[k] for k in result):
         return print("Nothing new")
     # a package replaced under a published version is not an update
     known = {a["id"]: a for a in last["apps"]}
@@ -151,8 +165,7 @@ def main(last_path, folder):
         k = known.get(a["id"])
         if k and k["version"] == a["version"] and k["builds"] != a["builds"]:
             sys.exit(f"{a['id']} {a['version']}: the package is not the one published before")
-    now = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Bratislava"))
-    serial = max(int(now.strftime("%Y%m%d%H%M")), last["serial"] + 1)
+    serial = max(minute, last["serial"] + 1)
     save(os.path.join(folder, "own.json"), {"format": 1, "serial": serial, **result})
     save(os.path.join(folder, "catalog.json"), catalog)
 

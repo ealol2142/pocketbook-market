@@ -339,6 +339,12 @@ bool addOwnUpdates(const std::string& json, const std::string& minisig, const st
     cJSON_ArrayForEach(j, item(root.get(), "others"))
         for (App& a : apps)
             if (a.id == str(j, "id") && !ownApp(a.id) && compareVersions(str(j, "version"), a.version) > 0) takeVersion(j, false, a);
+    for (App& a : apps) {
+        const cJSON* dates = item(item(root.get(), "dates"), a.id.c_str());
+        const cJSON *added = item(dates, "added"), *updated = item(dates, "updated");
+        a.added = cJSON_IsNumber(added) ? static_cast<long long>(added->valuedouble) : 0;
+        a.updated = cJSON_IsNumber(updated) ? static_cast<long long>(updated->valuedouble) : 0;
+    }
     catalog.apps = apps;
     catalog.ownSerial = serial;
     err.clear();

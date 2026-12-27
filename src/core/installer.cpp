@@ -2,6 +2,7 @@
 
 #include <dirent.h>
 #include <sys/stat.h>
+#include <sys/statvfs.h>
 #include <unistd.h>
 
 #include <algorithm>
@@ -116,6 +117,7 @@ void Installer::load() {
         r.version = str(j, "version");
         r.main = str(j, "main");
         r.mainHash = str(j, "main_sha256");
+        r.skip = str(j, "skip");
         r.menu = list(j, "menu");
         // checked again: this file lies on a storage anybody can write to over USB
         for (const std::string& f : list(j, "files"))
@@ -133,6 +135,7 @@ bool Installer::save(std::string& err) const {
         cJSON_AddStringToObject(j, "version", e.second.version.c_str());
         cJSON_AddStringToObject(j, "main", e.second.main.c_str());
         cJSON_AddStringToObject(j, "main_sha256", e.second.mainHash.c_str());
+        if (!e.second.skip.empty()) cJSON_AddStringToObject(j, "skip", e.second.skip.c_str());
         addList(j, "files", e.second.files);
         addList(j, "data", e.second.data);
         addList(j, "menu", e.second.menu);
@@ -167,7 +170,7 @@ Installer::Seen Installer::lookAtFiles(const App& app) const {
     if (found.empty() && same) found = record.version;
     if (found.empty()) return {State::Changed, ""};
     const int order = compareVersions(found, app.version);
-    if (order < 0) return {State::Update, found};
+    if (order < 0) return {record.skip == app.version ? State::Installed : State::Update, found};
     return {order > 0 && found != record.version ? State::Changed : State::Installed, found};
 }
 
@@ -205,8 +208,87 @@ std::string Installer::versionInFiles(const App& app, const Installed* record) c
 }
 
 bool Installer::install(const App& app, const Build& build, const std::string& package, std::string& err) {
-    seen_.clear();
     recover();
+    Installed record;
+    record.version = app.version;
+    record.main = mainFile(app, build);
+    record.data = app.data;
+    for (const MenuItem& m : app.menu) record.menu.push_back(m.id);
+    seen_.clear();
+    // the market itself is not kept: a broken one could not bring the old one back
+    std::string keep = records_.count(app.id) && app.id != MARKET_ID ? version(app) : "";
+    if (keep == app.version) keep.clear();
+    return replace(app.id, record, keep, [&](const Put& put) { return unpack(package, app, build, put, err); }, err);
+}
+
+std::string Installer::previous(const std::string& id) const {
+    std::string text;
+    if (!records_.count(id) || !readFile(previousDir(id) + "/previous.json", text)) return "";
+    return str(Json(cJSON_Parse(text.c_str()), cJSON_Delete).get(), "version");
+}
+
+bool Installer::restore(const App& app, std::string& err) {
+    recover();
+    seen_.clear();
+    const std::string dir = previousDir(app.id);
+    std::string text;
+    err = "write: previous.json";
+    if (!validId(app.id) || !records_.count(app.id) || !readFile(dir + "/previous.json", text)) return false;
+    const Json root(cJSON_Parse(text.c_str()), cJSON_Delete);
+    Installed record;
+    record.version = str(root.get(), "version");
+    record.main = str(root.get(), "main");
+    record.menu = list(root.get(), "menu");
+    record.skip = version(app);
+    for (const std::string& d : list(root.get(), "data"))
+        if (removableData(d)) record.data.push_back(d);
+    const std::vector<std::string> files = list(root.get(), "files");
+    const bool ok = replace(app.id, record, "", [&](const Put& put) {
+        for (size_t i = 0; i < files.size(); ++i) {
+            std::string content;
+            if (!installablePath(files[i], app.id) || !readFile(dir + "/" + std::to_string(i), content)) {
+                err = "write: " + files[i];
+                return false;
+            }
+            if (!put(files[i], content)) return false;
+        }
+        return true;
+    }, err);
+    if (ok) {
+        removeTree(dir);
+        err.clear();
+    }
+    return ok;
+}
+
+void Installer::forgetPrevious() { removeTree(dir_ + "/previous"); }
+
+// The old files are in backup/ now, by the numbers of the moves. A power cut in here only loses them.
+void Installer::keepPrevious(const std::string& id, const Installed& old, const std::vector<Move>& moves) const {
+    const long long SPARE = 100LL * 1024 * 1024;
+    struct statvfs s;
+    const std::string dir = previousDir(id);
+    removeTree(dir);
+    if (statvfs(root_.c_str(), &s) != 0 || static_cast<long long>(s.f_bavail) * static_cast<long long>(s.f_frsize) < SPARE) return;
+    if (!makeDirs(dir)) return;
+    std::vector<std::string> files;
+    for (size_t n = 0; n < moves.size(); ++n) {
+        if (moves[n].isNew) continue;
+        if (std::rename(backup(n).c_str(), (dir + "/" + std::to_string(files.size())).c_str()) != 0) return removeTree(dir);
+        files.push_back(moves[n].path);
+    }
+    Json j(cJSON_CreateObject(), cJSON_Delete);
+    cJSON_AddStringToObject(j.get(), "version", old.version.c_str());
+    cJSON_AddStringToObject(j.get(), "main", old.main.c_str());
+    addList(j.get(), "files", files);
+    addList(j.get(), "data", old.data);
+    addList(j.get(), "menu", old.menu);
+    if (!writeFileAtomic(dir + "/previous.json", print(j.get()))) removeTree(dir);  // the last: without it there is none
+}
+
+bool Installer::replace(const std::string& id, Installed record, const std::string& keep,
+                        const std::function<bool(const Put&)>& source, std::string& err) {
+    seen_.clear();
     removeTree(dir_ + "/stage");
     removeTree(dir_ + "/backup");
     if (!makeDirs(dir_ + "/stage") || !makeDirs(dir_ + "/backup")) {
@@ -215,17 +297,12 @@ bool Installer::install(const App& app, const Build& build, const std::string& p
     }
     std::map<std::string, std::string> owners;  // lower case: FAT does not tell "A" from "a"
     for (const auto& e : records_)
-        if (e.first != app.id)
+        if (e.first != id)
             for (const std::string& f : e.second.files) owners[toLower(f)] = e.first;
 
-    Installed record;
-    record.version = app.version;
-    record.main = mainFile(app, build);
-    record.data = app.data;
-    for (const MenuItem& m : app.menu) record.menu.push_back(m.id);
     std::vector<Move> moves;
     std::set<std::string> fresh;
-    bool ok = unpack(package, app, build, [&](const std::string& path, const std::string& content) {
+    bool ok = source([&](const std::string& path, const std::string& content) {
         auto owner = owners.find(toLower(path));
         if (owner != owners.end()) {
             err = "conflict: " + owner->second;
@@ -249,7 +326,7 @@ bool Installer::install(const App& app, const Build& build, const std::string& p
         record.files.push_back(path);
         fresh.insert(toLower(path));
         return true;
-    }, err);
+    });
     if (ok && record.mainHash.empty()) {
         err = "package: " + record.main + " is missing";
         ok = false;
@@ -258,7 +335,7 @@ bool Installer::install(const App& app, const Build& build, const std::string& p
         finish();
         return false;
     }
-    auto old = records_.find(app.id);
+    auto old = records_.find(id);
     if (old != records_.end())
         for (const std::string& f : old->second.files)
             if (!fresh.count(toLower(f)) && fileExistsOnDisk(abs(f))) {
@@ -277,8 +354,8 @@ bool Installer::install(const App& app, const Build& build, const std::string& p
         cJSON_AddBoolToObject(j, "drop", m.drop);
         cJSON_AddItemToArray(a, j);
     }
-    cJSON_AddStringToObject(journal.get(), "id", app.id.c_str());
-    cJSON_AddStringToObject(journal.get(), "version", app.version.c_str());
+    cJSON_AddStringToObject(journal.get(), "id", id.c_str());
+    cJSON_AddStringToObject(journal.get(), "version", record.version.c_str());
     if (!writeFileAtomic(dir_ + "/journal.json", print(journal.get()))) {
         err = "write: journal.json";
         finish();
@@ -307,7 +384,7 @@ bool Installer::install(const App& app, const Build& build, const std::string& p
     const std::map<std::string, Installed> before = records_;
     if (ok) {
         sync();
-        records_[app.id] = record;
+        records_[id] = record;
         if (!step()) return false;
         ok = save(err);  // from here on it is the new version
     }
@@ -319,6 +396,14 @@ bool Installer::install(const App& app, const Build& build, const std::string& p
     }
     sync();
     if (!step()) return false;
+    if (!keep.empty()) {
+        Installed was = before.at(id);
+        was.version = keep;
+        // without the journal nobody takes back what goes out of backup/
+        std::remove((dir_ + "/journal.json").c_str());
+        sync();
+        keepPrevious(id, was, moves);
+    }
     finish();
     for (const Move& m : moves)
         if (m.drop) removeEmptyDirs(m.path);
@@ -395,6 +480,7 @@ bool Installer::remove(const std::string& id, bool withData, std::string& err) {
         return false;
     }
     const Installed r = it->second;
+    if (validId(id)) removeTree(previousDir(id));
     // the main file last: until it is gone the application still counts as installed and can be removed again
     for (const std::string& f : r.files)
         if (f != r.main) {

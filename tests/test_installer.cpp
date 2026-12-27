@@ -187,6 +187,62 @@ TEST(install_survives_a_power_cut) {
     }
 }
 
+TEST(going_back_to_the_previous_version) {
+    Reader r;
+    const mk::App one = makeApp("1.0", V1), two = makeApp("2.0", V2);
+    CHECK(r.install(one, V1));
+    CHECK_EQ(r.in.previous("notes"), "");
+    CHECK(!r.in.restore(one, r.err));
+    CHECK(r.hasV1());
+    CHECK(r.install(two, V2));
+    CHECK_EQ(r.in.previous("notes"), "1.0");
+    CHECK(r.install(two, V2));  // the same version again
+    CHECK_EQ(r.in.previous("notes"), "1.0");
+    CHECK(r.in.restore(two, r.err));
+    CHECK(r.hasV1() && r.clean());
+    CHECK_EQ(r.in.previous("notes"), "");
+    mk::Installer again(r.root);
+    again.load();
+    CHECK_EQ(again.version(two), "1.0");
+    CHECK(again.state(two) == mk::State::Installed);  // not offered again, but the next one is
+    CHECK(again.state(makeApp("2.1", V2)) == mk::State::Update);
+    CHECK(again.install(two, two.builds[0], V2, r.err));
+    CHECK(r.hasV2());
+    CHECK_EQ(again.previous("notes"), "1.0");
+    CHECK(again.remove("notes", false, r.err));
+    CHECK(r.hasNothing());
+    CHECK(!mk::isDir(r.root + "/applications/market/data/previous/notes"));
+}
+
+TEST(going_back_survives_a_power_cut) {
+    bool finished = false;
+    for (int cut = 0; !finished && cut < 50; ++cut) {
+        Reader r;
+        const mk::App one = makeApp("1.0", V1), two = makeApp("2.0", V2);
+        CHECK(r.install(one, V1) && r.install(two, V2));
+        int left = cut;
+        r.in.beforeStep = [&] { return left-- > 0; };
+        finished = r.in.restore(two, r.err);
+        mk::Installer after(r.root);
+        after.load();
+        CHECK(r.hasV1() || r.hasV2());
+        CHECK(r.clean());
+        if (r.hasV2()) CHECK_EQ(after.previous("notes"), "1.0");  // it can be tried again
+    }
+    CHECK(finished);
+}
+
+TEST(previous_version_touches_only_its_own_files) {
+    Reader r;
+    CHECK(r.install(makeApp("1.0", V1), V1) && r.install(makeApp("2.0", V2), V2));
+    put(r.root + "/Books/book.epub", "book");
+    put(r.root + "/applications/market/data/previous/notes/previous.json",
+        R"({"version":"1.0","main":"applications/notes.app","files":["applications/notes.app","Books/book.epub"]})");
+    CHECK(!r.in.restore(makeApp("2.0", V2), r.err));
+    CHECK(r.hasV2() && r.clean());
+    CHECK_EQ(r.at("Books/book.epub"), "book");
+}
+
 TEST(install_conflict_with_another_app) {
     Reader r;
     CHECK(r.install(makeApp("1.0", V1), V1));

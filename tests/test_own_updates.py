@@ -48,7 +48,21 @@ class OwnUpdates(unittest.TestCase):
             self.last = own_updates.load(path)
             return self.last
 
+    def test_dates(self):
+        first = self.run_robot()["dates"]
+        self.assertEqual(set(first), {"market", "notes", "clock"})
+        self.last["dates"] = {k: {**d, "added": 5, "updated": 5} for k, d in first.items()}
+        self.assertIsNone(self.run_robot())
+        self.releases["notes"] = "v1.1"
+        self.apps.append(app("chess"))
+        new = self.run_robot()["dates"]
+        self.assertEqual(new["clock"], {"version": "1.0", "added": 5, "updated": 5})
+        self.assertEqual((new["notes"]["version"], new["notes"]["added"]), ("1.1", 5))
+        self.assertGreater(new["notes"]["updated"], 5)
+        self.assertEqual(new["chess"]["added"], new["chess"]["updated"])
+
     def test_new_versions(self):
+        self.run_robot()  # the dates
         self.assertIsNone(self.run_robot())
         self.releases = {"market": "v2.0", "notes": "v1.1", "clock": OSError("busy")}
         result = self.run_robot()

@@ -1,11 +1,11 @@
 {
   "version": "0.6.1",
-  "sk": "Nové verzie všetkých appiek prichádzajú samy, krátko po vydaní u autora.",
-  "cs": "Nové verze všech aplikací přicházejí samy, krátce po vydání u autora.",
-  "en": "New versions of all applications arrive by themselves, soon after their authors release them.",
-  "de": "Neue Versionen aller Apps kommen von selbst, kurz nachdem ihre Autoren sie veröffentlichen.",
-  "pl": "Nowe wersje wszystkich aplikacji pojawiają się same, wkrótce po wydaniu przez autora.",
-  "fr": "Les nouvelles versions de toutes les applications arrivent d’elles-mêmes, peu après leur publication par l’auteur.",
-  "es": "Las nuevas versiones de todas las aplicaciones llegan solas, poco después de que el autor las publique.",
-  "it": "Le nuove versioni di tutte le applicazioni arrivano da sole, poco dopo la pubblicazione da parte dell’autore."
+  "sk": "Hľadanie, zoznam noviniek a návrat na predošlú verziu appky. Nové verzie všetkých appiek prichádzajú samy.",
+  "cs": "Hledání, seznam novinek a návrat k předchozí verzi aplikace. Nové verze všech aplikací přicházejí samy.",
+  "en": "Search, a list of what is new and a way back to the previous version of an app. New versions of all apps arrive by themselves.",
+  "de": "Suche, Liste der Neuheiten und Rückkehr zur vorherigen Version einer App. Neue Versionen aller Apps kommen von selbst.",
+  "pl": "Wyszukiwanie, lista nowości i powrót do poprzedniej wersji aplikacji. Nowe wersje wszystkich aplikacji pojawiają się same.",
+  "fr": "Recherche, liste des nouveautés et retour à la version précédente d’une appli. Les nouvelles versions de toutes les applis arrivent d’elles-mêmes.",
+  "es": "Búsqueda, lista de novedades y vuelta a la versión anterior de una app. Las nuevas versiones de todas las apps llegan solas.",
+  "it": "Ricerca, elenco delle novità e ritorno alla versione precedente di un’app. Le nuove versioni di tutte le app arrivano da sole."
 }

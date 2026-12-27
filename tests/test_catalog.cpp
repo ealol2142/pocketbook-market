@@ -252,6 +252,10 @@ TEST(updates_of_others) {
         return c.find(id)->version;
     };
     CHECK_EQ(after("notes", base + "v2.0/notes.zip"), "2.0");
+    const std::string dated = R"({"format":1,"serial":7,"apps":[],"dates":{"notes":{"version":"1.2.0","added":202612241404,"updated":202612270147},"other":5}})";
+    mk::Catalog d = signedOne;
+    CHECK(mk::addOwnUpdates(dated, s.sign(dated, "market own 7"), {s.key}, 0, d, err));
+    CHECK(d.find("notes")->added == 202612241404 && d.find("notes")->updated == 202612270147 && !d.find("other")->added);
     CHECK_EQ(after("notes", base + "v1.0/notes.zip", "1.0"), "1.2.0");
     CHECK_EQ(after("notes", "https://github.com/eva/notes/releases/download/v2.0/notes.zip"), "1.2.0");
     CHECK_EQ(after("notes", base + "../../../x/y/releases/download/v2.0/notes.zip"), "1.2.0");
@@ -298,7 +302,7 @@ TEST(translations_are_complete) {
             mk::setLang("en");
             const std::string english = mk::T(*k);
             mk::setLang(lang);
-            if (std::string(*k) != "date_format") CHECK_EQ(formats(mk::T(*k)), formats(english));
+            if (std::string(*k) != "date_format" && std::string(*k) != "day_format") CHECK_EQ(formats(mk::T(*k)), formats(english));
             same += english == mk::T(*k);
         }
         CHECK(lang == "en" || same < 12);

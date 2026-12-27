@@ -1,5 +1,6 @@
 // Screen-independent pieces of the interface.
 #pragma once
+#include <map>
 #include <string>
 #include <vector>
 
@@ -34,6 +35,16 @@ AutoCheck autoCheck(bool enabled, bool online, long long age);
 // The id before or after the given one, "" at the ends and for an unknown one.
 std::string neighbour(const std::vector<std::string>& ids, const std::string& id, int step);
 
+// How well an application answers a search: -1 not at all, 0 by its name, 1 by its description, category or author.
+// Every word must be there; accents and capitals do not matter.
+int searchRank(const App& app, const std::string& query, const std::string& lang);
+
+// Which application the user should be asked about, whether it works on this reader; "" = none now. since: installed
+// applications and the time from which they are on the reader, 0 = asked already. New ones are added to it and the removed
+// ones forgotten. doubtful: those nobody has confirmed on this model. One question in three days at most, one for each.
+std::string askAbout(std::map<std::string, long long>& since, const std::vector<std::string>& installed,
+                     const std::vector<std::string>& doubtful, long long now);
+
 int busyPercent(long long now, long long total, int elapsedSeconds);
 // The serial of a catalogue is the time it was made, YYYYMMDDhhmm (the first eight were only counted).
 std::string catalogDate(long long serial);
@@ -59,6 +70,8 @@ std::string fitText(const Compatibility& c);
 bool offered(State state, const Compatibility& c);
 // Second line of an application in a list.
 std::string rowText(const App& app, State state, const Compatibility& c, const std::string& lang);
+// The same in the list of news: "Updated Dec 27 · Library loans".
+std::string newsText(const App& app, const std::string& lang);
 // Text for the user instead of an error of the core, the network or the server.
 std::string errorText(const std::string& err, const Catalog& catalog, const std::string& lang);
 

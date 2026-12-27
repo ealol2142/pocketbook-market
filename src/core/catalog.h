@@ -60,6 +60,7 @@ struct App {
     std::vector<Shot> shots;
     std::map<std::string, int> confirmed;  // models on which users say it works, and how many of them
     std::vector<Comment> comments;         // the newest first
+    long long added = 0, updated = 0;      // to the catalogue and to this version, YYYYMMDDhhmm; 0 = not known
 };
 
 struct Catalog {
@@ -88,6 +89,7 @@ bool ownApp(const std::string& id);
 // The field "others" brings new versions of all the other applications in the same way: a person signs an application only
 // once, when it comes into the catalogue. The package must be a release of the repository that the signed catalogue has for
 // it; an entry that does not fit is left out alone. The markets up to 0.6.0 do not know this field.
+// The field "dates" tells since when the catalogue has every application and its version; it is only shown.
 bool addOwnUpdates(const std::string& json, const std::string& minisig, const std::vector<std::string>& keys,
                    long long minSerial, Catalog& catalog, std::string& err);
 

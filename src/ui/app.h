@@ -41,7 +41,7 @@ public:
 
 private:
     enum class Screen { Main, More, List, Detail, About, Shots, Settings, Feedback, Address, Web, Comments };
-    enum class Filter { All, Updates, Installed, Category, Unsuitable };
+    enum class Filter { All, Updates, Installed, Category, Unsuitable, News, Search };  // Category and Search with a text
     struct Row {
         std::string title, subtitle;
         Icon icon;
@@ -65,7 +65,7 @@ private:
     };
 
     void loadCatalog();  // the newer of the built-in and the downloaded one
-    void refreshCatalog(std::function<void()> finish = nullptr);  // finish instead of the usual message
+    void refreshCatalog();  // then opens the list of updates, when there are some
     // Downloads the catalogue, checks and stores it. Runs in a background thread.
     static void addOwn(Catalog& catalog);  // the stored new versions signed by the robot
     static bool fetchCatalog(const std::atomic<bool>* cancel, long long current, Catalog& out, std::string& err);
@@ -85,10 +85,14 @@ private:
     void drawShot();
     void openWeb(const std::string& url);  // in the browser of the reader, else as a QR code
     void openFeedback(const std::string& appId);  // about an application, or MARKET_ID
+    void showForm(Feedback kind, const char* text);  // about feedbackId_
+    bool askWorks();  // about an application installed a few days ago; false when there is none
     void showAddress(const std::string& text, const std::string& url);  // as a QR code for a phone
     void drawAddress();
     void drawComments();
     void drawButtons();
+    void search();  // asks for the words with the keyboard of the reader
+    bool searchable() const;  // whether the header has the button for it
     void tap(int x, int y);
     void turn(int step);
     void key(int code);
@@ -108,6 +112,7 @@ private:
     void setAutoRefresh(bool on);
     void askRemove(const App& app);
     void remove(const App& app, bool withData);
+    void askGoBack(const App& app);  // to the version before the last update
     void run(const std::string& text, std::function<bool(Task&, std::string&)> work,
              std::function<void(bool, const std::string&)> finish);
     bool online();
@@ -159,7 +164,7 @@ private:
     long long taskStart_ = 0;
     std::string progressText_;
     int progressPercent_ = -1;
-    bool started_ = false;
+    bool started_ = false, typing_ = false;  // typing_: the keyboard is shown
     int width_ = 0, height_ = 0, headerH_ = 0, footerH_ = 0, rowH_ = 0, margin_ = 0;
 };
 

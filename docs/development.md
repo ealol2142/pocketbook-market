@@ -52,6 +52,8 @@ Which files belong to the application, its entry in the menu and the firmware it
 - `apps`: the market, Brogue, Knihovníček and Checkers and their repositories (`OWN` in `src/core/catalog.cpp`), since 0.5.5.
 - `others`: all the other applications, since 0.6.1. The package must be a release of the same repository as in the signed
   catalogue, otherwise the reader leaves the entry out.
+- `dates`: since when the catalogue has each application and its version, for the list "What is new", since 0.6.1. The robot
+  keeps them itself; `catalog/dates.json` only holds those from the time before.
 - `refused`: versions that did not pass the check. The reader keeps the older one, and the daily check
   (`.github/workflows/updates.yml`) opens an issue about them and about packages that have got another name. Those need a
   change in `catalog/apps` and a signature.

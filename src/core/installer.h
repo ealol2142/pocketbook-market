@@ -4,6 +4,7 @@
 // and files are only renamed from here to applications/):
 //   installed.json   what the market has installed: version, files, hash of the main file
 //   journal.json     exists only while files are being replaced; recover() finishes or takes back that work
+//   previous/<id>/   the version before the last update, with previous.json; restore() brings it back
 //   stage/, backup/  new files before, and old files after they are moved
 // What is on the storage counts, not only installed.json: applications update themselves and are copied over USB.
 // A power cut at any moment leaves the old or the new version, never a mixture.
@@ -22,6 +23,7 @@ struct Installed {
     std::vector<std::string> files;  // relative to the storage
     std::vector<std::string> data;   // as in App::data
     std::vector<std::string> menu;   // ids of its entries in view.json
+    std::string skip;                // the version the user went back from: not offered as an update
 };
 
 enum class State {
@@ -47,6 +49,12 @@ public:
     bool install(const App& app, const Build& build, const std::string& package, std::string& err);
     // Deletes the application's files, and its settings when withData is true.
     bool remove(const std::string& id, bool withData, std::string& err);
+    // The version restore() would bring back, "" when there is none. Kept at an update while there is space for it.
+    std::string previous(const std::string& id) const;
+    // Goes back to it. Settings stay as they are. The version left behind is not offered as an update any more.
+    bool restore(const App& app, std::string& err);
+    // Deletes all the previous versions, for more space.
+    void forgetPrevious();
     // For tests: called before every change of the disk made while the journal exists; false = "power cut".
     std::function<bool()> beforeStep;
 
@@ -63,6 +71,13 @@ private:
         bool isNew = false;  // there was no such file before
         bool drop = false;   // only the old version has it: nothing new comes
     };
+    using Put = std::function<bool(const std::string& path, const std::string& content)>;
+    // Replaces the files of the application by those that source hands over. keep: the version of the old ones, when they
+    // are to be kept for restore().
+    bool replace(const std::string& id, Installed record, const std::string& keep, const std::function<bool(const Put&)>& source,
+                 std::string& err);
+    void keepPrevious(const std::string& id, const Installed& old, const std::vector<Move>& moves) const;
+    std::string previousDir(const std::string& id) const { return dir_ + "/previous/" + id; }
     std::string abs(const std::string& rel) const { return root_ + "/" + rel; }
     std::string stage(size_t n) const;
     std::string backup(size_t n) const;

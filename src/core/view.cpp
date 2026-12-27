@@ -5,6 +5,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <iterator>
+#include <sstream>
 
 #include "i18n.h"
 #include "qr.h"
@@ -33,6 +35,42 @@ int pagerBottom(int top, int screenBottom, int footerHeight, int rowHeight, int 
     return count <= fit ? screenBottom : screenBottom - footerHeight;
 }
 
+int searchRank(const App& app, const std::string& query, const std::string& lang) {
+    std::string names = app.id, rest = categoryName(app.category) + " " + app.author;
+    for (const auto& n : app.name) names += " " + n.second;
+    for (const std::string& l : {lang, std::string("en")}) rest += " " + pick(app.summary, l) + " " + pick(app.description, l);
+    names = foldText(names);
+    rest = foldText(rest);
+    std::istringstream words(foldText(query));
+    int rank = -1;
+    for (std::string w; words >> w;) {
+        const bool named = names.find(w) != std::string::npos;
+        if (!named && rest.find(w) == std::string::npos) return -1;
+        rank = std::max(rank, named ? 0 : 1);
+    }
+    return rank;
+}
+
+std::string askAbout(std::map<std::string, long long>& since, const std::vector<std::string>& installed,
+                     const std::vector<std::string>& doubtful, long long now) {
+    const long long WAIT = 3 * 24 * 60 * 60;
+    auto in = [](const std::vector<std::string>& ids, const std::string& id) {
+        return std::find(ids.begin(), ids.end(), id) != ids.end();
+    };
+    for (auto it = since.begin(); it != since.end();) it = in(installed, it->first) ? std::next(it) : since.erase(it);
+    for (const std::string& id : installed) {
+        long long& t = since.insert({id, now}).first->second;
+        t = std::min(t, now);  // the clock was moved
+    }
+    std::string chosen;
+    for (auto& s : since) {
+        if (!s.second || now - s.second < WAIT || !in(doubtful, s.first)) continue;
+        s.second = chosen.empty() ? 0 : now;  // the others later
+        if (chosen.empty()) chosen = s.first;
+    }
+    return chosen;
+}
+
 int busyPercent(long long now, long long total, int elapsedSeconds) {
     if (total > 0) return static_cast<int>(std::min(100LL, now * 100 / total));
     return static_cast<int>(95.0 * (1.0 - std::exp(-elapsedSeconds / 40.0)));  // never looks finished
@@ -43,8 +81,8 @@ AutoCheck autoCheck(bool enabled, bool online, long long age) {
     return online ? AutoCheck::Check : AutoCheck::ConnectFirst;
 }
 
-std::string catalogDate(long long serial) {
-    if (serial < 200000000000LL) return "#" + std::to_string(serial);
+namespace {
+std::string formatDate(long long serial, const char* format) {
     std::tm t = {};
     t.tm_min = static_cast<int>(serial % 100);
     t.tm_hour = static_cast<int>(serial / 100 % 100);
@@ -52,7 +90,12 @@ std::string catalogDate(long long serial) {
     t.tm_mon = static_cast<int>(serial / 1000000 % 100) - 1;
     t.tm_year = static_cast<int>(serial / 100000000) - 1900;
     char text[64];
-    return std::string(text, std::strftime(text, sizeof text, T("date_format"), &t));
+    return std::string(text, std::strftime(text, sizeof text, format, &t));
+}
+}  // namespace
+
+std::string catalogDate(long long serial) {
+    return serial < 200000000000LL ? "#" + std::to_string(serial) : formatDate(serial, T("date_format"));
 }
 
 std::string catalogName(const Catalog& c) {
@@ -150,6 +193,12 @@ std::string rowText(const App& app, State state, const Compatibility& c, const s
     if (what) return std::string(T(what)) + " · " + pick(app.summary, lang);
     if (c.fit == Fit::No) return fitText(c);
     return std::string(T(c.fit == Fit::Tested ? "row_tested" : "row_likely")) + " · " + pick(app.summary, lang);
+}
+
+std::string newsText(const App& app, const std::string& lang) {
+    const bool update = app.updated > app.added;
+    return Tf(update ? "updated_on" : "added_on", formatDate(update ? app.updated : app.added, T("day_format")).c_str()) + " · " +
+           pick(app.summary, lang);
 }
 
 std::string errorText(const std::string& err, const Catalog& catalog, const std::string& lang) {

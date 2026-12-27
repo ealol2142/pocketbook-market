@@ -1,0 +1,157 @@
+{
+ "abs-client": {
+  "version": "1.0.0",
+  "added": 202612241404,
+  "updated": 202612241404
+ },
+ "everyday-apps": {
+  "version": "1.0.0",
+  "added": 202612241404,
+  "updated": 202612241404
+ },
+ "inkrss": {
+  "version": "0.1.1",
+  "added": 202612241404,
+  "updated": 202612241404
+ },
+ "inkshelf": {
+  "version": "1.3.2",
+  "added": 202612241404,
+  "updated": 202612241404
+ },
+ "knihovnicek": {
+  "version": "0.8.2",
+  "added": 202612241404,
+  "updated": 202612270147
+ },
+ "pocketdeck": {
+  "version": "0.1.5",
+  "added": 202612241404,
+  "updated": 202612241404
+ },
+ "pocketpuzzles": {
+  "version": "0.8.2",
+  "added": 202612241404,
+  "updated": 202612241404
+ },
+ "brogue": {
+  "version": "0.3.10",
+  "added": 202612241642,
+  "updated": 202612262117
+ },
+ "hassframe": {
+  "version": "1.4.0",
+  "added": 202612242130,
+  "updated": 202612242130
+ },
+ "reading-stats": {
+  "version": "0.2.1",
+  "added": 202612242130,
+  "updated": 202612242130
+ },
+ "storyback": {
+  "version": "1.2.0",
+  "added": 202612242130,
+  "updated": 202612242130
+ },
+ "market": {
+  "version": "0.6.0",
+  "added": 202612242215,
+  "updated": 202612270147
+ },
+ "game2048": {
+  "version": "2026.3.11",
+  "added": 202612242226,
+  "updated": 202612242226
+ },
+ "inkstation": {
+  "version": "1.1.0",
+  "added": 202612242226,
+  "updated": 202612242226
+ },
+ "koreader": {
+  "version": "2026.07.1",
+  "added": 202612242226,
+  "updated": 202612242226
+ },
+ "pocketbeam": {
+  "version": "0.6.1",
+  "added": 202612242226,
+  "updated": 202612242226
+ },
+ "pocketbook-statistics": {
+  "version": "2.1.1",
+  "added": 202612242226,
+  "updated": 202612242226
+ },
+ "taranis": {
+  "version": "1.21.1",
+  "added": 202612242226,
+  "updated": 202612242226
+ },
+ "teleink": {
+  "version": "1.0.8",
+  "added": 202612242226,
+  "updated": 202612242226
+ },
+ "inktoday": {
+  "version": "0.1.1",
+  "added": 202612251206,
+  "updated": 202612251206
+ },
+ "opds-client": {
+  "version": "2026.4.12",
+  "added": 202612251206,
+  "updated": 202612251206
+ },
+ "songbook": {
+  "version": "1.0",
+  "added": 202612251206,
+  "updated": 202612251206
+ },
+ "tutti": {
+  "version": "2.8.9",
+  "added": 202612251206,
+  "updated": 202612251206
+ },
+ "easy-connect": {
+  "version": "0.4.1",
+  "added": 202612251359,
+  "updated": 202612251359
+ },
+ "inkcanvas": {
+  "version": "1.1.0",
+  "added": 202612251359,
+  "updated": 202612251359
+ },
+ "mmiv": {
+  "version": "1.0.0",
+  "added": 202612251359,
+  "updated": 202612251359
+ },
+ "pbnotes": {
+  "version": "1.10.1",
+  "added": 202612251359,
+  "updated": 202612251359
+ },
+ "pocketchat": {
+  "version": "1.0.0",
+  "added": 202612251359,
+  "updated": 202612251359
+ },
+ "pokopds": {
+  "version": "0.1.0",
+  "added": 202612251359,
+  "updated": 202612251359
+ },
+ "dama": {
+  "version": "0.1.3",
+  "added": 202612262315,
+  "updated": 202612262315
+ },
+ "pocketflow": {
+  "version": "1.5.0",
+  "added": 202612270146,
+  "updated": 202612270146
+ }
+}

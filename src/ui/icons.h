@@ -27,6 +27,8 @@ enum class Icon {
     Tools,
     Games,
     Web,
+    Search,
+    New,     // what is new
     App,     // the application icon (app_icon_data.inc)
 };
 
