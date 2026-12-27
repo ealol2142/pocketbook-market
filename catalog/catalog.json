@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612271247,
+ "serial": 202612271350,
  "version": "2026.12.13",
  "apps": [
   {
@@ -157,7 +157,7 @@
   },
   {
    "id": "dama",
-   "version": "0.1.4",
+   "version": "0.1.6",
    "category": "games",
    "license": "GPL-3.0",
    "author": "misko903",
@@ -183,14 +183,14 @@
     "it": "Il gioco classico con quattro regolamenti"
    },
    "description": {
-    "sk": "Skúšobná verzia. Vyzerá ako vstavaný Šach. Slovenské, ruské, anglické a medzinárodné pravidlá, proti čítačke na piatich úrovniach alebo vo dvojici. Partia sa ukladá sama, hrá sa bez internetu.",
-    "cs": "Zkušební verze. Vypadá jako vestavěné Šachy. Česká, ruská, anglická a mezinárodní pravidla, proti čtečce na pěti úrovních nebo ve dvou. Partie se ukládá sama, hraje se bez internetu.",
-    "en": "Test version. Looks like the built-in chess. Slovak, Russian, English and international rules, against the reader on five levels or for two players. The game is stored by itself, works offline.",
-    "de": "Testversion. Sieht aus wie das eingebaute Schach. Slowakische, russische, englische und internationale Regeln, gegen den Reader auf fünf Stufen oder zu zweit. Die Partie wird von selbst gespeichert, läuft ohne Internet.",
-    "pl": "Wersja testowa. Wygląda jak wbudowane szachy. Zasady słowackie, rosyjskie, angielskie i międzynarodowe, przeciw czytnikowi na pięciu poziomach lub we dwoje. Partia zapisuje się sama, działa bez internetu.",
-    "fr": "Version de test. Ressemble aux échecs intégrés. Règles slovaques, russes, anglaises et internationales, contre la liseuse sur cinq niveaux ou à deux. La partie est enregistrée toute seule, fonctionne hors ligne.",
-    "es": "Versión de prueba. Se parece al ajedrez integrado. Reglas eslovacas, rusas, inglesas e internacionales, contra el lector en cinco niveles o entre dos jugadores. La partida se guarda sola, funciona sin conexión.",
-    "it": "Versione di prova. Somiglia agli scacchi integrati. Regole slovacche, russe, inglesi e internazionali, contro il lettore su cinque livelli o in due. La partita si salva da sola, funziona senza internet."
+    "sk": "Skúšobná verzia. Vyzerá ako vstavaný Šach. Slovenské, ruské, anglické a medzinárodné pravidlá vysvetlené obrázkami, proti čítačke na šiestich úrovniach (prvá je pre deti) alebo vo dvojici. Partia sa ukladá sama a dá sa prezrieť ťah po ťahu. Hrá sa bez internetu.",
+    "cs": "Zkušební verze. Vypadá jako vestavěné Šachy. Česká, ruská, anglická a mezinárodní pravidla vysvětlená obrázky, proti čtečce na šesti úrovních (první je pro děti) nebo ve dvou. Partie se ukládá sama a dá se prohlédnout tah po tahu. Hraje se bez internetu.",
+    "en": "Test version. Looks like the built-in chess. Slovak, Russian, English and international rules explained with pictures, against the reader on six levels (the first one is for children) or for two players. The game is stored by itself and can be reviewed move by move. Works offline.",
+    "de": "Testversion. Sieht aus wie das eingebaute Schach. Slowakische, russische, englische und internationale Regeln mit Bildern erklärt, gegen den Reader auf sechs Stufen (die erste ist für Kinder) oder zu zweit. Die Partie wird von selbst gespeichert und lässt sich Zug für Zug ansehen. Läuft ohne Internet.",
+    "pl": "Wersja testowa. Wygląda jak wbudowane szachy. Zasady słowackie, rosyjskie, angielskie i międzynarodowe objaśnione obrazkami, przeciw czytnikowi na sześciu poziomach (pierwszy jest dla dzieci) lub we dwoje. Partia zapisuje się sama i można ją przejrzeć ruch po ruchu. Działa bez internetu.",
+    "fr": "Version de test. Ressemble aux échecs intégrés. Règles slovaques, russes, anglaises et internationales expliquées en images, contre la liseuse sur six niveaux (le premier est pour les enfants) ou à deux. La partie est enregistrée toute seule et peut être revue coup par coup. Fonctionne hors ligne.",
+    "es": "Versión de prueba. Se parece al ajedrez integrado. Reglas eslovacas, rusas, inglesas e internacionales explicadas con imágenes, contra el lector en seis niveles (el primero es para niños) o entre dos jugadores. La partida se guarda sola y se puede repasar jugada a jugada. Funciona sin conexión.",
+    "it": "Versione di prova. Somiglia agli scacchi integrati. Regole slovacche, russe, inglesi e internazionali spiegate con immagini, contro il lettore su sei livelli (il primo è per bambini) o in due. La partita si salva da sola e si può rivedere mossa per mossa. Funziona senza internet."
    },
    "main": "applications/dama/dama",
    "tested": [
@@ -227,19 +227,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.4/checkers-pocketbook.zip",
+     "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.6/checkers-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 791984,
-     "sha256": "ea7161f689153cfde3682de37dabcd3747bfb7e3485682a177f43c14757a4295"
+     "size": 888417,
+     "sha256": "c69478af6f6337d5494a13ab38d46c361f148882cc4af961ab9096f8539fd87f"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.4/checkers-pocketbook.zip",
+     "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.6/checkers-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 791984,
-     "sha256": "ea7161f689153cfde3682de37dabcd3747bfb7e3485682a177f43c14757a4295"
+     "size": 888417,
+     "sha256": "c69478af6f6337d5494a13ab38d46c361f148882cc4af961ab9096f8539fd87f"
     }
    ],
    "data": [
@@ -248,16 +248,20 @@
    "icon": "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",
    "shots": [
     {
-     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/dama-441c96b2ad44.mkp",
-     "sha256": "441c96b2ad44c8c299c96e0a90766cb122079ac4f8b9f860d86fc8b6d5d23c7b"
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/dama-b76e8241621f.mkp",
+     "sha256": "b76e8241621f2d059a6cb4d4d1fe30b8148564d5058e1434b5b962603946b77a"
     },
     {
-     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/dama-cfd715372c86.mkp",
-     "sha256": "cfd715372c869dc6d185ab74074ecc766e9412eb742ea2e3ebe633674005fdcb"
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/dama-7e9329f0d298.mkp",
+     "sha256": "7e9329f0d2985e8e208a9ff4dec6b379852984a23a91fc369123975b5cf17e84"
     },
     {
-     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/dama-ea3b01f28497.mkp",
-     "sha256": "ea3b01f2849748b0be64d04472937512648f10ed549be6798378bcc9c998bb36"
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/dama-5bd25ce5d14f.mkp",
+     "sha256": "5bd25ce5d14f994a3b8f4632f0571c1b822152d5929efd268321ecb7ef35a318"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/dama-7a4fbd51051b.mkp",
+     "sha256": "7a4fbd51051ba38baf411c0048e9c0665bb719eb862833394788d355fa31ecdc"
     }
    ]
   },
