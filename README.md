@@ -6,7 +6,7 @@
 
 For firmware 6.x. Browse, install, update and remove apps right on the reader, without a computer.
 
-[**Download**](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) · [All versions](https://github.com/misko903/pocketbook-market/releases) · <img src="docs/images/flags/sk.png" width="20" alt="">&nbsp;[Po slovensky](#po-slovensky)
+[**All the apps on the web**](https://misko903.github.io/pocketbook-market/) · [**Download**](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) · [All versions](https://github.com/misko903/pocketbook-market/releases) · <img src="docs/images/flags/sk.png" width="20" alt="">&nbsp;[Po slovensky](#po-slovensky)
 
 <p>
   <img src="docs/images/home-en.png" width="24%" alt="The main menu with categories">
@@ -121,7 +121,7 @@ Notes for developers are in [docs/development.md](docs/development.md), translat
 Pre firmvér 6.x. Appky nájdete, nainštalujete, aktualizujete aj
 odstránite priamo v čítačke, bez počítača.
 
-[**Stiahnuť**](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) · [Všetky verzie](https://github.com/misko903/pocketbook-market/releases)
+[**Všetky appky na webe**](https://misko903.github.io/pocketbook-market/) · [**Stiahnuť**](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) · [Všetky verzie](https://github.com/misko903/pocketbook-market/releases)
 
 <p>
   <img src="docs/images/home-sk.png" width="24%" alt="Hlavná ponuka s kategóriami">
