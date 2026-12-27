@@ -202,7 +202,11 @@ int Ui::onEvent(int type, int par1, int par2) {
                 const bool moved = refreshMenu();
                 std::string version;
                 const bool updated = readFile(UPDATED_PATH, version);
-                if (updated) removeFile(UPDATED_PATH);
+                if (updated) {
+                    removeFile(UPDATED_PATH);
+                    // the new version may show data that the old one did not download
+                    if (QueryNetwork() & NET_CONNECTED) removeFile(CHECKED_PATH);
+                }
                 if (updated && version == MK_VERSION) info(ICON_INFORMATION, Tf("market_updated", MK_VERSION));
                 else if (moved) info(ICON_INFORMATION, T("menu_changed"));
                 checkQuietly();
@@ -754,7 +758,8 @@ void Ui::drawDetail() {
     if (c.build) facts += " · " + sizeText(c.build->size);
     facts += " · " + app->license;
     text(subFont, DGRAY, facts, 0);
-    text(subFont, DGRAY, app->author, margin_ / 2);
+    text(subFont, DGRAY, app->author, app->downloads ? 0 : margin_ / 2);
+    if (app->downloads) text(subFont, DGRAY, Tf("downloads", numberText(app->downloads).c_str()), margin_ / 2);
     left = margin_;
     w = width_ - 2 * margin_;
     y = std::max(y, headerH_ + margin_ + side + margin_ / 2);

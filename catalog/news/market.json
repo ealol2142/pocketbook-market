@@ -1,11 +1,11 @@
 {
-  "version": "0.6.3",
-  "sk": "Nové: najsťahovanejšie appky, čo prinesie aktualizácia podľa autora, a v nastaveniach zoznam vašich appiek pre inú čítačku alebo po resete. Hľadanie nájde aj hry na webe a pri Čo je nové vidno, koľko noviniek pribudlo od poslednej návštevy.",
-  "cs": "Nové: nejstahovanější aplikace, co přinese aktualizace podle autora, a v nastavení seznam vašich aplikací pro jinou čtečku nebo po resetu. Hledání najde i hry na webu a u Co je nového je vidět, kolik novinek přibylo od poslední návštěvy.",
-  "en": "New: the most downloaded apps, what an update brings according to the author, and a list of your apps for another reader or after a reset (in the settings). Search also finds the games on the web, and What is new shows how many there are since your last visit.",
-  "de": "Neu: die am häufigsten geladenen Apps, was ein Update laut Autor bringt, und in den Einstellungen eine Liste Ihrer Apps für einen anderen Reader oder nach einem Reset. Die Suche findet auch die Spiele im Web, und bei Neuheiten steht, wie viele seit dem letzten Besuch dazugekommen sind.",
-  "pl": "Nowe: najczęściej pobierane aplikacje, co według autora wnosi aktualizacja, a w ustawieniach lista Twoich aplikacji na inny czytnik lub po resecie. Wyszukiwanie znajduje też gry w sieci, a przy Co nowego widać, ile nowości przybyło od ostatniej wizyty.",
-  "fr": "Nouveau : les apps les plus téléchargées, ce qu’apporte une mise à jour selon l’auteur et, dans les réglages, la liste de vos apps pour une autre liseuse ou après une réinitialisation. La recherche trouve aussi les jeux sur le Web, et Nouveautés indique combien il y en a depuis votre dernière visite.",
-  "es": "Nuevo: las apps más descargadas, lo que aporta una actualización según el autor y, en los ajustes, la lista de sus apps para otro lector o tras un restablecimiento. La búsqueda también encuentra los juegos en la web, y Novedades muestra cuántas hay desde su última visita.",
-  "it": "Novità: le app più scaricate, che cosa porta un aggiornamento secondo l’autore e, nelle impostazioni, l’elenco delle Sue app per un altro lettore o dopo un ripristino. La ricerca trova anche i giochi sul web e Novità mostra quante ce ne sono dall’ultima visita."
+  "version": "0.6.4",
+  "sk": "Počet stiahnutí je aj pri každej appke. Po aktualizácii si market nové údaje stiahne hneď.",
+  "cs": "Počet stažení je i u každé aplikace. Po aktualizaci si market nové údaje stáhne hned.",
+  "en": "The number of downloads is also on the page of each app. After an update the market gets the new data at once.",
+  "de": "Die Zahl der Downloads steht auch auf der Seite jeder App. Nach einem Update lädt der Market die neuen Daten sofort.",
+  "pl": "Liczba pobrań jest też na stronie każdej aplikacji. Po aktualizacji market od razu pobiera nowe dane.",
+  "fr": "Le nombre de téléchargements figure aussi sur la page de chaque app. Après une mise à jour, le market récupère aussitôt les nouvelles données.",
+  "es": "El número de descargas aparece también en la página de cada app. Tras una actualización, el market obtiene los datos nuevos enseguida.",
+  "it": "Il numero di download è anche nella pagina di ogni app. Dopo un aggiornamento il market scarica subito i nuovi dati."
 }
