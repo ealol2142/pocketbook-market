@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202612271042,
- "version": "2026.12.12",
+ "serial": 202612271247,
+ "version": "2026.12.13",
  "apps": [
   {
    "id": "abs-client",
@@ -1121,7 +1121,7 @@
   },
   {
    "id": "knihovnicek",
-   "version": "0.8.2",
+   "version": "0.8.3",
    "category": "library",
    "license": "GPL-3.0",
    "author": "misko903",
@@ -1175,19 +1175,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/knihovnicek/releases/download/v0.8.2/knihovnicek-pocketbook.zip",
+     "url": "https://github.com/misko903/knihovnicek/releases/download/v0.8.3/knihovnicek-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 1603802,
-     "sha256": "ba83585ee1bd4904ede315d73d799ec8ed32d69cee7f6fa11e29a45165a054c6"
+     "size": 1643149,
+     "sha256": "1a45aec1a49c1036f102bf610f20a21b234c69db79d56388f53cd88fc8658350"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/misko903/knihovnicek/releases/download/v0.8.2/knihovnicek-pocketbook.zip",
+     "url": "https://github.com/misko903/knihovnicek/releases/download/v0.8.3/knihovnicek-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 1603802,
-     "sha256": "ba83585ee1bd4904ede315d73d799ec8ed32d69cee7f6fa11e29a45165a054c6"
+     "size": 1643149,
+     "sha256": "1a45aec1a49c1036f102bf610f20a21b234c69db79d56388f53cd88fc8658350"
     }
    ],
    "data": [
@@ -1197,7 +1197,6 @@
     "system/config/knihovnicek-kniznice.json",
     "system/config/knihovnicek-kniznice.json.minisig"
    ],
-   "news": {},
    "icon": "eNrtWs1rVFcUP+8z0xrFWLCYLBTcCUqGlm5CQ96MoXFc1LY6SWk3IlkIdpFu6qKLaPf+A10EqYUUC60RhEASbXcutCDVWBDGRYILN9EEM879OD3vYzJvJjPMvW8+Fu2c5M3cd8/l/t49n/fdM4g96lEXSTAukhCXygii44vgiH/98FlGn7LZr9akVIN48rkJCWnSf0IFiN/2gtWXCMG1R1GoQPwOQAjvfeh5epLyMgMmZBUwhPznXcOB4fmXCRQ5DpBRwOD4KbjwxRtEqWu3THhKGAIfGbZxvIglqe9TmFHCYHiFlPErlpL4rSIGxzNg7N+QsoMYAscAPkKJHcXIApxE0VkMtXE9jHrjpOCci3pGUMtJisF5baMxJxmG/5BvHq8srzwOYktVWNvNSYRBD3jvwhGDYrZx5MI9jGWGupwkGAxXczSL7dIffedWqacccepxEmAwXBgA24myj2PDwEIE0oCjj8FxPshV6ZnrS9dn0kF7PhBKI442Bsf7julCejG0TbmYBtd07lN/Q44uhhSvDlOumiqiZIwzJrE4RfeHXzHGGnAE18QI88gpmqesZomnqOcqNa/W5VzBt3oYXG4NGuaBF1Xm+uKAaQ6e984PmnU4xuCWpqxKeIfWfzmyI8rUgTVdBjuwJDvihP0hx4U7qIdRxBnanDyQkW8FF5cPwDBtsE0j5ET9IccxZlB3HacBDm0H+VDi05+e0qfE7UNgwF66Ak65H0MOnNbEYEjbmJFgAo4LKUgt0LfEEYBjhWMhp9KPIcdLjEG7h2F4B4aDB6eZsn4yHgnuon6ZEKMiKxmby5fIhJgIObH+ZLKK6XxHJqFmL+GlkBOTVVKdV2y3rNvQQm/j7YhT0Xky263ywdBGI0/blJtlTtl2E/pgdSzxfW0nYmxXOJFvJowljWMi7c/bFRO7Edu7kqO6kmu7smfoyt6nK3u4ruxFu7On/q+941Asr+4jOckOrIM3aLcHQ8r1yXwBmdg5pcNCfnK95i2+NQyOZwEO3iIHJzsSnJz61kGAszWraR1jD8B0IbovXAS6by+GkOsnwLFg3/TNJy//vjm9DywHTqxL0U6dS9z4MojhYO73Yy218hu1Jx6t2hV13DhKkbbPooti7dEbuGtQy7ZLcnl9LR2ljPS117g7vLTBP3wFP5ybnZ2de1jfQdrhgzKWP2Tn4pVgPoneuU8P43+NUWIJ6kTq5+2E4SUtFY2rY3yCS99O6FeKgvqHIoZx/EzSSpGlimGBn+aaz2ftbqtj0MsxDH3sNZELwEDGi7d1ZGWZ8MHipoJ+x2vb6jp3jeEtvw7Z1E49weJtHdt1YBnfSnV/K7e1fHCo2LSO0zLGaPM6TmsY4x1fB8NvDLfD+uB4V92u4hgadkUjToKr6B/+s9O7T4Ch4R+0/VvdQyAKfm4G51xEJcIwy36uUhOmIXf7wXGU4h/H5/n8M+RBjNOobZNKHuXUYuwY/jEE8P4SjoGlV6P3By03yx+BXHK/OJDqA+vnXCArnd8aoJBKOc/s94/F/f9+sxIflYkzhdxtgWHD1Ndgm9SM4iOX2Dby67oWJYHvEL8Hg1JUFtv+exGBo1YK7B/9E5k5F1LWaPsxOE6SRa34Z2MM/xxSticdknItf+5ZeDDH8Pm5/JqU2BESVV/tp/gpTZ0Dmgr9CzVyp7o="
   },
   {
@@ -1318,7 +1317,7 @@
   },
   {
    "id": "market",
-   "version": "0.6.0",
+   "version": "0.6.1",
    "category": "system",
    "license": "GPL-3.0",
    "author": "misko903",
@@ -1364,31 +1363,21 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.6.0/market-pocketbook.zip",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.6.1/market-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 1338279,
-     "sha256": "f18bcb523ff1f72782d91a97c5dae69f7db4473715a8c881cf75df2dd079f8f9"
+     "size": 1384936,
+     "sha256": "66b17279d022029ea4c41d5a7f11118f94861eb4ae6a495382c40ad66b3dbbb6"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.6.0/market-pocketbook.zip",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.6.1/market-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 1338279,
-     "sha256": "f18bcb523ff1f72782d91a97c5dae69f7db4473715a8c881cf75df2dd079f8f9"
+     "size": 1384936,
+     "sha256": "66b17279d022029ea4c41d5a7f11118f94861eb4ae6a495382c40ad66b3dbbb6"
     }
    ],
-   "news": {
-    "sk": "Hodnotenia: pri každej appke vidno, kde ju používatelia potvrdili a čo o nej píšu. Dá sa napísať komentár aj správa vývojárovi.",
-    "cs": "Hodnocení: u každé aplikace je vidět, kde ji uživatelé potvrdili a co o ní píšou. Lze napsat komentář i zprávu vývojáři.",
-    "en": "Reviews: each application shows where users confirmed it and what they say. You can write a comment or a message to the developer.",
-    "de": "Bewertungen: Bei jeder App steht, wo Nutzer sie bestätigt haben und was sie schreiben. Kommentare und Nachrichten an den Entwickler sind möglich.",
-    "pl": "Oceny: przy każdej aplikacji widać, gdzie potwierdzili ją użytkownicy i co o niej piszą. Można dodać komentarz lub napisać do twórcy.",
-    "fr": "Avis : chaque application indique où des utilisateurs l’ont confirmée et ce qu’ils en disent. On peut écrire un commentaire ou un message au développeur.",
-    "es": "Opiniones: cada aplicación muestra dónde la han confirmado los usuarios y qué dicen. Se puede escribir un comentario o un mensaje al desarrollador.",
-    "it": "Recensioni: ogni applicazione mostra dove gli utenti l’hanno confermata e che cosa ne dicono. Si può scrivere un commento o un messaggio allo sviluppatore."
-   },
    "icon": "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"
   },
   {

@@ -1,6 +1,6 @@
 {
   "id": "knihovnicek",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "category": "library",
   "license": "GPL-3.0",
   "author": "misko903",
@@ -54,13 +54,13 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/knihovnicek/releases/download/v0.8.2/knihovnicek-pocketbook.zip",
+      "url": "https://github.com/misko903/knihovnicek/releases/download/v0.8.3/knihovnicek-pocketbook.zip",
       "kind": "zip",
       "to": ""
     },
     {
       "platform": "rk3566",
-      "url": "https://github.com/misko903/knihovnicek/releases/download/v0.8.2/knihovnicek-pocketbook.zip",
+      "url": "https://github.com/misko903/knihovnicek/releases/download/v0.8.3/knihovnicek-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }
@@ -71,6 +71,5 @@
     "system/config/knihovnicek-later.json",
     "system/config/knihovnicek-kniznice.json",
     "system/config/knihovnicek-kniznice.json.minisig"
-  ],
-  "news": {}
+  ]
 }
