@@ -366,3 +366,21 @@ TEST(feedback_url) {
     mk::QrCode q;
     CHECK(mk::makeQr(mk::feedbackUrl(mk::Feedback::Bug, "PB Community Market", "dev-f5fc8ea", "PocketBook InkPad Color 3", "V743K3.6.10.3425"), q));
 }
+
+TEST(downloads_and_notes) {
+    mk::Catalog c;
+    std::string err;
+    CHECK(mk::parseCatalog(catalog(app("notes") + "," + app("other") + "," + app("third")), c, err));
+    const std::string version = c.find("notes")->version;
+    CHECK(!mk::addStats("<html>", c));
+    CHECK(!mk::addStats(R"({"format":2,"apps":{}})", c));
+    CHECK(mk::addStats(R"({"format":1,"apps":{"gone":{"downloads":1},"notes":{"downloads":12345,"version":")" + version +
+                       R"(","notes":"Faster"},"other":{"downloads":-5,"version":"0.0.1","notes":"Old"},"third":{"downloads":"x"}}})", c));
+    CHECK_EQ(c.find("notes")->downloads, 12345);
+    CHECK_EQ(c.find("notes")->notes, "Faster");
+    CHECK_EQ(c.find("other")->downloads, 0);
+    CHECK_EQ(c.find("other")->notes, "");  // of another version
+    CHECK_EQ(c.find("third")->downloads, 0);
+    CHECK(mk::addStats(R"({"format":1,"apps":{}})", c));  // replaces what was there
+    CHECK_EQ(c.find("notes")->notes, "");
+}

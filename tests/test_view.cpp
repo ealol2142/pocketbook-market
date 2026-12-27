@@ -88,3 +88,25 @@ TEST(what_is_new) {
     a.updated = 202612270147;
     CHECK_EQ(mk::newsText(a, "en"), "Updated Dec 27 · Notes");
 }
+
+TEST(number_text) {
+    CHECK_EQ(mk::numberText(7), "7");
+    CHECK_EQ(mk::numberText(123), "123");
+    CHECK_EQ(mk::numberText(1234567), "1\xC2\xA0" "234\xC2\xA0" "567");
+}
+
+TEST(app_list) {
+    const std::vector<std::string> ids = {"brogue", "koreader"};
+    CHECK(mk::readAppList("\xEF\xBB\xBF# remark\r\nbrogue  # Brogue\r\n\r\n  koreader\nbrogue\n#gone") == ids);
+    CHECK(mk::readAppList("").empty());
+    mk::Catalog c;
+    c.apps.resize(1);
+    c.apps[0].id = "brogue";
+    c.apps[0].name["en"] = "Brogue";
+    const std::string text = mk::writeAppList(ids, c, "en");
+    CHECK(text.find("\nbrogue  # Brogue\nkoreader\n") != std::string::npos);
+    CHECK(mk::readAppList(text) == ids);
+    CHECK(mk::readAppList(mk::changeAppList(text, "brogue", false, c, "en")) == std::vector<std::string>{"koreader"});
+    CHECK(mk::readAppList(mk::changeAppList(text, "dama", true, c, "en")) == (std::vector<std::string>{"brogue", "koreader", "dama"}));
+    CHECK(mk::readAppList(mk::changeAppList(text, "koreader", true, c, "en")) == ids);
+}

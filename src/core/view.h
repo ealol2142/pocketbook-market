@@ -49,6 +49,12 @@ int newsCount(const std::vector<const App*>& apps, long long seen);
 std::string askAbout(std::map<std::string, long long>& since, const std::vector<std::string>& installed,
                      const std::vector<std::string>& doubtful, long long now);
 
+// The list of applications the user can take to another reader: a text file, one id on a line, "#" starts a remark.
+std::vector<std::string> readAppList(const std::string& text);
+std::string writeAppList(const std::vector<std::string>& ids, const Catalog& catalog, const std::string& lang);
+// The list after one application was installed (present) or removed; the others stay, they may be yet to be installed.
+std::string changeAppList(const std::string& text, const std::string& id, bool present, const Catalog& catalog, const std::string& lang);
+
 int busyPercent(long long now, long long total, int elapsedSeconds);
 // The serial of a catalogue is the time it was made, YYYYMMDDhhmm (the first eight were only counted).
 std::string catalogDate(long long serial);
@@ -76,6 +82,7 @@ bool offered(State state, const Compatibility& c);
 std::string rowText(const App& app, State state, const Compatibility& c, const std::string& lang);
 // The same in the list of news: "Updated Dec 27 · Library loans".
 std::string newsText(const App& app, const std::string& lang);
+std::string numberText(long long n);  // "12 345", with spaces that do not break
 // Text for the user instead of an error of the core, the network or the server.
 std::string errorText(const std::string& err, const Catalog& catalog, const std::string& lang);
 

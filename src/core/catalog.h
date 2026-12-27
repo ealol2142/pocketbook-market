@@ -60,6 +60,8 @@ struct App {
     std::vector<Shot> shots;
     std::map<std::string, int> confirmed;  // models on which users say it works, and how many of them
     std::vector<Comment> comments;         // the newest first
+    long long downloads = 0;               // of its packages from GitHub, in all the versions; 0 = not known
+    std::string notes;                     // of the author, for this version; not translated
     long long added = 0, updated = 0;      // to the catalogue and to this version, YYYYMMDDhhmm; 0 = not known
 };
 
@@ -69,6 +71,7 @@ struct Catalog {
     std::vector<App> apps;
     long long ownSerial = 0;  // of the new versions taken over from the robot, 0 = none
     std::string feedback;     // the JSON taken over by addFeedback
+    std::string stats;        // and by addStats
     const App* find(const std::string& id) const;
 };
 
@@ -96,6 +99,9 @@ bool addOwnUpdates(const std::string& json, const std::string& minisig, const st
 // Puts the confirmations and comments of the users to the applications, instead of those they have. Nothing is changed
 // when the file cannot be read. It is not signed and says nothing about what may be installed.
 bool addFeedback(const std::string& json, Catalog& catalog);
+// The same with the numbers of downloads and the release notes of the authors, see tools/stats.py. The notes are left out
+// when they belong to another version than the catalogue has.
+bool addStats(const std::string& json, Catalog& catalog);
 
 struct Device {
     std::string platform;  // what the market itself is built for

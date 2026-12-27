@@ -43,6 +43,8 @@ ICONS = {
            '<g stroke="white" fill="none" stroke-width="2.8"><ellipse cx="24" cy="50.5" rx="5.6" ry="6.3"/><path d="M37.5 57V44Q37.5 39.5 42 40M34 46H41M47.5 57V44Q47.5 39.5 52 40M44 46H51"/></g>',
     "Picture": '<rect x="10" y="17" width="80" height="66" rx="5"/><circle cx="32" cy="38" r="7"/><path d="M10 72L38 52L54 65L70 48L90 66"/>',
     "Reviews": '<path d="M16 16H84Q91 16 91 23V63Q91 70 84 70H46L26 87V70H16Q9 70 9 63V23Q9 16 16 16ZM28 36H72M28 51H57"/>',
+    "Popular": '<path d="M10 88V56H37V88M37 88V14H63V88M63 88V38H90V88ZM10 88H63"/>',
+    "Save": '<path d="M21 10H60L79 29V90H21ZM59 11V30H78M35 48H65M35 61H65M35 74H54"/>',
     "Undo": '<path d="M15 41A37 37 0 1 1 14 58M12 18V42H36M50 28V52L64 61"/>',
     "Trash": '<path d="M13 25H87M38 25V13H62V25M22 25L27 88H73L78 25M41 41V72M59 41V72"/>',
 }

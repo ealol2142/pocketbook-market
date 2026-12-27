@@ -43,6 +43,18 @@ is shown only after the owner gives its form the label `approved`; an edit takes
 hides the text, and closing a form as "not planned" takes its confirmation out. Finished forms are closed by the robot, so
 the open ones wait for the owner. The file is not signed: it can show a text or "tested", never change what gets installed.
 
+## Downloads, release notes and the web page
+
+`.github/workflows/stats.yml` runs once a day, after a change of the catalogue and after the robot has published new versions:
+
+- `tools/stats.py` adds up the downloads of the packages as GitHub counts them, takes the release notes of the offered versions
+  as plain text, and writes `stats.json` into the branch `stats`. Readers fetch it with the catalogue (since 0.6.3) for the
+  list "Most downloaded" and for the text at an update. It is not signed and is only shown. Our own news
+  (`catalog/news/<id>.json`) go before the notes of the author.
+- `tools/make_site.py` makes the web page from the catalogue, `own.json`, `feedback.json`, `stats.json` and `tools/site.html`.
+  It is put on GitHub Pages when Settings, Pages, Source is "GitHub Actions"; without that only this step is left out.
+  To look at it: `python3 tools/make_site.py <folder with those files, may be empty> /tmp/site`
+
 ## New versions without a signature
 A person signs an application once, when it comes into the catalogue. A robot brings its new versions: the release on GitHub
 is the approval. `.github/workflows/own-updates.yml` runs every half an hour and after a release of the market, checks the

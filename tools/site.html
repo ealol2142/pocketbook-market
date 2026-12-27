@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketBook apps: PB Community Market</title>
+<meta name="description" content="$count free apps and games for PocketBook e-readers: KOReader, OPDS clients, RSS, puzzles and more. Install and update them right on the reader, without a computer.">
+<link rel="canonical" href="$address">
+<link rel="icon" href="images/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PB Community Market: apps for PocketBook readers">
+<meta property="og:description" content="$count free apps and games. Install and update them right on the reader.">
+<meta property="og:url" content="$address">
+<meta property="og:image" content="${address}images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { color-scheme: light; --ink: #111; --quiet: #555; --line: #111; --sun: #ffce1f; --paper: #fff; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+a { color: inherit; text-underline-offset: 3px; }
+img { max-width: 100%; }
+h1, h2 { line-height: 1.05; letter-spacing: -.02em; margin: 0; font-weight: 800; }
+h1 { font-size: 3.2rem; font-size: clamp(2.4rem, 5.4vw, 4.4rem); }
+h2 { font-size: 2.2rem; }
+h3, h4 { margin: 0; }
+p { margin: 0 0 .8em; }
+.band { padding: 56px 20px; padding-left: max(20px, calc((100vw - 1120px) / 2)); padding-right: max(20px, calc((100vw - 1120px) / 2)); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.hero { background: var(--sun); display: flex; gap: 48px; align-items: flex-end; padding-top: 24px; padding-bottom: 0; overflow: hidden; }
+.hero > div { flex: 1 1 55%; padding: 32px 0 64px; align-self: center; }
+.hero p { font-size: 1.25rem; max-width: 32em; margin: 24px 0; }
+.hero small { display: block; font-size: .95rem; margin-top: 18px; }
+.button { display: inline-block; background: var(--ink); color: #fff; font-weight: 700; padding: 14px 24px; border-radius: 10px; text-decoration: none; margin: 0 12px 8px 0; }
+.button.light { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.reader { flex: 0 1 400px; background: #1b1b1b; border-radius: 26px 26px 0 0; padding: 26px 22px 0; height: 540px; overflow: hidden; box-shadow: -18px 0 0 #e0ad00; }
+.reader img { display: block; width: 100%; height: auto; background: #fff; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; align-items: center; }
+.tools[hidden] { display: none; }
+input, select, .tools button { font: inherit; color: inherit; background: #fff; border: 2px solid var(--ink); border-radius: 10px; min-height: 46px; padding: 8px 14px; }
+input { flex: 1 1 220px; }
+select { max-width: 100%; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+.chips button { cursor: pointer; }
+.chips button[aria-pressed=true] { background: var(--ink); color: #fff; }
+
+.app { border-top: 2px solid var(--line); scroll-margin-top: 12px; }
+.app:last-of-type { border-bottom: 2px solid var(--line); }
+.app summary { display: flex; gap: 18px; align-items: center; padding: 14px 0; cursor: pointer; list-style: none; }
+.app summary::-webkit-details-marker { display: none; }
+.app summary:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.app summary img { flex: none; }
+.what { flex: 1; }
+.what b { display: block; font-size: 1.25rem; line-height: 1.25; }
+.what span { color: var(--quiet); }
+.number { text-align: right; color: var(--quiet); font-size: .95rem; }
+.number b { display: block; color: var(--ink); font-size: 1.15rem; }
+.more { display: flex; flex-wrap: wrap; gap: 24px 48px; padding: 6px 0 28px 82px; }
+.text { flex: 1 1 340px; max-width: 65ch; overflow-wrap: anywhere; }
+.text h4 { margin: 18px 0 4px; }
+dl { flex: 1 1 280px; margin: 0; }
+dl div { display: flex; gap: 12px; padding: 4px 0; }
+dt { flex: 0 0 7.5em; color: var(--quiet); }
+dd { margin: 0; overflow-wrap: anywhere; }
+blockquote { margin: 16px 0; padding: 12px 16px; background: #f3f3f3; border-radius: 10px; }
+blockquote p { margin: 0; }
+cite { font-style: normal; color: var(--quiet); font-size: .95rem; }
+.shots { flex: 1 1 100%; display: flex; gap: 14px; overflow-x: auto; }
+.shots img { flex: none; height: 340px; width: auto; max-width: none; border: 1px solid #999; }
+#none { padding: 24px 0; }
+
+.steps { background: var(--ink); color: #fff; }
+.steps ol { display: flex; flex-wrap: wrap; gap: 28px 40px; list-style: none; padding: 0; margin: 28px 0 24px; counter-reset: s; }
+.steps li { flex: 1 1 260px; counter-increment: s; }
+.steps li::before { content: counter(s); display: block; font-size: 3rem; line-height: 1; font-weight: 800; color: var(--sun); margin-bottom: 8px; }
+.steps code { font-size: .95em; }
+.two { display: flex; flex-wrap: wrap; gap: 40px 64px; }
+.two > div { flex: 1 1 300px; }
+.two h2 { margin-bottom: 16px; }
+.two ul { padding: 0; list-style: none; margin: 0; }
+.two li { padding: 8px 0; }
+footer { background: #ececec; font-size: .95rem; }
+footer.band { padding-top: 28px; padding-bottom: 28px; }
+@media (max-width: 720px) {
+  .hero { display: block; }
+  .hero > div { padding-bottom: 32px; }
+  .reader { max-width: 340px; height: 360px; margin: 0 auto; }
+  .band { padding-top: 40px; padding-bottom: 40px; }
+  .hero.band { padding-top: 0; padding-bottom: 0; }
+  .app summary { gap: 12px; }
+  .app summary img { width: 52px; height: 52px; }
+  .more { padding-left: 0; }
+  .number { font-size: .8rem; }
+  .number b { font-size: 1rem; }
+  .tools select { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="hero band">
+  <div>
+    <h1>Apps for your PocketBook reader</h1>
+    <p>$count free apps and games in one market. Browse, install and update them right on the reader, without a computer.</p>
+    <a class="button" href="https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip">Download the market</a>
+    <a class="button light" href="#install">How to install</a>
+    <small>For firmware 6.x. Unofficial, not affiliated with PocketBook.</small>
+  </div>
+  <div class="reader"><img src="images/home-en.png" width="726" height="979" alt="The main menu of the market on a reader"></div>
+</header>
+
+<main>
+<section class="band" id="apps">
+  <h2>All the apps</h2>
+  <form class="tools" id="tools" hidden>
+    <input type="search" id="search" placeholder="Search the apps" aria-label="Search the apps">
+    <select id="platform" aria-label="My reader">
+      <option value="">Any reader</option>
+      <option value="rk3566">InkPad One, Verta, PocketBook Q</option>
+      <option value="allwinner">Another PocketBook</option>
+    </select>
+    <select id="sort" aria-label="Order">
+      <option value="downloads">Most downloaded</option>
+      <option value="date">Newest</option>
+      <option value="name">By name</option>
+    </select>
+    <div class="chips" id="chips"><button type="button" data-category="" aria-pressed="true">All</button>$chips</div>
+  </form>
+  <div id="list">
+$rows
+  </div>
+  <p id="none" hidden>No app found. <a href="https://github.com/misko903/pocketbook-market/issues/new?template=napad.yml">Tell us which one is missing.</a></p>
+</section>
+
+<section class="steps band" id="install">
+  <h2>Install the market once, the rest goes over Wi-Fi</h2>
+  <ol>
+    <li><a href="https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip">Download market-pocketbook.zip</a> and unpack it. There is one package for all readers.</li>
+    <li>Connect the reader over USB and copy the folder <code>applications</code> to the root of its storage. It has a folder of that name already: let the computer merge the two.</li>
+    <li>Disconnect the reader and open PB Community Market among the applications. Its icon may appear only after you turn the reader off completely and on again.</li>
+  </ol>
+  <p>The market then updates itself and your apps. Something does not work? <a href="https://github.com/misko903/pocketbook-market/issues/new/choose">Write to us.</a></p>
+</section>
+
+<section class="band two">
+  <div>
+    <h2>Is it safe?</h2>
+    <p>The market holds no apps, only a signed list with the address and the fingerprint (SHA-256) of each author's file. A file that differs is not installed.</p>
+    <p>A person checks and signs every app when it comes in. Its later versions, always from the same place, are checked and signed by a robot. What an app does is up to its author.</p>
+    <p>Nothing is collected about you. The numbers of downloads come from GitHub and include those made without the market and updates.</p>
+  </div>
+  <div>
+    <h2>Games on the web</h2>
+    <p>Pages made for e-ink that open in the browser of the reader:</p>
+    <ul>
+      <li><a href="https://yourchaoschris.github.io/PaperGames/">PaperGames</a>: over 100 board, card and puzzle games</li>
+      <li><a href="https://games.e-ink.me/en/">Games for e-ink</a>: Sudoku, 2048, solitaire, minesweeper</li>
+      <li><a href="https://rekindle.ink/">ReKindle</a>: many games and small tools</li>
+      <li><a href="https://e-ink.club/">e-ink CLUB</a>: Klondike, Othello and other brain games</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Have you made an app?</h2>
+    <p>Send its address on GitHub with <a href="https://github.com/misko903/pocketbook-market/issues/new?template=appka.yml">a short form</a>. It needs a licence that allows distribution and a release. New versions then reach the readers by themselves.</p>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  PB Community Market $market, catalogue $version. <a href="https://github.com/misko903/pocketbook-market">Source code</a> under GPL-3.0. Each app has its own licence and belongs to its author. PocketBook is a trademark of its owner, who has nothing to do with this page.
+</footer>
+
+<script>
+(function () {
+  var list = document.getElementById('list'), apps = Array.prototype.slice.call(list.children), category = '';
+  var search = document.getElementById('search'), platform = document.getElementById('platform'), sort = document.getElementById('sort');
+  var chips = Array.prototype.slice.call(document.getElementById('chips').children);
+  function fold(s) { s = s.toLowerCase(); return s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s; }
+  function show() {
+    var words = fold(search.value).split(/\s+/), found = 0;
+    apps.forEach(function (a) {
+      var text = fold(a.dataset.words);
+      a.hidden = (category && a.dataset.category !== category) ||
+        (platform.value && a.dataset.platforms.split(' ').indexOf(platform.value) < 0) ||
+        !words.every(function (w) { return text.indexOf(w) >= 0; });
+      if (!a.hidden) found++;
+    });
+    document.getElementById('none').hidden = found > 0;
+  }
+  function order() {
+    var by = sort.value;
+    apps.sort(function (a, b) {
+      return (by === 'name' ? 0 : b.dataset[by] - a.dataset[by]) || a.dataset.name.localeCompare(b.dataset.name);
+    }).forEach(function (a) { list.appendChild(a); });
+  }
+  function target() {  // a link to one app opens it
+    var a = location.hash && document.getElementById(location.hash.slice(1));
+    if (a && a.className === 'app') { a.open = true; a.scrollIntoView(); }
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      category = c.dataset.category;
+      chips.forEach(function (o) { o.setAttribute('aria-pressed', o === c); });
+      show();
+    });
+  });
+  search.addEventListener('input', show);
+  platform.addEventListener('change', show);
+  sort.addEventListener('change', order);
+  document.getElementById('tools').addEventListener('submit', function (e) { e.preventDefault(); });
+  document.getElementById('tools').hidden = false;
+  window.addEventListener('hashchange', target);
+  target();
+}());
+</script>
+</body>
+</html>
