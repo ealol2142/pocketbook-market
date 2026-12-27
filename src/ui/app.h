@@ -40,7 +40,7 @@ public:
     };
 
 private:
-    enum class Screen { Main, More, List, Detail, About, Shots, Settings, Feedback, Address, Web };
+    enum class Screen { Main, More, List, Detail, About, Shots, Settings, Feedback, Address, Web, Comments };
     enum class Filter { All, Updates, Installed, Category, Unsuitable };
     struct Row {
         std::string title, subtitle;
@@ -87,6 +87,7 @@ private:
     void openFeedback(const std::string& appId);  // about an application, or MARKET_ID
     void showAddress(const std::string& text, const std::string& url);  // as a QR code for a phone
     void drawAddress();
+    void drawComments();
     void drawButtons();
     void tap(int x, int y);
     void turn(int step);
@@ -134,6 +135,7 @@ private:
     std::string addressText_;
     QrCode addressQr_;
     int shot_ = 0;  // the screenshot shown
+    int commentPage_ = 0, commentPages_ = 1;
     int listPage_ = 0, startPage_ = 0;
     std::vector<Row> rows_;
     std::vector<Button> buttons_;

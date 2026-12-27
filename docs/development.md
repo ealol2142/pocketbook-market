@@ -35,6 +35,14 @@ processors and `assets/market.sh` picks the right one at the start. The robot th
 see below. With the next signed catalogue also change the version and the address (the same in both builds) in
 `catalog/apps/market.json`.
 
+## Reviews of users
+The market opens the forms "It works for me" (label `works`) and "Comment" (label `comment`). `.github/workflows/feedback.yml`
+runs `tools/feedback.py` after each change of such a form and writes `feedback.json` into the branch `feedback`; readers
+take it together with the catalogue. A confirmation counts by itself, once for each account, application and model. A text
+is shown only after the owner gives its form the label `approved`; an edit takes the label away again. Removing the label
+hides the text, and closing a form as "not planned" takes its confirmation out. Finished forms are closed by the robot, so
+the open ones wait for the owner. The file is not signed: it can show a text or "tested", never change what gets installed.
+
 ## Own applications without a signature
 A robot publishes the new versions of the market, Brogue, Knihovníček and Checkers (`dama`) by itself; the release on GitHub is the approval.
 `.github/workflows/own-updates.yml` runs every half an hour and after a release of the market, checks the package and signs

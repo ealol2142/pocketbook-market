@@ -22,7 +22,7 @@ For firmware 6.x. Browse, install, update and remove apps right on the reader, w
 - Works with the keys too: Forward and Back turn pages, pictures and apps. On readers with arrows a frame shows the choice and OK confirms it.
 - Looks for new versions when you open it and updates the apps and itself. This can be switched off in the settings.
 - Removes an app and asks whether to keep its settings.
-- Lets you say whether an app works for you: scan a QR code and a form opens on your phone.
+- Shows on which models users confirmed an app and what they say about it. You can confirm it, comment on it or write to its developer: scan a QR code and a form opens on your phone.
 - Speaks eight languages:<br>
   <img src="docs/images/flags/gb.png" width="20" alt="">&nbsp;English · <img src="docs/images/flags/cz.png" width="20" alt="">&nbsp;Czech · <img src="docs/images/flags/fr.png" width="20" alt="">&nbsp;French · <img src="docs/images/flags/de.png" width="20" alt="">&nbsp;German · <img src="docs/images/flags/it.png" width="20" alt="">&nbsp;Italian · <img src="docs/images/flags/pl.png" width="20" alt="">&nbsp;Polish · <img src="docs/images/flags/sk.png" width="20" alt="">&nbsp;Slovak · <img src="docs/images/flags/es.png" width="20" alt="">&nbsp;Spanish
 
@@ -132,7 +132,7 @@ odstránite priamo v čítačke, bez počítača.
 - Dá sa ovládať aj tlačidlami: Dopredu a Dozadu listujú stránky, obrázky aj appky. Na čítačkách so šípkami ukazuje výber rámik a potvrdí ho OK.
 - Pri otvorení hľadá nové verzie, aktualizuje appky aj sám seba. V nastaveniach sa to dá vypnúť.
 - Appku odstráni a opýta sa, či si má nechať jej nastavenia.
-- Napíšete cezeň, či vám appka funguje: naskenujete QR kód a v mobile sa otvorí formulár.
+- Ukáže, na ktorých modeloch appku potvrdili používatelia a čo o nej píšu. Môžete ju potvrdiť, okomentovať alebo napísať jej vývojárovi: naskenujete QR kód a v mobile sa otvorí formulár.
 - Je v ôsmich jazykoch:<br>
   <img src="docs/images/flags/sk.png" width="20" alt="">&nbsp;slovenčina · <img src="docs/images/flags/cz.png" width="20" alt="">&nbsp;čeština · <img src="docs/images/flags/gb.png" width="20" alt="">&nbsp;angličtina · <img src="docs/images/flags/de.png" width="20" alt="">&nbsp;nemčina · <img src="docs/images/flags/pl.png" width="20" alt="">&nbsp;poľština · <img src="docs/images/flags/fr.png" width="20" alt="">&nbsp;francúzština · <img src="docs/images/flags/es.png" width="20" alt="">&nbsp;španielčina · <img src="docs/images/flags/it.png" width="20" alt="">&nbsp;taliančina
 

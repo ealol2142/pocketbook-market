@@ -318,6 +318,26 @@ bool addOwnUpdates(const std::string& json, const std::string& minisig, const st
     return true;
 }
 
+bool addFeedback(const std::string& json, Catalog& catalog) {
+    const size_t MAX_COMMENTS = 50, MAX_TEXT = 2000;  // bytes
+    std::unique_ptr<cJSON, void (*)(cJSON*)> root(cJSON_Parse(json.c_str()), cJSON_Delete);
+    const cJSON *format = item(root.get(), "format"), *list = item(root.get(), "apps");
+    if (!cJSON_IsNumber(format) || format->valueint != 1 || !cJSON_IsObject(list)) return false;
+    for (App& a : catalog.apps) {
+        a.confirmed.clear();
+        a.comments.clear();
+        const cJSON *entry = item(list, a.id.c_str()), *j = nullptr;
+        cJSON_ArrayForEach(j, item(entry, "works"))
+            if (j->string && cJSON_IsNumber(j) && j->valueint > 0) a.confirmed[toLower(j->string)] = j->valueint;
+        cJSON_ArrayForEach(j, item(entry, "comments")) {
+            const Comment c = {str(j, "by"), str(j, "date"), str(j, "model"), str(j, "version"), str(j, "text")};
+            if (!c.text.empty() && c.text.size() <= MAX_TEXT && a.comments.size() < MAX_COMMENTS) a.comments.push_back(c);
+        }
+    }
+    catalog.feedback = json;
+    return true;
+}
+
 std::string mainFile(const App& app, const Build& build) {
     return build.launcher ? "applications/" + app.id + "/" + app.id : app.main;
 }
@@ -341,6 +361,7 @@ Compatibility compatibility(const App& app, const Device& device) {
             c.fit = Fit::Likely;
             for (const std::string& m : app.tested)
                 if (!device.model.empty() && toLower(m) == device.model) c.fit = Fit::Tested;
+            if (app.confirmed.count(device.model)) c.fit = Fit::Tested;
             return c;
         }
         c.build = nullptr;

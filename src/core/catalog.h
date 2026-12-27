@@ -42,6 +42,10 @@ struct Shot {  // a screenshot, see picture.h
     std::string url, sha256;
 };
 
+struct Comment {  // of a user, approved by the owner of the market
+    std::string by, date, model, version, text;
+};
+
 struct App {
     std::string id, version, category, license, author, source;
     Texts name, summary, description;
@@ -54,6 +58,8 @@ struct App {
     std::vector<MenuItem> menu;
     std::vector<Build> builds;
     std::vector<Shot> shots;
+    std::map<std::string, int> confirmed;  // models on which users say it works, and how many of them
+    std::vector<Comment> comments;         // the newest first
 };
 
 struct Catalog {
@@ -61,6 +67,7 @@ struct Catalog {
     std::string version;  // for people, "2026.12.7": the seventh of the month; empty in the older ones
     std::vector<App> apps;
     long long ownSerial = 0;  // of the new versions taken over from the robot, 0 = none
+    std::string feedback;     // the JSON taken over by addFeedback
     const App* find(const std::string& id) const;
 };
 
@@ -80,6 +87,10 @@ bool ownApp(const std::string& id);
 // that the catalogue has in the same or a higher version is skipped.
 bool addOwnUpdates(const std::string& json, const std::string& minisig, const std::vector<std::string>& keys,
                    long long minSerial, Catalog& catalog, std::string& err);
+
+// Puts the confirmations and comments of the users to the applications, instead of those they have. Nothing is changed
+// when the file cannot be read. It is not signed and says nothing about what may be installed.
+bool addFeedback(const std::string& json, Catalog& catalog);
 
 struct Device {
     std::string platform;  // what the market itself is built for

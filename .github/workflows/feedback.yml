@@ -1,0 +1,45 @@
+name: Feedback
+
+# Confirmations and approved comments from the forms get to the readers as feedback.json in the branch "feedback".
+# A comment is shown after the owner gives its form the label "approved", see tools/feedback.py.
+on:
+  issues:
+    types: [opened, edited, closed, reopened, deleted, labeled, unlabeled]
+  push:
+    branches: [main]
+    paths: [tools/feedback.py, .github/workflows/feedback.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: feedback
+
+jobs:
+  collect:
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name != 'issues' ||
+      contains(github.event.issue.labels.*.name, 'works') || contains(github.event.issue.labels.*.name, 'comment'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/feedback.py "$GITHUB_REPOSITORY" "$RUNNER_TEMP/feedback.json"
+      - run: |
+          if [ -n "$(git ls-remote --heads origin feedback)" ]; then
+            git fetch -q --depth 1 origin feedback
+            if git show FETCH_HEAD:feedback.json | cmp -s - "$RUNNER_TEMP/feedback.json"; then echo "Nothing new"; exit; fi
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan feedback-new
+          git rm -rfq --cached .
+          cp "$RUNNER_TEMP/feedback.json" .
+          git add -f feedback.json
+          git commit -qm "What users say about the applications"
+          git push -q --force origin HEAD:feedback

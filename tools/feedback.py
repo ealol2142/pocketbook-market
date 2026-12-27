@@ -1,0 +1,138 @@
+"""Puts what users say about the applications together for the market: .github/workflows/feedback.yml.
+
+Usage: GH_TOKEN=... python3 tools/feedback.py <owner/repo> <feedback.json to write>
+Reads the forms "It works for me" (label "works") and "Comment" (label "comment"). A confirmation counts by itself, once
+for each account, application and model. A text is shown only when the owner gave the form the label "approved" and its
+author has not edited it since; after an edit the label is taken away. A form closed as not planned does not count.
+What is done with gets closed, so the open ones are those that wait for the owner.
+The file is not signed: the readers only show it, as plain text (addFeedback in src/core/catalog.h).
+"""
+import glob, json, os, re, sys, unicodedata, urllib.request
+
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FIELDS = ("Application", "Reader model", "Firmware", "Version of the application", "Comment")
+MAX_TEXT, MAX_COMMENTS = 400, 20
+QUERY = """query($owner: String!, $name: String!, $after: String) {
+  repository(owner: $owner, name: $name) {
+    issues(first: 100, after: $after, labels: ["works", "comment"], orderBy: {field: CREATED_AT, direction: ASC}) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        number state stateReason body createdAt lastEditedAt
+        author { login } editor { login }
+        labels(first: 20) { nodes { name } }
+        timelineItems(last: 20, itemTypes: [LABELED_EVENT]) {
+          nodes { ... on LabeledEvent { createdAt label { name } } }
+        }
+      }
+    }
+  }
+}"""
+
+
+def request(method, url, data):
+    r = urllib.request.Request("https://api.github.com/" + url, json.dumps(data).encode(), method=method, headers={
+        "Authorization": "Bearer " + os.environ["GH_TOKEN"], "User-Agent": "pocketbook-market",
+        "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(r, timeout=60) as answer:
+        return json.loads(answer.read() or b"null")
+
+
+def issues(repo):
+    owner, name = repo.split("/")
+    after, out = None, []
+    while True:
+        answer = request("POST", "graphql", {"query": QUERY, "variables": {"owner": owner, "name": name, "after": after}})
+        if answer.get("errors"):
+            sys.exit(json.dumps(answer["errors"]))
+        page = answer["data"]["repository"]["issues"]
+        out += page["nodes"]
+        if not page["pageInfo"]["hasNextPage"]:
+            return out
+        after = page["pageInfo"]["endCursor"]
+
+
+def fields(body):
+    out = {}
+    for part in re.split(r"^### (?=(?:" + "|".join(FIELDS) + r")[ \t]*$)", (body or "").replace("\r", ""), flags=re.M)[1:]:
+        label, _, value = part.partition("\n")
+        value = value.strip()
+        out.setdefault(label.strip(), "" if value == "_No response_" else value)
+    return out
+
+
+def plain(text, limit):
+    """One paragraph without control and invisible characters."""
+    text = "".join(" " if c.isspace() else c for c in text if c.isspace() or unicodedata.category(c)[0] != "C")
+    text = re.sub(r" +", " ", text).strip()
+    return text if len(text) <= limit else text[:limit - 1].rstrip() + "…"
+
+
+def model(form):
+    """As deviceFrom in src/core/catalog.cpp: "U743K3.6.10.1" is the model "743k3"."""
+    m = re.match(r"\D{0,3}(\d{3,4}(?:K3|-\d)?)\.\d", form.get("Firmware", ""), re.I) or \
+        re.search(r"(?<!\d)(\d{3,4}(?:K3|-\d)?)(?!\d)", form.get("Reader model", ""), re.I)
+    return m[1].lower() if m else ""
+
+
+def names():
+    out = {}
+    for path in glob.glob(os.path.join(root, "catalog", "apps", "*.json")):
+        with open(path, encoding="utf-8") as f:
+            app = json.load(f)
+        for name in [app["id"], *app["name"].values()]:
+            out[name.casefold()] = app["id"]
+    return out
+
+
+def collect(found, known):
+    """(contents of feedback.json, {number: what to do with the issue: "close" or "again"})"""
+    counted, comments, todo = set(), {}, {}
+    for issue in found:
+        if issue["stateReason"] == "NOT_PLANNED" and issue["state"] == "CLOSED":
+            continue
+        form = fields(issue["body"])
+        app = known.get(plain(form.get("Application", ""), 100).casefold())
+        if not app:
+            continue  # left open for the owner
+        labels = {n["name"] for n in issue["labels"]["nodes"]}
+        login = (issue["author"] or {}).get("login", "")  # empty: a deleted account
+        reader, text = model(form), plain(form.get("Comment", ""), MAX_TEXT)
+        if "works" in labels and reader and login:
+            counted.add((app, reader, login))
+        approved = [e["createdAt"] for e in issue["timelineItems"]["nodes"] if (e.get("label") or {}).get("name") == "approved"]
+        edited = issue["lastEditedAt"]
+        if "approved" in labels and edited and (not approved or approved[-1] < edited):
+            todo[issue["number"]] = "again"
+        elif "approved" in labels and text:
+            entry = {"by": login, "date": issue["createdAt"][:10], "model": reader,
+                     "version": plain(form.get("Version of the application", ""), 20), "text": text}
+            comments.setdefault(app, []).append(entry)
+        done = "approved" in labels or ("works" in labels and reader and not text)
+        if done and issue["state"] == "OPEN" and issue["number"] not in todo:
+            todo[issue["number"]] = "close"
+    apps = {}
+    for app, reader, _ in sorted(counted):
+        works = apps.setdefault(app, {}).setdefault("works", {})
+        works[reader] = works.get(reader, 0) + 1
+    for app, entries in comments.items():
+        apps.setdefault(app, {})["comments"] = entries[::-1][:MAX_COMMENTS]  # the newest first
+    return {"format": 1, "apps": dict(sorted(apps.items()))}, todo
+
+
+def main(repo, target):
+    result, todo = collect(issues(repo), names())
+    with open(target, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
+    for number, what in todo.items():
+        address = f"repos/{repo}/issues/{number}"
+        if what == "again":
+            request("DELETE", address + "/labels/approved", {})
+            request("PATCH", address, {"state": "open"})
+        else:
+            request("PATCH", address, {"state": "closed", "state_reason": "completed"})
+        print(number, what)
+    print(len(result["apps"]), "applications with feedback")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])

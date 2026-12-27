@@ -1,11 +1,11 @@
 {
-  "version": "0.5.9",
-  "sk": "Pri každej appke vidno, v akých jazykoch je.",
-  "cs": "U každé aplikace je vidět, v jakých jazycích je.",
-  "en": "Each application shows the languages it is available in.",
-  "de": "Bei jeder App steht, in welchen Sprachen es sie gibt.",
-  "pl": "Przy każdej aplikacji widać, w jakich językach jest dostępna.",
-  "fr": "Chaque application indique les langues dans lesquelles elle est disponible.",
-  "es": "Cada aplicación muestra los idiomas en los que está disponible.",
-  "it": "Ogni applicazione mostra le lingue in cui è disponibile."
+  "version": "0.6.0",
+  "sk": "Hodnotenia: pri každej appke vidno, kde ju používatelia potvrdili a čo o nej píšu. Dá sa napísať komentár aj správa vývojárovi.",
+  "cs": "Hodnocení: u každé aplikace je vidět, kde ji uživatelé potvrdili a co o ní píšou. Lze napsat komentář i zprávu vývojáři.",
+  "en": "Reviews: each application shows where users confirmed it and what they say. You can write a comment or a message to the developer.",
+  "de": "Bewertungen: Bei jeder App steht, wo Nutzer sie bestätigt haben und was sie schreiben. Kommentare und Nachrichten an den Entwickler sind möglich.",
+  "pl": "Oceny: przy każdej aplikacji widać, gdzie potwierdzili ją użytkownicy i co o niej piszą. Można dodać komentarz lub napisać do twórcy.",
+  "fr": "Avis : chaque application indique où des utilisateurs l’ont confirmée et ce qu’ils en disent. On peut écrire un commentaire ou un message au développeur.",
+  "es": "Opiniones: cada aplicación muestra dónde la han confirmado los usuarios y qué dicen. Se puede escribir un comentario o un mensaje al desarrollador.",
+  "it": "Recensioni: ogni applicazione mostra dove gli utenti l’hanno confermata e che cosa ne dicono. Si può scrivere un commento o un messaggio allo sviluppatore."
 }

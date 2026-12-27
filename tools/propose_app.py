@@ -26,7 +26,7 @@ CATEGORIES = "tools library reading audio games".split()
 FREE = re.compile(r"(L?GPL|AGPL|MIT|Apache|BSD|MPL|ISC|Zlib|Unlicense|CC0|EUPL|WTFPL|0BSD|BSL|Artistic)", re.I)
 
 FIELDS = ("Address on GitHub", "What it does, in one English sentence", "Category", "Models you tried it on",
-          "Link to the icon", "Longer description in English")
+          "Languages of the application", "Link to the icon", "Longer description in English")
 
 
 class Refused(Exception):

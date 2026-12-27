@@ -1,6 +1,7 @@
 name: It works for me
 description: The application works on this reader
 title: It works
+labels: [works]
 body:
   - type: input
     id: app
@@ -26,5 +27,5 @@ body:
   - type: textarea
     id: what
     attributes:
-      label: Note
-      description: Optional, for example what you tried.
+      label: Comment
+      description: Optional. Shown in the market with your GitHub name after approval; everybody can see this form right away.

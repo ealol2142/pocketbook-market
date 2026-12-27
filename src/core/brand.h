@@ -14,4 +14,7 @@ const char* const CATALOG_URL =
 const char* const OWN_COMMENT_PREFIX = "market own ";  // + serial
 const char* const OWN_URL = "https://raw.githubusercontent.com/misko903/pocketbook-market/own-updates/own.json";
 
+// What users say, put together by tools/feedback.py. Not signed: it is only shown, see addFeedback.
+const char* const FEEDBACK_URL = "https://raw.githubusercontent.com/misko903/pocketbook-market/feedback/feedback.json";
+
 }  // namespace mk

@@ -94,6 +94,40 @@ std::string languageNames(const std::vector<std::string>& codes, const std::stri
     return out;
 }
 
+namespace {
+std::string readerName(const std::string& model) {  // "743k3" -> "PB743K3"
+    std::string out = "PB";
+    for (char c : model) out += c >= 'a' && c <= 'z' ? static_cast<char>(c - 'a' + 'A') : c;
+    return out;
+}
+}  // namespace
+
+std::string confirmedModels(const App& app, size_t max) {
+    std::vector<std::pair<std::string, int>> models(app.confirmed.begin(), app.confirmed.end());
+    std::stable_sort(models.begin(), models.end(),
+                     [](const std::pair<std::string, int>& a, const std::pair<std::string, int>& b) { return a.second > b.second; });
+    std::string out;
+    for (size_t i = 0; i < models.size() && i < max; ++i) {
+        out += (i ? ", " : "") + readerName(models[i].first);
+        if (models[i].second > 1) out += " (" + std::to_string(models[i].second) + ")";
+    }
+    if (models.size() > max) out += " +" + std::to_string(models.size() - max);
+    return out;
+}
+
+int reviewCount(const App& app) {
+    int n = static_cast<int>(app.comments.size());
+    for (const auto& m : app.confirmed) n += m.second;
+    return n;
+}
+
+std::string commentHeader(const Comment& c) {
+    std::string out;
+    for (const std::string& s : {c.by, c.model.empty() ? "" : readerName(c.model), c.version, c.date})
+        if (!s.empty()) out += (out.empty() ? "" : " · ") + s;
+    return out;
+}
+
 std::string fitText(const Compatibility& c) {
     if (c.fit == Fit::Tested) return T("fit_tested");
     if (c.fit == Fit::Likely) return T("fit_likely");
@@ -138,12 +172,21 @@ namespace {
 const char* const FORMS = "https://github.com/misko903/pocketbook-market/issues/new?template=";
 }
 
+std::string developerUrl(const App& app, const std::string& version, const std::string& model, const std::string& firmware) {
+    if (!startsWith(app.source, "https://github.com/")) return app.source;
+    std::string about = pick(app.name, "en") + (version.empty() ? "" : " " + version);
+    for (const std::string& s : {model, firmware})
+        if (!s.empty()) about += ", " + s;
+    const std::string form = app.source + "/issues/new", url = form + "?body=" + urlEncode(about + "\n\n");
+    return url.size() <= QR_MAX_BYTES ? url : form;
+}
+
 std::string addAppUrl() { return std::string(FORMS) + "appka.yml"; }
 
 std::string feedbackUrl(Feedback kind, const std::string& app, const std::string& version, const std::string& model,
                         const std::string& firmware) {
     const std::string form = std::string(FORMS) +
-                             (kind == Feedback::Bug ? "chyba.yml" : kind == Feedback::Works ? "funguje.yml" : "napad.yml");
+                             (kind == Feedback::Bug ? "chyba.yml" : kind == Feedback::Works ? "funguje.yml" : kind == Feedback::Comment ? "komentar.yml" : "napad.yml");
     if (kind == Feedback::Idea) return form;
     std::string url = form;
     // in the order of importance: what does not fit any more is left for the user to write

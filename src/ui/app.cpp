@@ -39,6 +39,7 @@ const std::string LOG_PATH = CONFIG + "/log.txt";
 const std::string CATALOG_PATH = CONFIG + "/catalog.json";
 const std::string UPDATED_PATH = CONFIG + "/updated";  // the version the market has just been updated to
 const std::string OWN_PATH = CONFIG + "/own.json";
+const std::string FEEDBACK_PATH = CONFIG + "/feedback.json";
 const std::string CHECKED_PATH = CONFIG + "/checked";  // time of the last quiet check
 const std::string AUTO_PATH = CONFIG + "/auto_refresh";  // "0": the catalogue is refreshed only by hand
 const std::string SHOTS = CONFIG + "/shots";           // screenshots seen so far, named by their SHA-256
@@ -206,6 +207,7 @@ void Ui::loadCatalog() {
         else appLog("stored catalogue: %s", err.c_str());
     }
     addOwn(catalog_);
+    if (readFile(FEEDBACK_PATH, json)) addFeedback(json, catalog_);
     appLog("catalogue %lld, %d apps", catalog_.serial, static_cast<int>(catalog_.apps.size()));
 }
 
@@ -246,6 +248,8 @@ bool Ui::fetchCatalog(const std::atomic<bool>* cancel, long long current, Catalo
         appLog("own updates not taken: %s", err.c_str());
         out = stored;
     }
+    if (get(FEEDBACK_URL, json) && addFeedback(json, out)) writeFileAtomic(FEEDBACK_PATH, json);
+    else if (readFile(FEEDBACK_PATH, json)) addFeedback(json, out);
     err.clear();
     return true;
 }
@@ -321,7 +325,8 @@ void Ui::pollQuiet() {
     }
     quietThread_.join();
     appLog("quiet check: %s", quiet_->ok ? "ok" : quiet_->err.c_str());
-    const bool newer = quiet_->ok && (quiet_->catalog.serial > catalog_.serial || quiet_->catalog.ownSerial > catalog_.ownSerial);
+    const bool newer = quiet_->ok && (quiet_->catalog.serial > catalog_.serial || quiet_->catalog.ownSerial > catalog_.ownSerial ||
+                                      quiet_->catalog.feedback != catalog_.feedback);
     if (newer) catalog_ = quiet_->catalog;
     quiet_.reset();
     if (!newer) return;
@@ -376,6 +381,8 @@ void Ui::back() {
         open(addressFrom_);
     } else if (screen_ == Screen::Web) {
         open(Screen::List);
+    } else if (screen_ == Screen::Comments) {
+        open(Screen::Feedback);
     } else if (screen_ == Screen::Settings || screen_ == Screen::About ||
                (screen_ == Screen::List && filter_ == Filter::Unsuitable)) {
         open(Screen::More);
@@ -430,9 +437,24 @@ void Ui::buildRows() {
                                                  model ? model : "", firmware ? firmware : ""));
             }, ""});
         };
-        form("works_question", Icon::Check, Feedback::Works, "works_text");
-        form("report_bug", Icon::Mail, Feedback::Bug, "bug_text");
-        if (feedbackId_ == MARKET_ID) form("suggest_idea", Icon::Plus, Feedback::Idea, "idea_text");
+        const App* about = catalog_.find(feedbackId_);
+        const bool market = feedbackId_ == MARKET_ID;
+        if (about && !about->comments.empty())
+            rows_.push_back({T("comments"), "", Icon::Info, [this] {
+                commentPage_ = 0;
+                open(Screen::Comments);
+            }, "", -1, "", static_cast<int>(about->comments.size())});
+        if (market || (about && stateOf(*about) != State::None)) form("works_question", Icon::Check, Feedback::Works, "works_text");
+        form("write_comment", Icon::Plus, Feedback::Comment, "comment_text");
+        form("report_bug", Icon::Info, Feedback::Bug, "bug_text");
+        if (about && !market)
+            rows_.push_back({T("write_developer"), about->author, Icon::Mail, [this] {
+                const App* a = catalog_.find(feedbackId_);
+                const char* model = GetDeviceModel();
+                const char* firmware = GetSoftwareVersion();
+                if (a) showAddress(T("developer_text"), developerUrl(*a, installer_.version(*a), model ? model : "", firmware ? firmware : ""));
+            }, ""});
+        if (market) form("suggest_idea", Icon::Plus, Feedback::Idea, "idea_text");
     } else if (screen_ == Screen::List) {
         const std::vector<const App*> apps = filtered(filter_, category_);
         if (filter_ == Filter::Updates && apps.size() > 1) {
@@ -499,6 +521,7 @@ void Ui::draw() {
     if (screen_ == Screen::About) drawAbout();
     if (screen_ == Screen::Shots) drawShot();
     if (screen_ == Screen::Address) drawAddress();
+    if (screen_ == Screen::Comments) drawComments();
     spots_.clear();
     for (int i = pager_->first(); i < std::min(count, pager_->first() + pager_->perPage()); ++i) {
         drawRow(i);
@@ -544,7 +567,7 @@ void Ui::drawBar() {
 void Ui::drawHeader() {
     const bool adding = screen_ == Screen::Address && addressFrom_ == Screen::More;
     const bool web = screen_ == Screen::Web || (screen_ == Screen::Address && addressFrom_ == Screen::Web);
-    const bool feedback = screen_ == Screen::Feedback || screen_ == Screen::Address;
+    const bool feedback = screen_ == Screen::Feedback || screen_ == Screen::Address || screen_ == Screen::Comments;
     const App* app = screen_ == Screen::Shots ? catalog_.find(appId_) : nullptr;
     const std::string title = screen_ == Screen::Main     ? T("title")
                               : screen_ == Screen::More   ? T("more")
@@ -553,7 +576,7 @@ void Ui::drawHeader() {
                               : screen_ == Screen::Detail ? T("detail")
                               : web                       ? T("web_games")
                               : adding                    ? T("add_app")
-                              : feedback                  ? T("feedback")
+                              : feedback ? T(feedbackId_ == MARKET_ID ? "feedback" : "reviews")
                               : app                       ? pick(app->name, lang_)
                               : filter_ == Filter::All    ? T("all_apps")
                               : filter_ == Filter::Updates   ? T("updates")
@@ -613,7 +636,8 @@ void Ui::drawDetail() {
     const Compatibility c = compatibility(*app, device_);
     const int bh = height_ / 11, by = height_ - margin_ - bh, gap = margin_ / 2;
     const bool present = state != State::None && app->id != MARKET_ID;
-    const bool extra = present || !app->shots.empty();  // the row with the screenshots and the feedback
+    const bool reviews = app->id != MARKET_ID;  // of the market itself they are under About the application
+    const bool extra = reviews || !app->shots.empty();  // the row with the screenshots and the feedback
     const int bottom = extra ? by - bh * 3 / 4 - gap : by;
     const int side = height_ / 9;
     int left = margin_, w = width_ - 2 * margin_, y = headerH_ + margin_;
@@ -643,7 +667,9 @@ void Ui::drawDetail() {
     w = width_ - 2 * margin_;
     y = std::max(y, headerH_ + margin_ + side + margin_ / 2);
     const std::string languages = languageNames(app->languages, lang_, 8);
-    text(rowFont, BLACK, fitText(c), languages.empty() ? margin_ / 2 : margin_ / 4);
+    const std::string confirmed = confirmedModels(*app, 6);
+    text(rowFont, BLACK, fitText(c), languages.empty() && confirmed.empty() ? margin_ / 2 : margin_ / 4);
+    if (!confirmed.empty()) text(subFont, DGRAY, Tf("confirmed", confirmed.c_str()), languages.empty() ? margin_ / 2 : margin_ / 8);
     if (!languages.empty()) text(subFont, DGRAY, Tf("languages", languages.c_str()), margin_ / 2);
     FillArea(margin_, y, w, 1, LGRAY);
     y += margin_ / 2;
@@ -677,15 +703,17 @@ void Ui::drawDetail() {
         buttons_[i].w = (width_ - 2 * margin_ - (n - 1) * gap) / n;
         buttons_[i].x = margin_ + i * (buttons_[i].w + gap);
     }
-    const bool both = present && !app->shots.empty();
+    const bool both = reviews && !app->shots.empty();
     const int half = both ? (width_ - 2 * margin_ - gap) / 2 : width_ - 2 * margin_;
     if (!app->shots.empty())
         buttons_.push_back({margin_, bottom, half, bh * 3 / 4, Tf("pictures", static_cast<int>(app->shots.size())), false,
                             [this, id] {
             if (const App* a = catalog_.find(id)) showShots(*a);
         }});
-    if (present)
-        buttons_.push_back({both ? margin_ + half + gap : margin_, bottom, half, bh * 3 / 4, T("works_question"), false,
+    const int count = reviewCount(*app);
+    if (reviews)
+        buttons_.push_back({both ? margin_ + half + gap : margin_, bottom, half, bh * 3 / 4,
+                            T("reviews") + (count ? ": " + std::to_string(count) : std::string()), false,
                             [this, id] { openFeedback(id); }});
     drawButtons();
 }
@@ -822,6 +850,32 @@ void Ui::drawAddress() {
     DrawTextRect(margin_, bottom - hintH, w, hintH, T("address_hint"), ALIGN_CENTER | VALIGN_MIDDLE);
 }
 
+// As many whole comments on a page as fit; the pages are counted anew each time, there are only a few comments.
+void Ui::drawComments() {
+    const App* app = catalog_.find(feedbackId_);
+    if (!app) return;
+    const int w = width_ - 2 * margin_, top = headerH_ + margin_ / 2, bottom = height_ - footerH_, gap = margin_ / 2;
+    const int headH = height_ / 32;
+    int page = 0, y = top;
+    for (const Comment& c : app->comments) {
+        SetFont(rowFont, BLACK);
+        const int textH = std::min(TextRectHeight(w, c.text.c_str(), ALIGN_LEFT), bottom - top - headH - gap);
+        if (y > top && y + headH + textH + gap > bottom) {
+            ++page;
+            y = top;
+        }
+        if (page == commentPage_) {
+            DrawTextRect(margin_, y + headH, w, textH, c.text.c_str(), ALIGN_LEFT);
+            SetFont(subFont, DGRAY);
+            DrawTextRect(margin_, y, w, headH, commentHeader(c).c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
+            DrawLine(margin_, y + headH + textH + gap / 2, width_ - margin_, y + headH + textH + gap / 2, LGRAY);
+        }
+        y += headH + textH + gap;
+    }
+    commentPages_ = page + 1;
+    if (commentPages_ > 1) drawFooter(commentPage_, commentPages_);
+}
+
 void Ui::drawButtons() {
     for (const Button& b : buttons_) {
         if (b.strong) {
@@ -841,6 +895,11 @@ void Ui::turn(int step) {
         const int next = shot_ + step;
         if (!app || next < 0 || next >= static_cast<int>(app->shots.size())) return;
         shot_ = next;
+        return draw();
+    }
+    if (screen_ == Screen::Comments) {
+        if (commentPage_ + step < 0 || commentPage_ + step >= commentPages_) return;
+        commentPage_ += step;
         return draw();
     }
     if (screen_ == Screen::Detail) {  // the application before or after this one in the list
@@ -929,7 +988,7 @@ void Ui::tap(int x, int y) {
         if (screen_ != Screen::Main && x < width_ / 3) back();
         return;
     }
-    if (screen_ == Screen::Shots || (pager_->pageCount() > 1 && y >= height_ - footerH_)) {
+    if (screen_ == Screen::Shots || screen_ == Screen::Comments || (pager_->pageCount() > 1 && y >= height_ - footerH_)) {
         if (x < width_ / 3) turn(-1);
         else if (x > width_ * 2 / 3) turn(1);
         return;

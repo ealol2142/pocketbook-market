@@ -285,10 +285,44 @@ TEST(translations_are_complete) {
     mk::setLang("en");
 }
 
+TEST(feedback_of_users) {
+    mk::Catalog c;
+    std::string err;
+    CHECK(mk::parseCatalog(catalog(app("notes") + "," + app("other")), c, err));
+    CHECK(!mk::addFeedback("<html>", c));
+    CHECK(!mk::addFeedback(R"({"format":2,"apps":{}})", c));
+    CHECK(mk::addFeedback(R"({"format":1,"apps":{"gone":{"works":{"634":1}},"notes":{"works":{"635":1,"743K3":2,"700":"x"},)"
+                          R"("comments":[{"by":"anna","date":"2026-12-27","model":"635","version":"","text":"Good"},{"by":"b"}]}}})", c));
+    const mk::App& a = *c.find("notes");
+    CHECK_EQ(mk::confirmedModels(a, 6), "PB743K3 (2), PB635");
+    CHECK_EQ(mk::confirmedModels(a, 1), "PB743K3 (2) +1");
+    CHECK_EQ(mk::reviewCount(a), 4);
+    CHECK_EQ(mk::commentHeader(a.comments[0]), "anna · PB635 · 2026-12-27");
+    CHECK_EQ(mk::reviewCount(*c.find("other")), 0);
+    mk::Device d;
+    d.platform = "allwinner";
+    d.firmware = "6.8.1";
+    d.model = "635";
+    CHECK(mk::compatibility(a, d).fit == mk::Fit::Tested);
+    CHECK(mk::compatibility(*c.find("other"), d).fit == mk::Fit::Likely);
+    d.firmware = "6.5.1";  // a confirmation does not lift the limits of the catalogue
+    CHECK(mk::compatibility(a, d).fit == mk::Fit::No);
+    CHECK(mk::addFeedback(R"({"format":1,"apps":{}})", c));  // replaces what was there
+    CHECK_EQ(mk::reviewCount(a), 0);
+}
+
 TEST(feedback_url) {
     const std::string issues = "https://github.com/misko903/pocketbook-market/issues/new?template=";
     CHECK_EQ(mk::feedbackUrl(mk::Feedback::Works, "Brogue", "0.3.4", "PB634", "U634.6.10.3425"),
              issues + "funguje.yml&app=Brogue&model=PB634&version=0.3.4&firmware=U634.6.10.3425");
+    CHECK_EQ(mk::feedbackUrl(mk::Feedback::Comment, "Brogue", "", "PB634", ""), issues + "komentar.yml&app=Brogue&model=PB634");
+    mk::App other;
+    other.name["en"] = "Notes";
+    other.source = "https://github.com/a/b";
+    CHECK_EQ(mk::developerUrl(other, "1.2", "PB634", ""), "https://github.com/a/b/issues/new?body=Notes%201.2%2C%20PB634%0A%0A");
+    CHECK_EQ(mk::developerUrl(other, "", std::string(300, 'x'), ""), "https://github.com/a/b/issues/new");
+    other.source = "https://example.org/x";
+    CHECK_EQ(mk::developerUrl(other, "", "", ""), other.source);
     CHECK_EQ(mk::addAppUrl(), issues + "appka.yml");
     CHECK_EQ(mk::feedbackUrl(mk::Feedback::Idea, "Brogue", "0.3.4", "PB634", "U634.6.10.3425"), issues + "napad.yml");
     // odd characters are encoded, unknown values left out

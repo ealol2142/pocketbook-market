@@ -1,0 +1,31 @@
+name: Comment
+description: A comment on an application, shown in the market
+title: Comment
+labels: [comment]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: Application
+      description: Its name as in the market.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Comment
+      description: At most 400 characters. It appears in the market with your GitHub name after approval; everybody can see this form right away.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Reader model
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware
+  - type: input
+    id: version
+    attributes:
+      label: Version of the application

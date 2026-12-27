@@ -44,6 +44,12 @@ std::string categoryName(const std::string& category);
 // The languages of an application by their own names, "Slovenčina, English, Deutsch +12": the current one first, then
 // those of the market, at most max of them. "" when they are not known.
 std::string languageNames(const std::vector<std::string>& codes, const std::string& current, size_t max);
+// "PB634 (3), PB635": the models on which users say it works, the most confirmed first, at most max of them.
+std::string confirmedModels(const App& app, size_t max);
+// Confirmations and comments together.
+int reviewCount(const App& app);
+// The line above a comment: "anna · PB634 · 0.3.10 · 2026-12-27", without what is not known.
+std::string commentHeader(const Comment& c);
 // "Tested on your model", "It should work", "Needs firmware 6.10 …"
 std::string fitText(const Compatibility& c);
 // Whether the lists offer the application: it runs on this reader, or it is already there.
@@ -54,7 +60,9 @@ std::string rowText(const App& app, State state, const Compatibility& c, const s
 std::string errorText(const std::string& err, const Catalog& catalog, const std::string& lang);
 
 // The form on GitHub with what the reader knows filled in, short enough for a QR code (qr.h). app: its name.
-enum class Feedback { Bug, Works, Idea };
+enum class Feedback { Bug, Works, Idea, Comment };
+// A new issue for the developer of the application, with the application and the reader on its first line.
+std::string developerUrl(const App& app, const std::string& version, const std::string& model, const std::string& firmware);
 std::string addAppUrl();  // the form for a new application
 std::string feedbackUrl(Feedback kind, const std::string& app, const std::string& version, const std::string& model,
                         const std::string& firmware);
