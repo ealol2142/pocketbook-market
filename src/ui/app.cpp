@@ -44,6 +44,7 @@ const std::string FEEDBACK_PATH = CONFIG + "/feedback.json";
 const std::string CHECKED_PATH = CONFIG + "/checked";  // time of the last quiet check
 const std::string AUTO_PATH = CONFIG + "/auto_refresh";  // "0": the catalogue is refreshed only by hand
 const std::string ASKED_PATH = CONFIG + "/asked.txt";  // see askAbout in view.h
+const std::string SEEN_PATH = CONFIG + "/news_seen";   // the newest time in the list of news when it was last open
 const std::string SHOTS = CONFIG + "/shots";           // screenshots seen so far, named by their SHA-256
 const long MAX_LOG = 256 * 1024;
 const char* const CATEGORIES[] = {"library", "reading", "audio", "tools", "games", "system"};
@@ -436,6 +437,22 @@ void Ui::back() {
     }
 }
 
+int Ui::unseenNews(const std::vector<const App*>& news) const {
+    std::string text;
+    if (readFile(SEEN_PATH, text)) return newsCount(news, std::atoll(text.c_str()));
+    newsSeen(news);  // the first start: everything would be new
+    return 0;
+}
+
+void Ui::newsSeen(const std::vector<const App*>& news) const {
+    if (news.empty()) return;
+    const std::string now = std::to_string(std::max(news[0]->added, news[0]->updated));  // the newest is the first
+    std::string text;
+    if (readFile(SEEN_PATH, text) && text == now) return;
+    makeDirs(CONFIG);
+    if (!writeFileAtomic(SEEN_PATH, now)) appLog("write: news_seen");
+}
+
 void Ui::buildRows() {
     rows_.clear();
     auto list = [this](Filter f, const std::string& category) {
@@ -451,7 +468,9 @@ void Ui::buildRows() {
     };
     if (screen_ == Screen::Main) {
         add(T("updates"), Icon::Update, Filter::Updates, "", false);
-        if (!filtered(Filter::News, "").empty()) rows_.push_back({T("whats_new"), "", Icon::New, list(Filter::News, ""), ""});
+        const std::vector<const App*> news = filtered(Filter::News, "");
+        const int unseen = unseenNews(news);
+        if (!news.empty()) rows_.push_back({T("whats_new"), "", Icon::New, list(Filter::News, ""), "", -1, "", unseen ? unseen : -1, true});
         add(T("all_apps"), Icon::Apps, Filter::All, "", true);
         for (const char* c : CATEGORIES)
             if (std::string(c) != "system") add(categoryName(c), categoryIcon(c), Filter::Category, c, false);
@@ -493,6 +512,7 @@ void Ui::buildRows() {
         if (market) form("suggest_idea", Icon::Plus, Feedback::Idea, "idea_text");
     } else if (screen_ == Screen::List) {
         const std::vector<const App*> apps = filtered(filter_, category_);
+        if (filter_ == Filter::News) newsSeen(apps);
         if (filter_ == Filter::Updates && apps.size() > 1) {
             std::vector<std::string> ids;
             for (const App* a : apps)
@@ -516,6 +536,10 @@ void Ui::buildRows() {
                 open(Screen::Detail);
             }, a->icon, -1, id});
         }
+        if (filter_ == Filter::Search)
+            for (const auto& g : WEB_GAMES)
+                if (hasWords(std::string(T("web_games")) + " " + g.name + " " + T(g.text), category_))
+                    rows_.push_back({g.name, T(g.text), Icon::Web, [this, g] { openWeb(g.url); }, ""});
         listIds_.clear();
         for (const App* a : apps) listIds_.push_back(a->id);
         if (rows_.empty() && filter_ == Filter::Search) {
@@ -659,8 +683,8 @@ void Ui::drawRow(int index) {
     const int x = own ? margin_ * 3 / 2 + big : row.icon == Icon::None ? margin_ : margin_ * 2 + s;
     const int w = width_ - x - margin_ - (own ? small + margin_ / 2 : row.toggle >= 0 ? rowH_ * 6 / 7 + margin_ / 2 : row.count >= 0 ? rowH_ : 0);
     if (row.count >= 0) {
-        SetFont(rowFont, DGRAY);
-        DrawTextRect(width_ - margin_ - rowH_, y, rowH_, rowH_, std::to_string(row.count).c_str(), ALIGN_RIGHT | VALIGN_MIDDLE);
+        SetFont(rowFont, row.fresh ? BLACK : DGRAY);
+        DrawTextRect(width_ - margin_ - rowH_, y, rowH_, rowH_, ((row.fresh ? "+" : "") + std::to_string(row.count)).c_str(), ALIGN_RIGHT | VALIGN_MIDDLE);
     }
     if (row.toggle >= 0) {
         const int size = rowH_ * 6 / 7;

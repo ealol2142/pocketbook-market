@@ -99,7 +99,7 @@
 {"update_to", "Update to version %s", "Aktualizovat na verzi %s", "Aktualizovať na verziu %s"},
 {"settings", "Settings", "Nastavení", "Nastavenia"},
 {"auto_refresh", "Refresh the catalogue by itself", "Aktualizovat katalog automaticky", "Aktualizovať katalóg automaticky"},
-{"auto_refresh_sub", "When the market opens. Switches Wi-Fi on once a day at most.", "Při otevření marketu. Wi-Fi zapne nejvýš jednou denně.", "Pri otvorení marketu. Wi-Fi zapne najviac raz denne."},
+{"auto_refresh_sub", "When the market opens, Wi-Fi once a day.", "Při otevření, Wi-Fi nejvýš jednou denně.", "Pri otvorení marketu. Wi-Fi zapne najviac raz denne."},
 {"feedback", "Feedback", "Zpětná vazba", "Spätná väzba"},
 {"works_question", "Does it work for you?", "Funguje vám?", "Funguje vám?"},
 {"write_developer", "Write to the developer", "Napsat vývojáři", "Napísať vývojárovi"},
