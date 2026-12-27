@@ -15,7 +15,7 @@ import check_updates, own_updates
 root = check_updates.root
 MAX_NOTES, MAX_PAGES = 700, 20
 SAME_TITLE = re.compile(r"(what.?s (new|changed)|changes|changed|change ?log|release notes|highlights|news|čo je nové)\W*$", re.I)
-INSTALL_TITLE = re.compile(r"(how to )?(install|upgrad|updating|download|checksum|sha-?256|requirements|files|assets)", re.I)
+INSTALL_TITLE = re.compile(r"(how to )?(install|upgrad|updating|download|checksum|sha-?256|requirements|files|assets|verif|new contributors|code signing)", re.I)
 INSTALL_LINE = re.compile(r"\bunzip\b|\bunpack\b|pick the zip|sha256sums|applications/? (folder|directory)|^installation:", re.I)
 
 
@@ -71,7 +71,7 @@ def plain(text, limit=MAX_NOTES):
         item = re.match(r"\s*(?:[-*+]|\d+[.)])\s+", raw)
         line = re.sub(r"^\s*(?:#+\s+|>\s?|(?:[-*_]\s*){3,}$|[-*+]\s+(?:\[[ xX]\]\s+)?)", "", raw)
         line = re.sub(r"\*\*|__|`|(?<!\w)\*(?=\S)|(?<=\S)\*(?!\w)", "", line)
-        line = re.sub(r"\s+", " ", line).strip()
+        line = re.sub(r" (?=[.,;:](?:\s|$))", "", re.sub(r"\s+", " ", line)).strip()
         if heading:
             skip, join = bool(INSTALL_TITLE.match(line)), False
             if not skip and line and not SAME_TITLE.match(line) and not re.search(r"\d\.\d", line):
