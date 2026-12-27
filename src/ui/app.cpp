@@ -989,7 +989,7 @@ void Ui::drawButtons() {
         const int color = b.action ? BLACK : LGRAY;
         if (b.icon != Icon::None) {
             // a gray circle, as in the notification panel of PocketBook
-            const int size = b.h * 11 / 20, text = b.h * 3 / 10, top = b.y + b.h - size - text, icon = size * 11 / 20;
+            const int size = b.h * 11 / 20, text = b.h * 3 / 10, top = b.y + b.h - size - text, icon = size * 5 / 8;
             const int inside = b.action ? CIRCLE : WHITE;
             FillArea(b.x, b.y, b.w, b.h, WHITE);
             fillRound(b.x + (b.w - size) / 2, top, size, size, size / 2, line, b.action ? CIRCLE : LGRAY, inside);

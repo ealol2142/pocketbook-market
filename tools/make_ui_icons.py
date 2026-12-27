@@ -39,8 +39,8 @@ ICONS = {
     # as the switch in the settings of PocketBook: a frame, and a pill with the word on one of its sides
     "On": '<g stroke-width="2.6"><rect x="2" y="29" width="96" height="42" rx="21"/><rect x="35" y="29" width="63" height="42" rx="21" fill="black"/></g>'
           '<g stroke="white" fill="none" stroke-width="2.8"><ellipse cx="58" cy="50.5" rx="5.6" ry="6.3"/><path d="M69.5 57V44M69.5 50Q70 44 74.5 44Q79 44 79 50V57"/></g>',
-    "Off": '<g stroke-width="2.6"><rect x="2" y="29" width="96" height="42" rx="21"/><rect x="2" y="29" width="63" height="42" rx="21"/></g>'
-           '<g stroke-width="2.8"><ellipse cx="24" cy="50.5" rx="5.6" ry="6.3"/><path d="M37.5 57V44Q37.5 39.5 42 40M34 46H41M47.5 57V44Q47.5 39.5 52 40M44 46H51"/></g>',
+    "Off": '<g stroke="#777" stroke-width="2.6"><rect x="2" y="29" width="96" height="42" rx="21"/><rect x="2" y="29" width="63" height="42" rx="21" fill="#777"/></g>'
+           '<g stroke="white" fill="none" stroke-width="2.8"><ellipse cx="24" cy="50.5" rx="5.6" ry="6.3"/><path d="M37.5 57V44Q37.5 39.5 42 40M34 46H41M47.5 57V44Q47.5 39.5 52 40M44 46H51"/></g>',
     "Picture": '<rect x="10" y="17" width="80" height="66" rx="5"/><circle cx="32" cy="38" r="7"/><path d="M10 72L38 52L54 65L70 48L90 66"/>',
     "Reviews": '<path d="M16 16H84Q91 16 91 23V63Q91 70 84 70H46L26 87V70H16Q9 70 9 63V23Q9 16 16 16ZM28 36H72M28 51H57"/>',
     "Undo": '<path d="M15 41A37 37 0 1 1 14 58M12 18V42H36M50 28V52L64 61"/>',
