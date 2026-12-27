@@ -31,32 +31,39 @@ ibitmap* scaled(const unsigned char* src, int srcW, int srcH, int w, int h) {
     b->height = static_cast<unsigned short>(h);
     b->depth = 8;
     b->scanline = static_cast<unsigned short>(w);
+    // every pixel is the average of the area it covers, with the parts of the pixels at its edges
+    auto share = [](int i, double from, double to) { return std::min(to, i + 1.0) - std::max(from, static_cast<double>(i)); };
     for (int y = 0; y < h; ++y) {
-        int y0 = y * srcH / h, y1 = std::max(y0 + 1, (y + 1) * srcH / h);
+        const double y0 = static_cast<double>(y) * srcH / h, y1 = static_cast<double>(y + 1) * srcH / h;
         for (int x = 0; x < w; ++x) {
-            int x0 = x * srcW / w, x1 = std::max(x0 + 1, (x + 1) * srcW / w);
-            int sum = 0, n = 0;
-            for (int sy = y0; sy < y1; ++sy)
-                for (int sx = x0; sx < x1; ++sx) {
-                    sum += src[sy * srcW + sx];
-                    ++n;
+            const double x0 = static_cast<double>(x) * srcW / w, x1 = static_cast<double>(x + 1) * srcW / w;
+            double sum = 0, area = 0;
+            for (int sy = static_cast<int>(y0); sy < srcH && sy < y1; ++sy)
+                for (int sx = static_cast<int>(x0); sx < srcW && sx < x1; ++sx) {
+                    const double part = share(sy, y0, y1) * share(sx, x0, x1);
+                    sum += part * src[sy * srcW + sx];
+                    area += part;
                 }
-            b->data[y * w + x] = static_cast<unsigned char>(sum / n);
+            b->data[y * w + x] = static_cast<unsigned char>(sum / area + 0.5);
         }
     }
     return b;
 }
 
-std::map<std::pair<int, int>, ibitmap*> cache;
+std::map<std::pair<int, int>, ibitmap*> cache, grayCache;
 std::map<std::pair<std::string, int>, ibitmap*> appCache;
 
 }  // namespace
 
-void drawIcon(Icon icon, int x, int y, int size, int /*color*/) {
+void drawIcon(Icon icon, int x, int y, int size, int color) {
     int index = static_cast<int>(icon) - 1;
     if (index < 0 || index >= COUNT || size <= 0) return;
-    ibitmap*& b = cache[std::make_pair(index, size)];
-    if (!b) b = scaled(DATA[index], SRC, SRC, size, size);
+    ibitmap*& b = (color == BLACK ? cache : grayCache)[std::make_pair(index, size)];
+    if (!b) {
+        b = scaled(DATA[index], SRC, SRC, size, size);
+        const int light = color & 0xff;
+        for (int i = 0; b && i < size * size; ++i) b->data[i] = static_cast<unsigned char>(light + b->data[i] * (255 - light) / 255);
+    }
     if (b) DrawBitmap(x, y, b);
 }
 

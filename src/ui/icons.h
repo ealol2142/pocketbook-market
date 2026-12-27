@@ -29,10 +29,16 @@ enum class Icon {
     Web,
     Search,
     New,     // what is new
+    On,      // a switch
+    Off,
+    Picture,
+    Reviews,
+    Undo,    // the previous version
+    Trash,
     App,     // the application icon (app_icon_data.inc)
 };
 
-// Draws the icon into the square (x, y, size, size).
+// Draws the icon into the square (x, y, size, size), in gray when color is not BLACK.
 void drawIcon(Icon icon, int x, int y, int size, int color);
 // The same for the icon of an application (appicon.h); false when text is not one. Decoded and scaled only once.
 bool drawAppIcon(const std::string& text, int x, int y, int size);

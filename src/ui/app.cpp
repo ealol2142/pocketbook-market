@@ -6,6 +6,7 @@
 #include <sys/statvfs.h>
 
 #include <algorithm>
+#include <cmath>
 #include <cstdarg>
 #include <cstdio>
 #include <ctime>
@@ -113,6 +114,22 @@ void dialog(int icon, const std::string& text, const char* b1, const char* b2, c
     else Dialog(icon, T("title"), text.c_str(), b1, b2, dialogTrampoline);
 }
 void info(int icon, const std::string& text) { dialog(icon, text, T("close"), nullptr, nullptr, [](int) {}); }
+
+// A filled frame with round corners. DrawRectRound of the firmware breaks the line at the bottom.
+void fillRound(int x, int y, int w, int h, int r, int line, int frame, int inside) {
+    FillArea(x + r, y, w - 2 * r, h, frame);
+    FillArea(x, y + r, w, h - 2 * r, frame);
+    FillArea(x + r, y + line, w - 2 * r, h - 2 * line, inside);
+    FillArea(x + line, y + r, w - 2 * line, h - 2 * r, inside);
+    auto part = [](double d) { return std::max(0.0, std::min(1.0, d + 0.5)); };  // of the pixel inside the circle
+    for (int i = 0; i < r; ++i)
+        for (int j = 0; j < r; ++j) {
+            const double d = std::hypot(r - i - 0.5, r - j - 0.5), outer = part(r - d), inner = part(r - line - d);
+            const int gray = static_cast<int>(255 * (1 - outer) + (frame & 0xff) * (outer - inner) + (inside & 0xff) * inner);
+            for (const int px : {x + i, x + w - 1 - i})
+                for (const int py : {y + j, y + h - 1 - j}) FillArea(px, py, 1, 1, gray * 0x010101);
+        }
+}
 
 std::string orUnknown(const char* s) { return s && *s ? s : "?"; }
 
@@ -410,7 +427,7 @@ void Ui::back() {
                (screen_ == Screen::List && filter_ == Filter::Unsuitable)) {
         open(Screen::More);
     } else if (screen_ == Screen::Feedback) {
-        open(feedbackId_ == MARKET_ID ? Screen::About : Screen::Detail);
+        open(feedbackFrom_);
     } else {
         open(Screen::Main);
     }
@@ -551,7 +568,8 @@ void Ui::draw() {
         if (rows_[i].action) spots_.push_back({0, headerH_ + (i - pager_->first()) * rowH_, width_, rowH_, rows_[i].action, false});
     }
     if (screen_ == Screen::Main) drawBar();
-    for (const Button& b : buttons_) spots_.push_back({b.x, b.y, b.w, b.h, b.action, true});
+    for (const Button& b : buttons_)
+        if (b.action) spots_.push_back({b.x, b.y, b.w, b.h, b.action, b.icon == Icon::None});
     std::stable_sort(spots_.begin(), spots_.end(),
                      [](const Spot& a, const Spot& b) { return a.y != b.y ? a.y < b.y : a.x < b.x; });
     if (searchable()) {  // the last one for the keys, so that they start in the list
@@ -636,17 +654,14 @@ void Ui::drawRow(int index) {
     if (own) drawIcon(row.icon, width_ - margin_ - small, y + (rowH_ - small) / 2, small, BLACK);
     else drawIcon(row.icon, margin_, y + (rowH_ - s) / 2, s, BLACK);
     const int x = own ? margin_ * 3 / 2 + big : row.icon == Icon::None ? margin_ : margin_ * 2 + s;
-    const int w = width_ - x - margin_ - (own ? small + margin_ / 2 : row.toggle >= 0 ? rowH_ * 3 / 5 + margin_ : row.count >= 0 ? rowH_ : 0);
+    const int w = width_ - x - margin_ - (own ? small + margin_ / 2 : row.toggle >= 0 ? rowH_ * 4 / 5 + margin_ : row.count >= 0 ? rowH_ : 0);
     if (row.count >= 0) {
         SetFont(rowFont, DGRAY);
         DrawTextRect(width_ - margin_ - rowH_, y, rowH_, rowH_, std::to_string(row.count).c_str(), ALIGN_RIGHT | VALIGN_MIDDLE);
     }
-    if (row.toggle >= 0) {  // a frame with the knob on the right when it is on
-        const int th = rowH_ * 3 / 10, tw = th * 2, tx = width_ - margin_ - tw, ty = y + (rowH_ - th) / 2;
-        const int gap = th / 6;
-        if (row.toggle) FillArea(tx, ty, tw, th, BLACK);
-        else for (int i = 0; i < 3; ++i) DrawRect(tx + i, ty + i, tw - 2 * i, th - 2 * i, BLACK);
-        FillArea(row.toggle ? tx + tw - th + gap : tx + gap, ty + gap, th - 2 * gap, th - 2 * gap, row.toggle ? WHITE : BLACK);
+    if (row.toggle >= 0) {
+        const int size = rowH_ * 4 / 5;
+        drawIcon(row.toggle ? Icon::On : Icon::Off, width_ - margin_ - size, y + (rowH_ - size) / 2, size, BLACK);
     }
     SetFont(rowFont, row.action ? BLACK : DGRAY);
     if (row.subtitle.empty()) {
@@ -666,9 +681,7 @@ void Ui::drawDetail() {
     const Compatibility c = compatibility(*app, device_);
     const int bh = height_ / 11, by = height_ - margin_ - bh, gap = margin_ / 2;
     const bool present = state != State::None && app->id != MARKET_ID;
-    const bool reviews = app->id != MARKET_ID;  // of the market itself they are under About the application
-    const bool extra = reviews || !app->shots.empty();  // the row with the screenshots and the feedback
-    const int bottom = extra ? by - bh * 3 / 4 - gap : by;
+    const int tiles = height_ / 10, bottom = by - gap - tiles;  // the row of buttons with icons
     const int side = height_ / 9;
     int left = margin_, w = width_ - 2 * margin_, y = headerH_ + margin_;
     auto text = [&](ifont* font, int color, const std::string& s, int below) {
@@ -731,44 +744,34 @@ void Ui::drawDetail() {
     if (!app->news.empty()) text(rowFont, BLACK, Tf("news", pick(app->news, lang_).c_str()), margin_);
     text(subFont, DGRAY, app->source, 0);
 
+    // Always the same buttons at the same places; what cannot be used now is gray.
     const std::string id = app->id;
+    const bool market = id == MARKET_ID;
     // the application is looked up again: the catalogue may be another one by the time of the tap
-    auto add = [&](const char* key, bool strong, void (Ui::*action)(const App&)) {
-        buttons_.push_back({0, by, 0, bh, T(key), strong, [this, id, action] {
+    auto on = [&](bool usable, void (Ui::*action)(const App&)) {
+        return usable ? std::function<void()>([this, id, action] {
             if (const App* a = catalog_.find(id)) (this->*action)(*a);
-        }});
+        }) : nullptr;
     };
-    if (present && installer_.installed().count(id)) add("remove", false, &Ui::askRemove);
-    if (c.build && !(id == MARKET_ID && state == State::Installed))
-        add(state == State::Update || held                       ? "update"
-            : state == State::None || state == State::Manual ? "install"
-                                                               : "reinstall",
-            state == State::None || state == State::Update, &Ui::install);
-    if (present && app->menu.size() <= 2) add("launch", state != State::Update, &Ui::launch);
-    const int n = static_cast<int>(buttons_.size());
-    for (int i = 0; i < n; ++i) {
-        buttons_[i].w = (width_ - 2 * margin_ - (n - 1) * gap) / n;
-        buttons_[i].x = margin_ + i * (buttons_[i].w + gap);
-    }
-    auto small = [&](const std::string& label, std::function<void()> action) {
-        buttons_.push_back({0, bottom, 0, bh * 3 / 4, label, false, std::move(action)});
+    const int tile = (width_ - 2 * margin_) / 4;
+    int column = 0;
+    auto small = [&](Icon icon, const std::string& label, std::function<void()> action) {
+        buttons_.push_back({margin_ + tile * column++, bottom, tile, tiles, label, false, std::move(action), icon});
     };
-    if (!app->shots.empty())
-        small(Tf("pictures", static_cast<int>(app->shots.size())), [this, id] {
-            if (const App* a = catalog_.find(id)) showShots(*a);
-        });
+    FillArea(margin_, bottom - 1, width_ - 2 * margin_, 1, LGRAY);
+    small(Icon::Picture, Tf("pictures", static_cast<int>(app->shots.size())), on(!app->shots.empty(), &Ui::showShots));
     const int count = reviewCount(*app);
-    if (reviews) small(T("reviews") + (count ? ": " + std::to_string(count) : std::string()), [this, id] { openFeedback(id); });
-    const std::string previous = present ? installer_.previous(id) : "";
-    if (!previous.empty())
-        small(Tf("go_back", previous.c_str()), [this, id] {
-            if (const App* a = catalog_.find(id)) askGoBack(*a);
-        });
-    const int smalls = static_cast<int>(buttons_.size()) - n;
-    for (int i = 0; i < smalls; ++i) {
-        buttons_[n + i].w = (width_ - 2 * margin_ - (smalls - 1) * gap) / smalls;
-        buttons_[n + i].x = margin_ + i * (buttons_[n + i].w + gap);
-    }
+    small(Icon::Reviews, T("reviews") + (count ? ": " + std::to_string(count) : std::string()), [this, id] { openFeedback(id); });
+    small(Icon::Undo, T("older_version"), on(present && !installer_.previous(id).empty(), &Ui::askGoBack));
+    small(Icon::Trash, T("remove"), on(present && installer_.installed().count(id), &Ui::askRemove));
+    const bool fresh = state == State::None || state == State::Update;  // the installation is what one wants here
+    const int half = (width_ - 2 * margin_ - gap) / 2;
+    buttons_.push_back({margin_, by, half, bh,
+                        T(state == State::Update || held                       ? "update"
+                          : state == State::None || state == State::Manual ? "install"
+                                                                             : "reinstall"),
+                        fresh, on(c.build && !(market && state == State::Installed), &Ui::install)});
+    buttons_.push_back({margin_ + half + gap, by, half, bh, T("launch"), !fresh, on(present && app->menu.size() <= 2, &Ui::launch)});
     drawButtons();
 }
 
@@ -863,6 +866,7 @@ void Ui::openWeb(const std::string& url) {
 
 void Ui::openFeedback(const std::string& appId) {
     feedbackId_ = appId;
+    feedbackFrom_ = screen_;
     open(Screen::Feedback);
 }
 
@@ -977,14 +981,20 @@ void Ui::drawComments() {
 }
 
 void Ui::drawButtons() {
+    const int line = 3, r = margin_ / 2;
     for (const Button& b : buttons_) {
-        if (b.strong) {
-            FillArea(b.x, b.y, b.w, b.h, BLACK);
-        } else {
+        const int color = b.action ? BLACK : LGRAY;
+        if (b.icon != Icon::None) {
+            const int size = b.h * 2 / 5, text = b.h / 3, top = b.y + (b.h - size - text) / 2;
             FillArea(b.x, b.y, b.w, b.h, WHITE);
-            for (int i = 0; i < 3; ++i) DrawRect(b.x + i, b.y + i, b.w - 2 * i, b.h - 2 * i, BLACK);
+            drawIcon(b.icon, b.x + (b.w - size) / 2, top, size, color);
+            SetFont(subFont, color);
+            DrawTextRect(b.x, top + size, b.w, text, b.text.c_str(), ALIGN_CENTER | VALIGN_MIDDLE | DOTS);
+            continue;
         }
-        SetFont(rowFont, b.strong ? WHITE : BLACK);
+        const bool full = b.strong && b.action;
+        fillRound(b.x, b.y, b.w, b.h, r, line, color, full ? BLACK : WHITE);
+        SetFont(rowFont, full ? WHITE : color);
         DrawTextRect(b.x, b.y, b.w, b.h, b.text.c_str(), ALIGN_CENTER | VALIGN_MIDDLE);
     }
 }

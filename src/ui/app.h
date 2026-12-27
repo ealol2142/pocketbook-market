@@ -55,7 +55,8 @@ private:
         int x, y, w, h;
         std::string text;
         bool strong;
-        std::function<void()> action;
+        std::function<void()> action;  // none: gray, it cannot be used now
+        Icon icon = Icon::None;        // above the text, then without a frame
     };
 
     struct Spot {  // what can be tapped or chosen with the keys, from the top to the bottom
@@ -136,6 +137,7 @@ private:
     Filter filter_ = Filter::All;
     std::string category_, appId_;
     std::string feedbackId_;
+    Screen feedbackFrom_ = Screen::Detail;
     Screen addressFrom_ = Screen::Feedback;  // the screen with the row that opened the address
     std::string addressText_;
     QrCode addressQr_;

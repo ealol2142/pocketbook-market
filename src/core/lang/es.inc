@@ -119,7 +119,7 @@
 {"ask_works", "¿Funciona %s en su lector? Nadie lo ha confirmado aún en este modelo. Su respuesta ayuda a los demás."},
 {"works_yes", "Funciona"},
 {"works_no", "No funciona"},
-{"go_back", "Volver a %s"},
+{"older_version", "Versión previa"},
 {"go_back_ask", "¿Devolver %s a la versión %s? Los ajustes se quedan como están; una versión anterior quizá no los entienda todos."},
 {"go_back_yes", "Volver"},
 {"went_back", "%s ha vuelto a la versión %s."},

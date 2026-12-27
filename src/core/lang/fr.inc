@@ -119,7 +119,7 @@
 {"ask_works", "%s fonctionne-t-elle sur votre liseuse ? Personne ne l’a encore confirmé sur ce modèle. Votre réponse aidera les autres."},
 {"works_yes", "Oui"},
 {"works_no", "Non"},
-{"go_back", "Revenir à %s"},
+{"older_version", "Version préc."},
 {"go_back_ask", "Ramener %s à la version %s ? Les réglages restent tels quels, une version plus ancienne peut ne pas tous les comprendre."},
 {"go_back_yes", "Revenir"},
 {"went_back", "%s est revenue à la version %s."},

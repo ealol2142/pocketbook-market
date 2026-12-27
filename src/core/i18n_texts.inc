@@ -144,7 +144,7 @@
 {"ask_works", "Does %s work on your reader? Nobody has confirmed it on this model yet. Your answer helps the others.", "Funguje %s na vaší čtečce? Na tomto modelu to ještě nikdo nepotvrdil. Vaše odpověď pomůže ostatním.", "Funguje %s na vašej čítačke? Na tomto modeli to ešte nikto nepotvrdil. Vaša odpoveď pomôže ostatným."},
 {"works_yes", "It works", "Funguje", "Funguje"},
 {"works_no", "It does not", "Nefunguje", "Nefunguje"},
-{"go_back", "Back to %s", "Zpět na %s", "Späť na %s"},
+{"older_version", "Older version", "Starší verze", "Staršia verzia"},
 {"go_back_ask", "Return %s to version %s? The settings stay as they are; an older version may not understand all of them.", "Vrátit %s na verzi %s? Nastavení zůstane, jak je, starší verze mu nemusí celému rozumět.", "Vrátiť %s na verziu %s? Nastavenia ostanú, ako sú, staršia verzia im nemusí celkom rozumieť."},
 {"go_back_yes", "Go back", "Vrátit", "Vrátiť"},
 {"went_back", "%s is back at version %s.", "%s je zpět na verzi %s.", "%s je späť na verzii %s."},

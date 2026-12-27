@@ -1,11 +1,11 @@
 {
-  "version": "0.6.1",
-  "sk": "Hľadanie, zoznam noviniek a návrat na predošlú verziu appky. Nové verzie všetkých appiek prichádzajú samy.",
-  "cs": "Hledání, seznam novinek a návrat k předchozí verzi aplikace. Nové verze všech aplikací přicházejí samy.",
-  "en": "Search, a list of what is new and a way back to the previous version of an app. New versions of all apps arrive by themselves.",
-  "de": "Suche, Liste der Neuheiten und Rückkehr zur vorherigen Version einer App. Neue Versionen aller Apps kommen von selbst.",
-  "pl": "Wyszukiwanie, lista nowości i powrót do poprzedniej wersji aplikacji. Nowe wersje wszystkich aplikacji pojawiają się same.",
-  "fr": "Recherche, liste des nouveautés et retour à la version précédente d’une appli. Les nouvelles versions de toutes les applis arrivent d’elles-mêmes.",
-  "es": "Búsqueda, lista de novedades y vuelta a la versión anterior de una app. Las nuevas versiones de todas las apps llegan solas.",
-  "it": "Ricerca, elenco delle novità e ritorno alla versione precedente di un’app. Le nuove versioni di tutte le app arrivano da sole."
+  "version": "0.6.2",
+  "sk": "Pri každej appke sú stále rovnaké tlačidlá, nedostupné sú sivé. Prepínač v nastaveniach je ako v PocketBooku.",
+  "cs": "U každé aplikace jsou vždy stejná tlačítka, nedostupná jsou šedá. Přepínač v nastavení je jako v PocketBooku.",
+  "en": "Every app now has the same buttons, the ones that cannot be used are gray. The switch in the settings looks as in PocketBook.",
+  "de": "Jede App hat jetzt dieselben Tasten, nicht verfügbare sind grau. Der Schalter in den Einstellungen sieht aus wie bei PocketBook.",
+  "pl": "Każda aplikacja ma teraz te same przyciski, niedostępne są szare. Przełącznik w ustawieniach wygląda jak w PocketBooku.",
+  "fr": "Chaque appli a désormais les mêmes boutons, ceux qui ne servent pas sont gris. L’interrupteur des réglages est comme chez PocketBook.",
+  "es": "Todas las apps tienen ahora los mismos botones; los no disponibles están en gris. El interruptor de los ajustes es como en PocketBook.",
+  "it": "Ogni app ha ora gli stessi pulsanti, quelli non disponibili sono grigi. L’interruttore nelle impostazioni è come su PocketBook."
 }
