@@ -1,11 +1,11 @@
 {
-  "version": "1.2.1",
-  "sk": "Obrazovka už nie je posunutá a tlačidlá dole sú celé. Vzhľad ako v markete, appka hovorí po slovensky a v ďalších 7 jazykoch.",
-  "cs": "Obrazovka už není posunutá a tlačítka dole jsou celá. Vzhled jako v marketu, aplikace mluví česky a v dalších 7 jazycích.",
-  "en": "The screen is no longer shifted and the buttons at the bottom are whole. New look, like this market, and 8 languages.",
-  "de": "Das Bild ist nicht mehr verschoben und die Tasten unten sind ganz zu sehen. Neues Aussehen wie in diesem Market und 8 Sprachen.",
-  "pl": "Ekran nie jest już przesunięty, a przyciski na dole są całe. Nowy wygląd, jak w tym markecie, i 8 języków.",
-  "fr": "L’écran n’est plus décalé et les boutons du bas sont entiers. Nouvelle apparence, comme ce market, et 8 langues.",
-  "es": "La pantalla ya no está desplazada y los botones de abajo se ven enteros. Nuevo aspecto, como este market, y 8 idiomas.",
-  "it": "Lo schermo non è più spostato e i pulsanti in basso sono interi. Nuovo aspetto, come questo market, e 8 lingue."
+  "version": "1.3.0",
+  "sk": "Nové kategórie: knižnicu si otvoríte podľa žánru, autora, série, interpreta alebo štítku. Zvlášť sú aj rozpočúvané knihy.",
+  "cs": "Nové kategorie: knihovnu otevřete podle žánru, autora, série, interpreta nebo štítku. Zvlášť jsou i rozposlouchané knihy.",
+  "en": "New categories: open a library by genre, author, series, narrator or tag. Books in progress have their own list.",
+  "de": "Neue Kategorien: Öffnen Sie eine Bibliothek nach Genre, Autor, Serie, Sprecher oder Tag. Angefangene Bücher haben eine eigene Liste.",
+  "pl": "Nowe kategorie: bibliotekę można otworzyć według gatunku, autora, serii, lektora lub tagu. Rozpoczęte książki mają osobną listę.",
+  "fr": "Nouvelles catégories : ouvrez une bibliothèque par genre, auteur, série, narrateur ou étiquette. Les livres en cours ont leur propre liste.",
+  "es": "Nuevas categorías: abra una biblioteca por género, autor, serie, narrador o etiqueta. Los libros empezados tienen su propia lista.",
+  "it": "Nuove categorie: apra una biblioteca per genere, autore, serie, narratore o etichetta. I libri iniziati hanno un elenco a parte."
 }
