@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202612271350,
- "version": "2026.12.13",
+ "serial": 202612271528,
+ "version": "2026.12.14",
  "apps": [
   {
    "id": "abs-client",
@@ -64,6 +64,87 @@
     }
    ],
    "icon": "eNrtmE1IVFEUx/8jOqUrTRDaFC3SoDQrCMFyVNCWNbUx+0KJMPwcjPwInFVh5EyS7iolzBCMarKNFa3MrFVqEbUoHUg3oWXNBM74pjODmTO+9+be927R4p7dm3P+7zfv3nvu/b8XCsmQIUPGv425scGervb2rp7Bsfm/cHvfcLMtA6siw9by2CcQ8PVGkRUqYS2++U0MYaQsefmeKbn2ipqmppoKe27K8k/JR5+bJwzbIvey5NR7ppU/PytTD+qyLZFU4RNzhPF9kdvsvjqrlp1x74qkCyaMExYcieFRr5zULpmoTKKSxMbvBhGjm0i+rs6rXzVdE14Pm8eMEJTOsLbwbfzKDwfCj+Jc4kb4D5EwfYCt+M4GKj78kxMxv59Uez+ylnvzqTzvCxdiJps05wLsgsUGEuTM8jR2LnVEB9+TX0sAdsyxzwV1RVI/7wz20SouYJ0T5SCQ0M+/Evuo748obLWXaWjdRpZ7N7NwlJ650VjX0sRbX7JsINTd+QFjjMU8YAvDtuIA0qaM7nDedOB83KrXtA0OhAzHbVqRb+IV0bItMXEYKEVAUbwjiWbtnZkT5/064Jl+SSFQZ+5YOwsU6xa8oOGcMseYpiNhRK+gDDht1gGcAsr19kJyIJNmGeNkYBa009eBPeatzE6gVztLC6/TPMOlt/x9VlhmzTM+W7Der9McOSKc5XbgqVauGWgQwagFLmjlCgCPCMZ98kxaOTL/XhGMT8BGLb9DC3tJBGOJ2mxecyPJFfM6Qc7plXrmLnk9MQzymPfUM71AhRjGSeCWhgsDasUwqoFu9cxFoFUMowW4pJ5xAk4xDO07SQYfw+dxtYfD7eH+iLBKqssoSV35iJDqUngIypVV0lI9RlQc54Ao5TFiPcY2R1M4HFl8LwgdMVItRiulqoPLF8Eq8tbMc/IjNUaq1c1krrKCK1fBTOARK8OzRqphsWimHNEvLC6OoYqRlqoX2qJHkaddnGukNvVCu0iGXb2wTSSjjbXQBMMpGZIhGZIhGZIhjtEh0jNoSB9GGZjAVg7vwyz1kRGr+v3VNXCGPJyf2U8zS13k7zLrI+a7nv4KzzcgZqlyLMoWn+Dx1MxSxZ22UpbWyfduwC71D7kj5ts95A9xhgmpDBkyZPwn8Qtb7H3p"
+  },
+  {
+   "id": "audiopocketshelf",
+   "version": "1.2.0",
+   "category": "audio",
+   "license": "MIT",
+   "author": "leelynne, misko903",
+   "source": "https://github.com/misko903/abs-pocketbook",
+   "name": {
+    "en": "AudioPocketShelf"
+   },
+   "summary": {
+    "sk": "Audioknihy z vlastného servera",
+    "cs": "Audioknihy z vlastního serveru",
+    "en": "Audiobooks from your own server",
+    "de": "Hörbücher vom eigenen Server",
+    "pl": "Audiobooki z własnego serwera",
+    "fr": "Livres audio de votre serveur",
+    "es": "Audiolibros de su propio servidor",
+    "it": "Audiolibri dal proprio server"
+   },
+   "description": {
+    "sk": "Pokračovanie appky ABS Client od autora Lee. Stiahne audioknihy zo servera Audiobookshelf a prehrá ich v prehrávači čítačky, aj bez Wi-Fi. Celá sa dá ovládať tlačidlami. Potrebuje vlastný server a čítačku so zvukom.",
+    "cs": "Pokračování aplikace ABS Client od autora Lee. Stáhne audioknihy ze serveru Audiobookshelf a přehraje je v přehrávači čtečky, i bez Wi-Fi. Celá se dá ovládat tlačítky. Potřebuje vlastní server a čtečku se zvukem.",
+    "en": "A continuation of ABS Client by Lee. Downloads audiobooks from an Audiobookshelf server and plays them in the reader's own player, also without Wi-Fi. Works with the keys alone. Needs your own server and a reader with audio.",
+    "de": "Eine Fortführung von ABS Client von Lee. Lädt Hörbücher von einem Audiobookshelf-Server und spielt sie im Player des Readers ab, auch ohne WLAN. Lässt sich ganz mit den Tasten bedienen. Braucht einen eigenen Server und einen Reader mit Ton.",
+    "pl": "Kontynuacja aplikacji ABS Client autorstwa Lee. Pobiera audiobooki z serwera Audiobookshelf i odtwarza je w odtwarzaczu czytnika, także bez Wi-Fi. Można ją w całości obsługiwać przyciskami. Wymaga własnego serwera i czytnika z dźwiękiem.",
+    "fr": "Une suite d'ABS Client de Lee. Télécharge les livres audio d'un serveur Audiobookshelf et les lit dans le lecteur audio de la liseuse, même sans Wi-Fi. S'utilise entièrement avec les touches. Nécessite votre propre serveur et une liseuse avec son.",
+    "es": "Una continuación de ABS Client de Lee. Descarga audiolibros de un servidor Audiobookshelf y los reproduce en el reproductor del lector, también sin Wi-Fi. Se maneja por completo con los botones. Necesita su propio servidor y un lector con sonido.",
+    "it": "Una continuazione di ABS Client di Lee. Scarica audiolibri da un server Audiobookshelf e li riproduce nel lettore audio del dispositivo, anche senza Wi-Fi. Si usa interamente con i tasti. Richiede un proprio server e un lettore con audio."
+   },
+   "main": "applications/AudioPocketShelf/audiopocketshelf",
+   "tested": [],
+   "languages": [
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_AudioPocketShelf",
+     "path": "applications/AudioPocketShelf.app",
+     "title": {
+      "en": "AudioPocketShelf"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.2.0/audiopocketshelf.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 1392374,
+     "sha256": "dc956494dc859c8e20377e86dc3e287048161cae6ee9431a7293073431eb2be0"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.2.0/audiopocketshelf.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 1392374,
+     "sha256": "dc956494dc859c8e20377e86dc3e287048161cae6ee9431a7293073431eb2be0"
+    }
+   ],
+   "data": [
+    "applications/AudioPocketShelf"
+   ],
+   "icon": "eNrtmGtMHFUUx//sUmgEK5Ta1kcfVoX6qi1aUFeDDdBirFaxGkRLSGy0pmyBNnb7kk0/WKnABq010cRCISaFNo2UksKH9osRv7TVaKTRkihUakyphUYw8pj17Mw+7i73zs7szHzb82nu3HPub2buPfd/7ni9cYtb3Myw4d72pkO1tYeajvdet2D4Gx2VT80DY/McVadGTAQM1a22g2P2nPqrpgCm2tcFAKnZxeUVLldFeXF2agBTdHzaKGHiSKYyVu6u7itsx5UzrhyFndU8YQjRtsQ3ii3/KPfT32haY/P1Lz0RO+HXtb4R0t8fFLsM7Ev3+RRdjo0g1SVT9IKDN9XdRmvnk9tsjxQDYuQVCk3cNhrd8x9XIrm+oD9lzi+iuNwftDlfXE3OSy7qRJybAyRs+0+r+6SbJj+1WxfiWBKQ0aUnonMukNymB0FPtfiSvjfvo49ra9f+oWhBPTCoe8dZAST1aJ3uW4GHhvWvxGsPAnO0TfzfS4G7B2LJqD9oV1ik5eGk9TTdl2JL2z6a+A0akrGOFm1XrLvPqQTAE9Xr8mxgZ+xb3HZawb9Ec6JtMNfAXj3xOPBctM2cpOJ7I2pwgUTlpPpj0MqoMqZqFcCySTWHI7SZjxpjjNwOHFXT7izgI6Py/AGwXEXj20n1bhpljKQBKuK7DqgxXsnsVVtaQ3bYBo0zfrch8U9R50Eg34ySLE8l2Ukxm81gfAk8Kapp7Ug0pYS9TgMJMuBr2kbMKZAfA07zeyqB3eYw3gN28HscwBlzGF3AM/yeDGDIHMYAMJ8/U0AKT8Ok1tqgtWqrOKUUgFs2fgtk8+63sMeaFm0vshL4jnf/BFDMu+9mGW5tjJcEItIElAsYDpdsjhDjt84DJY5WIaNMsL9/AjgFDDd71Xv4HcdtytlNqEVbgU8F+/4eDYwtzJf7WcTYDRxQH0uVsUIePWONky6OiRjRx1JlvAq81nNVeda95jNqgILaQmC73PoKeNF8xsv+aSiQWz8B98TCGOtooGz2dIxx/fP8jAVKnZSEhIgdPBiuwihM84+S1iDxGQ7XTjpi/SU3HwF6ww/CwfC1YgZjb0pcBl3lAmflZinwOYsoRdQdQWYsr6Z8rqYyK6TIkYzNQKPc/BCoYOLrw8L5jD3UsXVKqeUo0dLHBIyPgbfk5mkgjzmlp4WF8/O5BMiaChSMmSG1jGScA3ICKjE3FN4REV7KY7wOVAcbVUCDgHENuEWpNdNYUauPCOcyathvyCy+SIZ3IaD8gnka6OanhFtQcLq1MgoD4vAuW4GLwmNj7AD2y+3PgE0WMZqBjXL7G2ClRYwLtIKUU0ACkietYfxrh11JnsVAnzUML+XxefnG80CbRYyNQJN8YxewzyLGfkamNljEOEkqIN/4kZEpkxn9wMIZMmUyYzooUw+Hak6TGd67GJn6wiLGKkamnBYxihiZetYiRhlHpsxm0HkvRZYpKSRTZjN85UV/4AzZbR1DkSmqDuqsYygydRgo08Go11gz+BlBmVqlHh7+35QpXibvF9c+fkakTInCwwtiWiNbFP/Jt6mGG1dn2OX+6TsDMiUKD7cGisyspMK7kh7Dn8h0OC/wnTpkWxa4KvAVmz1nGzfn0EEcTkkYPvPk/gZTEm+SZh7ORdYiDOdAPOl+l/RGyauXwQvn2XinhwpvT+d46EeGy7X+iYDdd2/gKm8WZt3xaH6Jk9xDPzhmhBuz4f5pb9ziFre4xU2//Q8jNQ+B",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/audiopocketshelf-4b5963affba5.mkp",
+     "sha256": "4b5963affba55517fd45a3c6a57a96cac10899425e014d95aa0af879f4283424"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/audiopocketshelf-39c5861c26bf.mkp",
+     "sha256": "39c5861c26bfce92384a4ca540c74ef7f11ed5a659d2e74b55ab4e1d6b61ae67"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/audiopocketshelf-5cef55f3f1ce.mkp",
+     "sha256": "5cef55f3f1cef756aee05499a05fd31fa4571bf5876b783a007073bf97e69483"
+    }
+   ]
   },
   {
    "id": "brogue",
