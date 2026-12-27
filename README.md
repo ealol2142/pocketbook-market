@@ -70,6 +70,7 @@ signed by a person only this once: a robot finds its new releases, checks them a
 | <img src="catalog/icons/reading-stats.png" width="32" alt=""> | [Reading Stats](https://github.com/Aluriak/pb-stats) | Finished books, pace and a yearly goal | Reading and articles |
 | <img src="catalog/icons/storyback.png" width="32" alt=""> | [StoryBack](https://github.com/sualci/storyback) | A recap of what you have read so far | Reading and articles |
 | <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audiobooks from your own server | Audiobooks |
+| <img src="catalog/icons/audiopocketshelf.png" width="32" alt=""> | [AudioPocketShelf](https://github.com/misko903/abs-pocketbook) | Audiobooks from your own server, also offline and with the keys | Audiobooks |
 | <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 everyday apps](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Notes, tasks, calendar, recipes, games and more | Tools |
 | <img src="catalog/icons/easy-connect.png" width="32" alt=""> | [Easy Connect](https://github.com/dderugin/pocketbook-easy-connect) | Files on the reader from a browser over Wi-Fi | Tools |
 | <img src="catalog/icons/hassframe.png" width="32" alt=""> | [hassframe](https://github.com/gtedriver81/pocketbook-hass) | A display for Home Assistant | Tools |
@@ -185,6 +186,7 @@ len raz: jej nové vydania robot sám nájde, skontroluje a do pol hodiny ponúk
 | <img src="catalog/icons/storyback.png" width="32" alt=""> | [StoryBack](https://github.com/sualci/storyback) | Zhrnie, čo ste v knihe už prečítali | Čítanie a články |
 | <img src="catalog/icons/reading-stats.png" width="32" alt=""> | [Štatistiky čítania](https://github.com/Aluriak/pb-stats) | Prečítané knihy, tempo a ročný cieľ | Čítanie a články |
 | <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audioknihy z vlastného servera | Audioknihy |
+| <img src="catalog/icons/audiopocketshelf.png" width="32" alt=""> | [AudioPocketShelf](https://github.com/misko903/abs-pocketbook) | Audioknihy z vlastného servera, aj bez Wi-Fi a s tlačidlami | Audioknihy |
 | <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 appiek na každý deň](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Poznámky, úlohy, kalendár, recepty, hry a ďalšie | Nástroje |
 | <img src="catalog/icons/easy-connect.png" width="32" alt=""> | [Easy Connect](https://github.com/dderugin/pocketbook-easy-connect) | Súbory v čítačke cez prehliadač a Wi-Fi | Nástroje |
 | <img src="catalog/icons/hassframe.png" width="32" alt=""> | [hassframe](https://github.com/gtedriver81/pocketbook-hass) | Displej pre Home Assistant | Nástroje |
