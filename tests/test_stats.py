@@ -32,8 +32,8 @@ class Stats(unittest.TestCase):
                                      "**Full Changelog**: https://github.com/a/b/compare/v1...v2"),
                          "Title\n• Fix of file_name & menu\n• done")
         self.assertEqual(stats.plain("* Dark mode by @anna in https://github.com/a/b/pull/12"), "• Dark mode")
-        self.assertEqual(stats.plain("* Header (https://github.com/a/b/pull/7) @anna\n* Fix ([#8](https://a/8))\n* Menu (#9)"),
-                         "• Header\n• Fix\n• Menu")
+        self.assertEqual(stats.plain("* Header (https://github.com/a/b/pull/7) @anna\n* Fix ([#8](https://a/8))\n* Menu (#9).\n**New Contributors**\n* @anna"),
+                         "• Header\n• Fix\n• Menu.")
         self.assertEqual(stats.plain("# Notes 1.2\n\nThe text is\nwrapped.\n- An item\n  that goes on\n\n## Added\nSearch\n"
                                      "## Installation\nCopy it.\n\nRestart.\n### Fixed\n1. Crash\n| a | b |\n\nUnzip it."),
                          "The text is wrapped.\n• An item that goes on\nAdded\nSearch\nFixed\n1. Crash")
