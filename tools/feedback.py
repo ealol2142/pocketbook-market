@@ -4,6 +4,7 @@ Usage: GH_TOKEN=... python3 tools/feedback.py <owner/repo> <feedback.json to wri
 Reads the forms "It works for me" (label "works") and "Comment" (label "comment"). A confirmation counts by itself, once
 for each account, application and model. A text is shown only when the owner gave the form the label "approved" and its
 author has not edited it since; after an edit the label is taken away. A form closed as not planned does not count.
+Confirmations from elsewhere, such as Reddit, are written by hand into catalog/confirmed.json.
 What is done with gets closed, so the open ones are those that wait for the owner.
 The file is not signed: the readers only show it, as plain text (addFeedback in src/core/catalog.h).
 """
@@ -84,8 +85,10 @@ def names():
     return out
 
 
-def collect(found, known):
-    """(contents of feedback.json, {number: what to do with the issue: "close" or "again"})"""
+def collect(found, known, elsewhere=None):
+    """(contents of feedback.json, {number: what to do with the issue: "close" or "again"})
+
+    elsewhere: confirmations that did not come through the forms, {application: {model: how many users}}"""
     counted, comments, todo = set(), {}, {}
     for issue in found:
         if issue["stateReason"] == "NOT_PLANNED" and issue["state"] == "CLOSED":
@@ -110,7 +113,7 @@ def collect(found, known):
         done = "approved" in labels or ("works" in labels and reader and not text)
         if done and issue["state"] == "OPEN" and issue["number"] not in todo:
             todo[issue["number"]] = "close"
-    apps = {}
+    apps = {app: {"works": dict(works)} for app, works in (elsewhere or {}).items() if app in known.values()}
     for app, reader, _ in sorted(counted):
         works = apps.setdefault(app, {}).setdefault("works", {})
         works[reader] = works.get(reader, 0) + 1
@@ -120,7 +123,8 @@ def collect(found, known):
 
 
 def main(repo, target):
-    result, todo = collect(issues(repo), names())
+    with open(os.path.join(root, "catalog", "confirmed.json"), encoding="utf-8") as f:
+        result, todo = collect(issues(repo), names(), json.load(f))
     with open(target, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
     for number, what in todo.items():

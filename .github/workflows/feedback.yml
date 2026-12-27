@@ -7,7 +7,7 @@ on:
     types: [opened, edited, closed, reopened, deleted, labeled, unlabeled]
   push:
     branches: [main]
-    paths: [tools/feedback.py, .github/workflows/feedback.yml]
+    paths: [catalog/confirmed.json, tools/feedback.py, .github/workflows/feedback.yml]
   workflow_dispatch:
 
 permissions:

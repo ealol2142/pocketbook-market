@@ -43,6 +43,9 @@ is shown only after the owner gives its form the label `approved`; an edit takes
 hides the text, and closing a form as "not planned" takes its confirmation out. Finished forms are closed by the robot, so
 the open ones wait for the owner. The file is not signed: it can show a text or "tested", never change what gets installed.
 
+Confirmations that came another way, such as on Reddit, go into `catalog/confirmed.json` (application, model, number of users).
+They need no signature: the readers show them together with those from the forms.
+
 ## Downloads, release notes and the web page
 
 `.github/workflows/stats.yml` runs once a day, after a change of the catalogue and after the robot has published new versions:

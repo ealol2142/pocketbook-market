@@ -41,7 +41,7 @@ There is one package for all readers; the market finds out by itself which proce
 and PocketBook Q** have the RK3566 chip and only a few apps exist for them. A user confirmed that the market works on the
 Verta; on the other two nobody has tried it yet.
 
-The market itself has so far been tried on the PB634 (Verse Pro) and the PB635 (Verta). Does it work on yours, or does something fail?
+The market itself has so far been tried on the PB634 (Verse Pro), PB635 (Verta), PB700 (Era) and PB710 (Era Lite). Does it work on yours, or does something fail?
 Tap More, About the application, Feedback and scan the code with your phone, or [write here](https://github.com/misko903/pocketbook-market/issues/new/choose).
 
 ## Add your application
@@ -156,7 +156,7 @@ Balík je jeden pre všetky čítačky, market si sám zistí, aký procesor má
 majú čip RK3566 a appiek je pre ne zatiaľ málo. Že market funguje na Verte, potvrdil používateľ, na zvyšných dvoch ho ešte
 nikto neskúšal.
 
-Market bol zatiaľ vyskúšaný na PB634 (Verse Pro) a PB635 (Verta). Funguje vám na inej čítačke, alebo niečo nejde? Ťuknite na
+Market bol zatiaľ vyskúšaný na PB634 (Verse Pro), PB635 (Verta), PB700 (Era) a PB710 (Era Lite). Funguje vám na inej čítačke, alebo niečo nejde? Ťuknite na
 Viac, O aplikácii, Spätná väzba a kód naskenujte mobilom, alebo [napíšte sem](https://github.com/misko903/pocketbook-market/issues/new/choose).
 
 ## Pridajte svoju appku

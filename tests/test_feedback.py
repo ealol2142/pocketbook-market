@@ -30,6 +30,10 @@ class Feedback(unittest.TestCase):
         self.assertEqual(result["apps"], {"brogue": {"works": {"634": 2, "635": 1, "743k3": 1}}})
         self.assertEqual(todo, {n: "close" for n in (1, 2, 3, 4, 5, 7)})
 
+    def test_confirmations_from_elsewhere(self):
+        result, _ = feedback.collect([issue(1, "works")], KNOWN, {"brogue": {"634": 2, "700": 1}, "gone": {"700": 1}})
+        self.assertEqual(result["apps"], {"brogue": {"works": {"634": 3, "700": 1}}})
+
     def test_text_waits_for_approval(self):
         result, todo = feedback.collect([issue(1, "comment", text="Good"), issue(2, "works", text="Runs well")], KNOWN)
         self.assertEqual(result["apps"], {"brogue": {"works": {"634": 1}}})
