@@ -41,9 +41,12 @@ std::string catalogDate(long long serial);
 std::string catalogName(const Catalog& c);
 std::string sizeText(long long bytes);  // "850 kB", "12,3 MB"
 std::string categoryName(const std::string& category);
-// The languages of an application by their own names, "Slovenčina, English, Deutsch +12": the current one first, then
-// those of the market, at most max of them. "" when they are not known.
-std::string languageNames(const std::vector<std::string>& codes, const std::string& current, size_t max);
+// The languages of an application by their own names: own is the current one, "" when it is not among them; others are at
+// most max of the rest, the widespread ones first, and the number of those left out: "English, Deutsch +50".
+struct Languages {
+    std::string own, others;
+};
+Languages languageNames(const std::vector<std::string>& codes, const std::string& current, size_t max);
 // "PB634 (3), PB635": the models on which users say it works, the most confirmed first, at most max of them.
 std::string confirmedModels(const App& app, size_t max);
 // Confirmations and comments together.

@@ -73,7 +73,7 @@ const std::vector<std::string> ROBOT_KEYS = {
 };
 
 Ui* ui = nullptr;
-ifont *titleFont = nullptr, *rowFont = nullptr, *subFont = nullptr;
+ifont *titleFont = nullptr, *rowFont = nullptr, *subFont = nullptr, *subBoldFont = nullptr;
 std::function<void()> laterFn;
 std::function<void(int)> dialogDone;
 
@@ -496,6 +496,7 @@ void Ui::draw() {
         titleFont = OpenFont(DEFAULTFONTB, height_ / 25, 1);
         rowFont = OpenFont(DEFAULTFONT, height_ / 34, 1);
         subFont = OpenFont(DEFAULTFONT, height_ / 42, 1);
+        subBoldFont = OpenFont(DEFAULTFONTB, height_ / 42, 1);
     }
     buttons_.clear();
     buildRows();
@@ -666,11 +667,25 @@ void Ui::drawDetail() {
     left = margin_;
     w = width_ - 2 * margin_;
     y = std::max(y, headerH_ + margin_ + side + margin_ / 2);
-    const std::string languages = languageNames(app->languages, lang_, 8);
+    const Languages languages = languageNames(app->languages, lang_, 2);
+    const bool known = !app->languages.empty();
     const std::string confirmed = confirmedModels(*app, 6);
-    text(rowFont, BLACK, fitText(c), languages.empty() && confirmed.empty() ? margin_ / 2 : margin_ / 4);
-    if (!confirmed.empty()) text(subFont, DGRAY, Tf("confirmed", confirmed.c_str()), languages.empty() ? margin_ / 2 : margin_ / 8);
-    if (!languages.empty()) text(subFont, DGRAY, Tf("languages", languages.c_str()), margin_ / 2);
+    text(rowFont, BLACK, fitText(c), known || !confirmed.empty() ? margin_ / 4 : margin_ / 2);
+    if (!confirmed.empty()) text(subFont, DGRAY, Tf("confirmed", confirmed.c_str()), known ? margin_ / 8 : margin_ / 2);
+    if (known) {  // on one line, the language of the reader in bold
+        const int h = height_ / 34;
+        int x = left;
+        auto part = [&](ifont* font, int color, const std::string& s) {
+            if (s.empty()) return;
+            SetFont(font, color);
+            DrawTextRect(x, y, left + w - x, h, s.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
+            x += StringWidth(s.c_str());
+        };
+        part(subFont, DGRAY, Tf("languages", ""));
+        part(subBoldFont, BLACK, languages.own);
+        part(subFont, DGRAY, (languages.own.empty() || languages.others.empty() ? "" : languages.others[0] == '+' ? " " : ", ") + languages.others);
+        y += h + margin_ / 2;
+    }
     FillArea(margin_, y, w, 1, LGRAY);
     y += margin_ / 2;
     if (state == State::Changed) text(subFont, BLACK, Tf("changed_note", app->version.c_str()), margin_ / 2);

@@ -48,15 +48,17 @@ TEST(languages_of_an_app) {
         mk::Catalog c;
         std::string err;
         CHECK(mk::parseCatalog(catalog(app("notes", field)), c, err));
-        return mk::languageNames(c.find("notes")->languages, lang, max);
+        const mk::Languages l = mk::languageNames(c.find("notes")->languages, lang, max);
+        return l.own + "|" + l.others;
     };
     const std::string some = R"("languages":["de","en","ka","sk"],)";
-    CHECK_EQ(shown(some, "sk", 8), "Slovenčina, English, Deutsch +1");
-    CHECK_EQ(shown(some, "de", 2), "Deutsch, English +2");
-    CHECK_EQ(shown(some, "it", 8), "English, Slovenčina, Deutsch +1");
-    CHECK_EQ(shown(R"("languages":["ka"],)", "sk", 8), "+1");
-    CHECK_EQ(shown("", "sk", 8), "");
-    CHECK_EQ(shown(R"("languages":"en",)", "sk", 8), "");  // a wrong one refuses nothing
+    CHECK_EQ(shown(some, "sk", 2), "Slovenčina|English, Deutsch +1");
+    CHECK_EQ(shown(some, "de", 1), "Deutsch|English +2");
+    CHECK_EQ(shown(some, "it", 2), "|English, Deutsch +2");
+    CHECK_EQ(shown(R"("languages":["sk"],)", "sk", 2), "Slovenčina|");
+    CHECK_EQ(shown(R"("languages":["ka"],)", "sk", 2), "|+1");
+    CHECK_EQ(shown("", "sk", 2), "|");
+    CHECK_EQ(shown(R"("languages":"en",)", "sk", 2), "|");  // a wrong one refuses nothing
 }
 
 TEST(catalog_refuses_bad_entries) {
