@@ -36,11 +36,11 @@ ICONS = {
     "Web": '<circle cx="50" cy="50" r="40"/><ellipse cx="50" cy="50" rx="17" ry="40"/><path d="M10 50H90M16 30H84M16 70H84"/>',
     "Search": '<circle cx="42" cy="42" r="30"/><path d="M64 64L89 89"/>',
     "New": '<path d="M50 9L62 37L91 40L69 60L76 89L50 73L24 89L31 60L9 40L38 37Z"/>',
-    # as the switch in the settings of PocketBook, with the word in it
-    "On": '<rect x="4" y="28" width="92" height="44" rx="22" fill="black"/><circle cx="74" cy="50" r="15" fill="white" stroke="none"/>'
-          '<g stroke="white" fill="none" stroke-width="3.6"><ellipse cx="25" cy="50" rx="7.5" ry="9"/><path d="M39 59V41L51 59V41"/></g>',
-    "Off": '<rect x="4" y="28" width="92" height="44" rx="22"/><circle cx="26" cy="50" r="13" fill="black" stroke="none"/>'
-           '<g stroke-width="3.6"><ellipse cx="53" cy="50" rx="6.5" ry="8.5"/><path d="M67 58.5V41.5H74M67 50H73M80 58.5V41.5H87M80 50H86"/></g>',
+    # as the switch in the settings of PocketBook: a frame, and a pill with the word on one of its sides
+    "On": '<g stroke-width="3"><rect x="4" y="31" width="92" height="38" rx="19"/><rect x="35" y="31" width="61" height="38" rx="19" fill="black"/></g>'
+          '<g stroke="white" fill="none" stroke-width="3.4"><ellipse cx="56.5" cy="50.5" rx="6" ry="6.5"/><path d="M69 57.5V44M69 50Q69.5 44 74.5 44Q79.5 44 79.5 50V57.5"/></g>',
+    "Off": '<g stroke-width="3"><rect x="4" y="31" width="92" height="38" rx="19"/><rect x="4" y="31" width="61" height="38" rx="19"/></g>'
+           '<g stroke-width="3.4"><ellipse cx="24" cy="50.5" rx="6" ry="6.5"/><path d="M39 57.5V44Q39 39.5 44 40M35 46H43M50 57.5V44Q50 39.5 55 40M46 46H54"/></g>',
     "Picture": '<rect x="10" y="17" width="80" height="66" rx="5"/><circle cx="32" cy="38" r="7"/><path d="M10 72L38 52L54 65L70 48L90 66"/>',
     "Reviews": '<path d="M16 16H84Q91 16 91 23V63Q91 70 84 70H46L26 87V70H16Q9 70 9 63V23Q9 16 16 16ZM28 36H72M28 51H57"/>',
     "Undo": '<path d="M15 41A37 37 0 1 1 14 58M12 18V42H36M50 28V52L64 61"/>',

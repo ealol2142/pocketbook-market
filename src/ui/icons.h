@@ -38,8 +38,8 @@ enum class Icon {
     App,     // the application icon (app_icon_data.inc)
 };
 
-// Draws the icon into the square (x, y, size, size), in gray when color is not BLACK.
-void drawIcon(Icon icon, int x, int y, int size, int color);
+// Draws the icon into the square (x, y, size, size); color and background are grays.
+void drawIcon(Icon icon, int x, int y, int size, int color, int background = 0xffffff);
 // The same for the icon of an application (appicon.h); false when text is not one. Decoded and scaled only once.
 bool drawAppIcon(const std::string& text, int x, int y, int size);
 // The picture in the middle of the area, scaled down when it is larger, with a thin frame.

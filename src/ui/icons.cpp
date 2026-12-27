@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <cstring>
 #include <map>
+#include <tuple>
 #include <utility>
 
 namespace mk {
@@ -50,19 +51,19 @@ ibitmap* scaled(const unsigned char* src, int srcW, int srcH, int w, int h) {
     return b;
 }
 
-std::map<std::pair<int, int>, ibitmap*> cache, grayCache;
+std::map<std::tuple<int, int, int, int>, ibitmap*> cache;
 std::map<std::pair<std::string, int>, ibitmap*> appCache;
 
 }  // namespace
 
-void drawIcon(Icon icon, int x, int y, int size, int color) {
+void drawIcon(Icon icon, int x, int y, int size, int color, int background) {
     int index = static_cast<int>(icon) - 1;
     if (index < 0 || index >= COUNT || size <= 0) return;
-    ibitmap*& b = (color == BLACK ? cache : grayCache)[std::make_pair(index, size)];
+    ibitmap*& b = cache[std::make_tuple(index, size, color, background)];
     if (!b) {
         b = scaled(DATA[index], SRC, SRC, size, size);
-        const int light = color & 0xff;
-        for (int i = 0; b && i < size * size; ++i) b->data[i] = static_cast<unsigned char>(light + b->data[i] * (255 - light) / 255);
+        const int dark = color & 0xff, light = background & 0xff;
+        for (int i = 0; b && i < size * size; ++i) b->data[i] = static_cast<unsigned char>(dark + b->data[i] * (light - dark) / 255);
     }
     if (b) DrawBitmap(x, y, b);
 }

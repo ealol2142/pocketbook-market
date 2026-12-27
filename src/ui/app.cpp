@@ -115,6 +115,8 @@ void dialog(int icon, const std::string& text, const char* b1, const char* b2, c
 }
 void info(int icon, const std::string& text) { dialog(icon, text, T("close"), nullptr, nullptr, [](int) {}); }
 
+const int CIRCLE = 0xbbbbbb;  // behind the icon of a button
+
 // A filled frame with round corners. DrawRectRound of the firmware breaks the line at the bottom.
 void fillRound(int x, int y, int w, int h, int r, int line, int frame, int inside) {
     FillArea(x + r, y, w - 2 * r, h, frame);
@@ -682,7 +684,7 @@ void Ui::drawDetail() {
     const Compatibility c = compatibility(*app, device_);
     const int bh = height_ / 11, by = height_ - margin_ - bh, gap = margin_ / 2;
     const bool present = state != State::None && app->id != MARKET_ID;
-    const int tiles = height_ / 10, bottom = by - gap - tiles;  // the row of buttons with icons
+    const int tiles = height_ / 9, bottom = by - gap - tiles;  // the row of buttons with icons
     const int side = height_ / 9;
     int left = margin_, w = width_ - 2 * margin_, y = headerH_ + margin_;
     auto text = [&](ifont* font, int color, const std::string& s, int below) {
@@ -982,13 +984,16 @@ void Ui::drawComments() {
 }
 
 void Ui::drawButtons() {
-    const int line = 3, r = margin_ / 2;
+    const int line = 3, r = margin_ / 4;
     for (const Button& b : buttons_) {
         const int color = b.action ? BLACK : LGRAY;
         if (b.icon != Icon::None) {
-            const int size = b.h * 2 / 5, text = b.h / 3, top = b.y + (b.h - size - text) / 2;
+            // a gray circle, as in the notification panel of PocketBook
+            const int size = b.h * 11 / 20, text = b.h * 3 / 10, top = b.y + b.h - size - text, icon = size * 11 / 20;
+            const int inside = b.action ? CIRCLE : WHITE;
             FillArea(b.x, b.y, b.w, b.h, WHITE);
-            drawIcon(b.icon, b.x + (b.w - size) / 2, top, size, color);
+            fillRound(b.x + (b.w - size) / 2, top, size, size, size / 2, line, b.action ? CIRCLE : LGRAY, inside);
+            drawIcon(b.icon, b.x + (b.w - icon) / 2, top + (size - icon) / 2, icon, color, inside);
             SetFont(subFont, color);
             DrawTextRect(b.x, top + size, b.w, text, b.text.c_str(), ALIGN_CENTER | VALIGN_MIDDLE | DOTS);
             continue;
