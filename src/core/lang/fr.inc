@@ -78,7 +78,7 @@
 {"update_to", "Mettre à jour vers la version %s"},
 {"settings", "Réglages"},
 {"auto_refresh", "Actualiser le catalogue automatiquement"},
-{"auto_refresh_sub", "À l'ouverture du Market. Active le Wi-Fi une fois par jour au plus."},
+{"auto_refresh_sub", "À l'ouverture, Wi-Fi une fois par jour au plus."},
 {"feedback", "Votre avis"},
 {"works_question", "Cela fonctionne chez vous ?"},
 {"write_developer", "Écrire au développeur"},

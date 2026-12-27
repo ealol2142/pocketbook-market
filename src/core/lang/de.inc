@@ -78,7 +78,7 @@
 {"update_to", "Auf Version %s aktualisieren"},
 {"settings", "Einstellungen"},
 {"auto_refresh", "Katalog automatisch aktualisieren"},
-{"auto_refresh_sub", "Beim Öffnen des Markets. WLAN wird höchstens einmal täglich eingeschaltet."},
+{"auto_refresh_sub", "Beim Öffnen, WLAN höchstens einmal am Tag."},
 {"feedback", "Feedback"},
 {"works_question", "Funktioniert es bei Ihnen?"},
 {"write_developer", "Dem Entwickler schreiben"},

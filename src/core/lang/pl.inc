@@ -78,7 +78,7 @@
 {"update_to", "Aktualizuj do wersji %s"},
 {"settings", "Ustawienia"},
 {"auto_refresh", "Aktualizuj katalog automatycznie"},
-{"auto_refresh_sub", "Przy otwarciu Marketu. Wi-Fi włącza najwyżej raz dziennie."},
+{"auto_refresh_sub", "Przy otwarciu, Wi-Fi najwyżej raz dziennie."},
 {"feedback", "Opinie"},
 {"works_question", "Czy u Ciebie działa?"},
 {"write_developer", "Napisz do twórcy"},

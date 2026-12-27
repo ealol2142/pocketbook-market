@@ -1,11 +1,11 @@
 {
-  "version": "0.6.2",
-  "sk": "Pri každej appke sú stále rovnaké tlačidlá, nedostupné sú sivé. Prepínač v nastaveniach je ako v PocketBooku.",
-  "cs": "U každé aplikace jsou vždy stejná tlačítka, nedostupná jsou šedá. Přepínač v nastavení je jako v PocketBooku.",
-  "en": "Every app now has the same buttons, the ones that cannot be used are gray. The switch in the settings looks as in PocketBook.",
-  "de": "Jede App hat jetzt dieselben Tasten, nicht verfügbare sind grau. Der Schalter in den Einstellungen sieht aus wie bei PocketBook.",
-  "pl": "Każda aplikacja ma teraz te same przyciski, niedostępne są szare. Przełącznik w ustawieniach wygląda jak w PocketBooku.",
-  "fr": "Chaque appli a désormais les mêmes boutons, ceux qui ne servent pas sont gris. L’interrupteur des réglages est comme chez PocketBook.",
-  "es": "Todas las apps tienen ahora los mismos botones; los no disponibles están en gris. El interruptor de los ajustes es como en PocketBook.",
-  "it": "Ogni app ha ora gli stessi pulsanti, quelli non disponibili sono grigi. L’interruttore nelle impostazioni è come su PocketBook."
+  "version": "0.6.3",
+  "sk": "Hľadanie nájde aj hry na webe a pri Čo je nové vidno, koľko noviniek pribudlo od poslednej návštevy.",
+  "cs": "Hledání najde i hry na webu a u Co je nového je vidět, kolik novinek přibylo od poslední návštěvy.",
+  "en": "Search also finds the games on the web, and What is new shows how many there are since your last visit.",
+  "de": "Die Suche findet auch die Spiele im Web, und bei Neuheiten steht, wie viele seit dem letzten Besuch dazugekommen sind.",
+  "pl": "Wyszukiwanie znajduje też gry w sieci, a przy Co nowego widać, ile nowości przybyło od ostatniej wizyty.",
+  "fr": "La recherche trouve aussi les jeux sur le Web, et Nouveautés indique combien il y en a depuis votre dernière visite.",
+  "es": "La búsqueda también encuentra los juegos en la web, y Novedades muestra cuántas hay desde su última visita.",
+  "it": "La ricerca trova anche i giochi sul web e Novità mostra quante ce ne sono dall’ultima visita."
 }

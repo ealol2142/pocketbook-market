@@ -38,6 +38,10 @@ std::string neighbour(const std::vector<std::string>& ids, const std::string& id
 // How well an application answers a search: -1 not at all, 0 by its name, 1 by its description, category or author.
 // Every word must be there; accents and capitals do not matter.
 int searchRank(const App& app, const std::string& query, const std::string& lang);
+// The same for a text: whether every word is in it.
+bool hasWords(const std::string& text, const std::string& query);
+// How many of them were added or updated after the time seen (YYYYMMDDhhmm).
+int newsCount(const std::vector<const App*>& apps, long long seen);
 
 // Which application the user should be asked about, whether it works on this reader; "" = none now. since: installed
 // applications and the time from which they are on the reader, 0 = asked already. New ones are added to it and the removed

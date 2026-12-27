@@ -51,6 +51,19 @@ int searchRank(const App& app, const std::string& query, const std::string& lang
     return rank;
 }
 
+bool hasWords(const std::string& text, const std::string& query) {
+    const std::string in = foldText(text);
+    std::istringstream words(foldText(query));
+    int found = 0;
+    for (std::string w; words >> w; ++found)
+        if (in.find(w) == std::string::npos) return false;
+    return found > 0;
+}
+
+int newsCount(const std::vector<const App*>& apps, long long seen) {
+    return static_cast<int>(std::count_if(apps.begin(), apps.end(), [seen](const App* a) { return std::max(a->added, a->updated) > seen; }));
+}
+
 std::string askAbout(std::map<std::string, long long>& since, const std::vector<std::string>& installed,
                      const std::vector<std::string>& doubtful, long long now) {
     const long long WAIT = 3 * 24 * 60 * 60;

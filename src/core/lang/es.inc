@@ -78,7 +78,7 @@
 {"update_to", "Actualizar a la versión %s"},
 {"settings", "Ajustes"},
 {"auto_refresh", "Actualizar el catálogo automáticamente"},
-{"auto_refresh_sub", "Al abrir Market. Activa el wifi una vez al día como máximo."},
+{"auto_refresh_sub", "Al abrir, wifi una vez al día como máximo."},
 {"feedback", "Comentarios"},
 {"works_question", "¿Le funciona?"},
 {"write_developer", "Escribir al desarrollador"},

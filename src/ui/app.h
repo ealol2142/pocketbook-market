@@ -50,6 +50,7 @@ private:
         int toggle = -1;      // 0, 1: a switch on the right, off or on
         std::string id;       // of the application
         int count = -1;       // of applications, on the right
+        bool fresh = false;   // they are new ones: with a plus, in black
     };
     struct Button {
         int x, y, w, h;
@@ -110,6 +111,8 @@ private:
     void showShots(const App& app);  // downloads the missing ones first
     void checkQuietly();  // see autoCheck in view.h
     bool autoRefresh() const;
+    int unseenNews(const std::vector<const App*>& news) const;  // since the list of news was open, 0 before the first time
+    void newsSeen(const std::vector<const App*>& news) const;
     void setAutoRefresh(bool on);
     void askRemove(const App& app);
     void remove(const App& app, bool withData);

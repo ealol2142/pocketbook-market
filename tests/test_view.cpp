@@ -47,6 +47,22 @@ TEST(search_in_the_catalogue) {
     CHECK_EQ(mk::searchRank(a, " ", "sk"), -1);
 }
 
+TEST(search_in_texts) {
+    CHECK(mk::hasWords("Hry na webe Sudoku, míny", "miny HRY"));
+    CHECK(!mk::hasWords("Hry na webe Sudoku, míny", "miny chess"));
+    CHECK(!mk::hasWords("Sudoku", " "));
+}
+
+TEST(count_of_news) {
+    mk::App a, b, c;
+    a.added = a.updated = 202612241404;
+    b.added = 202612241404;
+    b.updated = 202612270147;
+    CHECK_EQ(mk::newsCount({&a, &b, &c}, 202612241404), 1);
+    CHECK_EQ(mk::newsCount({&a, &b, &c}, 202612270147), 0);
+    CHECK_EQ(mk::newsCount({&a, &b, &c}, 202612010000), 2);
+}
+
 TEST(question_whether_it_works) {
     const long long day = 24 * 60 * 60, t = 1000 * day;
     std::map<std::string, long long> since;
