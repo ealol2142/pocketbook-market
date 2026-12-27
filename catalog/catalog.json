@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612262315,
+ "serial": 202612270116,
  "version": "2026.12.10",
  "apps": [
   {
@@ -1327,7 +1327,7 @@
   },
   {
    "id": "market",
-   "version": "0.5.8",
+   "version": "0.5.9",
    "category": "system",
    "license": "GPL-3.0",
    "author": "misko903",
@@ -1373,19 +1373,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.8/market-pocketbook.zip",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.9/market-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 1290892,
-     "sha256": "5e001af0c993e74ccc09439f623904669a06e3706a082f84748e4207485783c1"
+     "size": 1295444,
+     "sha256": "94d662a960cd82a491e0ba94b910ec5bcaf91c7ca650a24b7ce66c96f28eba28"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.8/market-pocketbook.zip",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.9/market-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 1290892,
-     "sha256": "5e001af0c993e74ccc09439f623904669a06e3706a082f84748e4207485783c1"
+     "size": 1295444,
+     "sha256": "94d662a960cd82a491e0ba94b910ec5bcaf91c7ca650a24b7ce66c96f28eba28"
     }
    ],
    "news": {

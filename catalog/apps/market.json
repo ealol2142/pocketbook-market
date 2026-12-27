@@ -1,6 +1,6 @@
 {
   "id": "market",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "category": "system",
   "license": "GPL-3.0",
   "author": "misko903",
@@ -46,13 +46,13 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.8/market-pocketbook.zip",
+      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.9/market-pocketbook.zip",
       "kind": "zip",
       "to": ""
     },
     {
       "platform": "rk3566",
-      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.8/market-pocketbook.zip",
+      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.9/market-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }
