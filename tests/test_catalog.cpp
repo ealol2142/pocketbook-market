@@ -92,6 +92,9 @@ TEST(paths_an_app_may_use) {
     CHECK(mk::installablePath("system/bin/koreader.app", "koreader"));  // part of its package
     CHECK(!mk::installablePath("system/bin/koreader.app", "a"));
     CHECK(!mk::installablePath("system/bin/other.app", "koreader"));
+    CHECK(mk::installablePath("system/bin/cr3-pb.app", "cr3"));
+    CHECK(!mk::installablePath("system/bin/cr3-pb.app", "koreader"));
+    CHECK(!mk::installablePath("system/bin/other.app", "cr3"));
     // a hidden folder and a folder in system/share only with the id of the application
     CHECK(mk::installablePath("applications/.notes/bin/notes", "notes"));
     CHECK(mk::installablePath("system/share/notes/bin/notes", "notes"));

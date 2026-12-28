@@ -67,6 +67,7 @@ bool installablePath(const std::string& path, const std::string& appId) {
         return !own || appId == MARKET_ID;
     }
     if (appId == "koreader" && path == "system/bin/koreader.app") return true;  // starts applications/koreader.app
+    if (appId == "cr3" && path == "system/bin/cr3-pb.app") return true;  // CoolReader, applications/CoolReader.app starts it
     if (p[0] == "system" && p[1] == "share" && p.size() >= 4 && p[2] == appId) return true;
     return p[0] == "system" && p.size() >= 3 && !firmwareFolder(p[1]);
 }
