@@ -39,6 +39,7 @@ DRAWN = {
                    '<path d="M77 75L91 90"/><circle cx="67" cy="63" r="15"/>',
     "pb-mahjong": '<path d="M24 22L16 14H66L74 22M24 22L16 14V78L24 86"/><rect x="24" y="22" width="58" height="64" rx="5"/>'
                   '<circle cx="53" cy="54" r="19"/><circle cx="53" cy="54" r="7"/><path d="M53 35V47M53 61V73M34 54H46M60 54H72"/>',
+    "pb-terminal": '<rect x="10" y="17" width="80" height="66" rx="6"/><path d="M25 36L41 50L25 64M50 65H72"/>',
     "pbdoom": '<path d="M31 70a33 33 0 1 1 38 0V86H31Z"/><circle cx="37" cy="46" r="8"/><circle cx="63" cy="46" r="8"/>'
               '<path d="M50 58L45 67H55ZM43 86V77M57 86V77"/>',
     "pocketbeam": '<path d="M36 67H27a17 17 0 0 1-2-34a25 25 0 0 1 48-5a19.5 19.5 0 0 1 2 39H64M50 46V88M37 75L50 88L63 75"/>',

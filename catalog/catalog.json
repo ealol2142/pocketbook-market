@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612281411,
+ "serial": 202612281413,
  "version": "2026.12.15",
  "apps": [
   {
@@ -1822,6 +1822,80 @@
     }
    ],
    "icon": "eNrtmc9PE0EUx7/SxUQ5KEaMiXCQ4I+zAiIWD1JLUQIeMCgBEzkYEPzBwXiTk0KiNIUafukJTooSCf4DCBdQEI0Kiid+CEgCJhYiClvftsy2KxR3d3YPJPsu7b6ZeZ+dH+/Nm1m/3xJLLLFkM4rYVqNZWle0MVqhQ0q0QapgPiTA2HHrtgbJ0QoJ9uOyliZiqcYWxNil9b1WSrS1IMadUpN7Qowq0WSIxGCdX+isVesi1cnUIrm6xt25oJIRhFzYqWcZ76wV1TGCEJ1SJKpj+MWLVPtw5W2NUnmImrlVMnw0UOXL2uPdMs1+7II6RidwaFlPUF0+CLxUx3gAVOqL3DeBWnUM9qtd/t/SYliMtbI09LS+oKD+ydCSSYwZT+Y2Fpe2O+pmjGd8KIpWhr/ooo/GMubKogKGk/JSgdTcpMCDrXzeQEb3PsnmycffWOHkowxJE//KMEaDQPbOvlGaeZ1NSqHRIMZdMrbnxVozHXFUcM8QRgNZSptcz8wkTQ6aDWB024DTvvXN+Bw0XD3cjDma7jRfJDM+6kn8PC+jDIibjDwcU3uBCk7GR/KLFxtN63Pyk098jCJatOF1pvKB/OlwjQso5mLMUAB5Harxxhlw96isgZBuYAuEaR6Gh7w7VKFZYMHKVhPS2gEvDyMTeCyXu6VIeDrb5ZBQHlndBDg5GL8omH+TB4ocJWNU+jdKry4MMv04ELOknzFEkVYudhLi1yqbIC65IBF4r5/xBMiVV1QUor+yh88CouTVRYfCdv2MOiCdHTMKKaSE6p4CClnJcaBePyNfufWdUXhFuJw3jJFtBoPG6ig7XuQCDsVY5bGSI1xj9VQ558IoexgRYJsxZs7fha9dGh47W7vp4ZOzn2vtSj4oB/YBcm/7l8DKPUE++Jbpx/h80E/73CO53CMlCZkuV6YUS+pkdSOQxROvaNIzwmJi9HoxkTr1kIfxnaz2h2oMuoKx/cxQSNdHgXKWa48qVngFbSjkMucVqW4WcIlzr6Vg27HRXvuMBm6EM2e4SjnDRGTG+G7gOm9eMh8PHIuY+/xMARJ+cOdwr2ilOiLkcD9pnxR6DchFaS9F6sR6ZsapF2gxJKeuJktxz9eaeUZzgRqDzgaBfMTVrzTT55TcvsWwM05PvOR69qZxVjjWaJc0Cb0GntXmK2yBGJKYQ1OQkpMYDCjXjDyrkQwX/3vmvDRs/Nl51uvczgAxWd5Zk+4Afr9r9xYUeNvf/7buS3BuxWRG6+r1vJkM9g3ATAa7njeVsQq5b+LdK4M49N4h/znw3ztkGbIVKP2jA3EFiF1UUZF9NTh4Q+unwhsHFMdENRBdUiz6VUMKY/UQYj2i2nEV29rExS631u8f7q5FvyWWWGLJJpa/hhso9Q=="
+  },
+  {
+   "id": "pb-terminal",
+   "version": "0.7.0",
+   "category": "tools",
+   "license": "MIT",
+   "author": "CatInBeard",
+   "source": "https://github.com/CatInBeard/pb-terminal",
+   "name": {
+    "en": "Terminal",
+    "sk": "Terminál",
+    "cs": "Terminál"
+   },
+   "summary": {
+    "sk": "Príkazový riadok Linuxu pre skúsených",
+    "cs": "Příkazový řádek Linuxu pro zkušené",
+    "en": "A Linux command line for advanced users",
+    "de": "Linux-Befehlszeile für Erfahrene",
+    "pl": "Wiersz poleceń Linuksa dla zaawansowanych",
+    "fr": "Une ligne de commande Linux pour initiés",
+    "es": "Línea de comandos de Linux para expertos",
+    "it": "Riga di comando Linux per esperti"
+   },
+   "description": {
+    "sk": "Spúšťa príkazy priamo v čítačke, bez práv správcu. Pozor, nesprávny príkaz môže zmazať knihy alebo nastavenia, preto je len pre tých, čo príkazový riadok poznajú. Vaše súbory sú v /mnt/ext1. Internet povolí príkaz network. Zatvorí ho príkaz text.",
+    "cs": "Spouští příkazy přímo ve čtečce, bez práv správce. Pozor, špatný příkaz může smazat knihy nebo nastavení, proto je jen pro ty, kdo příkazový řádek znají. Vaše soubory jsou v /mnt/ext1. Internet povolí příkaz network. Zavře ho příkaz text.",
+    "en": "Runs commands on the reader itself, without administrator rights. Careful: a wrong command can delete books or settings, so it is only for those who know the command line. Your files are in /mnt/ext1. The command network allows internet access. The command text closes it.",
+    "de": "Führt Befehle direkt auf dem Reader aus, ohne Administratorrechte. Vorsicht: Ein falscher Befehl kann Bücher oder Einstellungen löschen, daher nur für Kenner der Befehlszeile. Ihre Dateien liegen in /mnt/ext1. Der Befehl network erlaubt den Internetzugang. Der Befehl text beendet die App.",
+    "pl": "Uruchamia polecenia na samym czytniku, bez praw administratora. Uwaga: błędne polecenie może usunąć książki lub ustawienia, dlatego jest tylko dla znających wiersz poleceń. Twoje pliki są w /mnt/ext1. Dostęp do internetu włącza polecenie network. Zamyka go polecenie text.",
+    "fr": "Exécute des commandes sur la liseuse, sans droits d’administrateur. Attention : une mauvaise commande peut effacer des livres ou des réglages ; réservé à ceux qui connaissent la ligne de commande. Vos fichiers sont dans /mnt/ext1. La commande network autorise l’accès à internet. La commande text la ferme.",
+    "es": "Ejecuta comandos en el propio lector, sin derechos de administrador. Cuidado: un comando erróneo puede borrar libros o ajustes; solo para quien conoce la línea de comandos. Sus archivos están en /mnt/ext1. El comando network permite el acceso a internet. El comando text la cierra.",
+    "it": "Esegue comandi sul lettore, senza diritti di amministratore. Attenzione: un comando sbagliato può cancellare libri o impostazioni; solo per chi conosce la riga di comando. I suoi file sono in /mnt/ext1. Il comando network consente l’accesso a internet. Il comando text la chiude."
+   },
+   "main": "applications/terminal.app",
+   "tested": [],
+   "languages": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "ru"
+   ],
+   "menu": [
+    {
+     "id": "U_terminal",
+     "path": "applications/terminal.app",
+     "title": {
+      "en": "Terminal",
+      "sk": "Terminál",
+      "cs": "Terminál"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/CatInBeard/pb-terminal/releases/download/0.7.0/release.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "size": 1565343,
+     "sha256": "6853eecc9baadd4d10ccb9cb584f7b26dd884eba95dfd0ca919b5cc74d1ce5b1"
+    }
+   ],
+   "icon": "eNrtmb9OwlAUxj8xoHFhMHGEREN8AyAkPoRx8QUEJpPWwZFVEyDxFWhMNIQ4iLyAkzuLCbpTgnUiLrTeMra3Q+s5TcDzjWfoL/eeP/f0HM8TiUQi0Ubrq9+5IVCn70QRphdZEClbt7WIcQGEKox1p/ARVfOaQGZVfaqoOUkdyI+oHDvMA42wu5UvRnTRM1Q+CTm+ry6KMkQrwCBoawNXlAwT6ARtLaBFydB9TxjCEMa/Y7iW5XIzesDZgp+B2oyXsTQUpDRh9vndNrD/yhxXT3vAzgNz7L4dAFu3zPnxeayccrnkzcH5iYKcLnjz/OdcQSpT3lriKjsO35nrVcIYjlcTk8VwzLqbKIbj1vZJSTnFcFkZ3qymIPdrz0jhrlLwuR+7u4+8OZjhzsFVLTlirSWrmli117y2f/C/USm8tcliNl7vk+HufdLo4SJ7UdfSz6yCLfhfeupe1DCpR/dvQMiIlGvpZ1YJ7kr+B4UhjA1kMMxe20Eb9Qy5rJkhO1nghQ7xDOS+Q1Z/pj8kQ+SBZths+7uJikGxxzHK/m5C94rS7liKY+0B7QbZrijXjJxLOYMuxR6nO3A8kUgkEm22fgHQPtM0",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pb-terminal-7d27a7a6668a.mkp",
+     "sha256": "7d27a7a6668ab40ab6afc4e71af5cdc9996fa126369fbbb090ca01aae8f0b62d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pb-terminal-d45d226d5a08.mkp",
+     "sha256": "d45d226d5a08322bd6a3274831e2d2a2a9c15c2701416c59616d6c9cc0219162"
+    }
+   ]
   },
   {
    "id": "pbdoom",

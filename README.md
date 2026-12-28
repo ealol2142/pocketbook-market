@@ -85,6 +85,7 @@ signed by a person only this once: a robot finds its new releases, checks them a
 | <img src="catalog/icons/taranis.png" width="32" alt=""> | [Taranis](https://github.com/orontee/taranis) | The weather where you are | Tools |
 | <img src="catalog/icons/teleink.png" width="32" alt=""> | [Teleink](https://github.com/logo-ua/teleink) | An unofficial client for Telegram | Tools |
 | <img src="catalog/icons/tutti.png" width="32" alt=""> | [Tutti](https://github.com/kastl0525/tutti) | Sheet music for brass bands | Tools |
+| <img src="catalog/icons/pb-terminal.png" width="32" alt=""> | [Terminal](https://github.com/CatInBeard/pb-terminal) | A Linux command line for advanced users | Tools |
 | <img src="catalog/icons/game2048.png" width="32" alt=""> | [2048](https://github.com/esix/2048-pocketbook) | Join equal numbers up to 2048 | Games |
 | <img src="catalog/icons/brogue.png" width="32" alt=""> | [Brogue](https://github.com/misko903/brogue-pocketbook) | A dungeon that is different every time | Games |
 | <img src="catalog/icons/dama.png" width="32" alt=""> | [Checkers](https://github.com/misko903/checkers-pocketbook) | The classic board game with four sets of rules | Games |
@@ -206,6 +207,7 @@ len raz: jej nové vydania robot sám nájde, skontroluje a do pol hodiny ponúk
 | <img src="catalog/icons/taranis.png" width="32" alt=""> | [Taranis](https://github.com/orontee/taranis) | Počasie pre vaše miesto | Nástroje |
 | <img src="catalog/icons/teleink.png" width="32" alt=""> | [Teleink](https://github.com/logo-ua/teleink) | Neoficiálny klient pre Telegram | Nástroje |
 | <img src="catalog/icons/tutti.png" width="32" alt=""> | [Tutti](https://github.com/kastl0525/tutti) | Noty pre dychovú hudbu | Nástroje |
+| <img src="catalog/icons/pb-terminal.png" width="32" alt=""> | [Terminál](https://github.com/CatInBeard/pb-terminal) | Príkazový riadok Linuxu pre skúsených | Nástroje |
 | <img src="catalog/icons/game2048.png" width="32" alt=""> | [2048](https://github.com/esix/2048-pocketbook) | Spájajte rovnaké čísla až po 2048 | Hry |
 | <img src="catalog/icons/brogue.png" width="32" alt=""> | [Brogue](https://github.com/misko903/brogue-pocketbook) | Podzemie, ktoré je zakaždým iné | Hry |
 | <img src="catalog/icons/dama.png" width="32" alt=""> | [Dáma](https://github.com/misko903/checkers-pocketbook) | Klasická dáma so štyrmi druhmi pravidiel | Hry |
