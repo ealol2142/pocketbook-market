@@ -1,0 +1,57 @@
+{
+  "id": "miniflux-reader",
+  "version": "1.00",
+  "category": "reading",
+  "menu_group": "services",
+  "license": "GPL-3.0",
+  "author": "JuanJakobo",
+  "source": "https://github.com/JuanJakobo/Pocketbook-Miniflux-Reader",
+  "name": {
+    "en": "Miniflux Reader"
+  },
+  "summary": {
+    "sk": "Články z vášho servera Miniflux",
+    "cs": "Články z vašeho serveru Miniflux",
+    "en": "Articles from your Miniflux server",
+    "de": "Artikel von Ihrem Miniflux-Server",
+    "pl": "Artykuły z Twojego serwera Miniflux",
+    "fr": "Les articles de votre serveur Miniflux",
+    "es": "Artículos de su servidor Miniflux",
+    "it": "Articoli dal suo server Miniflux"
+  },
+  "description": {
+    "sk": "Stiahne články na čítanie bez internetu, ukáže neprečítané aj označené a komentáre z Hacker News. Potrebuje vlastný účet Miniflux: adresu (url) a kľúč API (token) napíšte cez počítač do súboru system/config/miniflux/miniflux.cfg. V Minifluxe zapnite pri zdrojoch „Fetch original content“. Po anglicky.",
+    "cs": "Stáhne články ke čtení bez internetu, ukáže nepřečtené i označené a komentáře z Hacker News. Potřebuje vlastní účet Miniflux: adresu (url) a klíč API (token) napište přes počítač do souboru system/config/miniflux/miniflux.cfg. V Minifluxu zapněte u zdrojů „Fetch original content“. Anglicky.",
+    "en": "Downloads articles for reading offline, shows unread and starred ones and the comments of Hacker News. Needs your own Miniflux account: write its address (url) and API key (token) on a computer into the file system/config/miniflux/miniflux.cfg. Turn on \"Fetch original content\" for the feeds in Miniflux. In English.",
+    "de": "Lädt Artikel zum Lesen ohne Internet, zeigt ungelesene und markierte sowie Kommentare von Hacker News. Braucht ein eigenes Miniflux-Konto: Adresse (url) und API-Schlüssel (token) am Computer in die Datei system/config/miniflux/miniflux.cfg schreiben. In Miniflux bei den Feeds „Fetch original content“ einschalten. Auf Englisch.",
+    "pl": "Pobiera artykuły do czytania offline, pokazuje nieprzeczytane i oznaczone oraz komentarze z Hacker News. Wymaga własnego konta Miniflux: adres (url) i klucz API (token) wpisz na komputerze do pliku system/config/miniflux/miniflux.cfg. W Miniflux włącz przy kanałach „Fetch original content”. Po angielsku.",
+    "fr": "Télécharge les articles pour les lire hors ligne, affiche les non lus, les favoris et les commentaires de Hacker News. Il faut un compte Miniflux : écrivez l’adresse (url) et la clé API (token) sur un ordinateur dans system/config/miniflux/miniflux.cfg. Dans Miniflux, activez « Fetch original content » pour les flux. En anglais.",
+    "es": "Descarga artículos para leer sin conexión, muestra los no leídos, los destacados y los comentarios de Hacker News. Necesita su cuenta de Miniflux: escriba la dirección (url) y la clave API (token) en un ordenador en system/config/miniflux/miniflux.cfg. En Miniflux active «Fetch original content» en las fuentes. En inglés.",
+    "it": "Scarica gli articoli per leggerli offline, mostra i non letti, i preferiti e i commenti di Hacker News. Serve un account Miniflux: scriva l’indirizzo (url) e la chiave API (token) da un computer nel file system/config/miniflux/miniflux.cfg. In Miniflux attivi «Fetch original content» per i feed. In inglese."
+  },
+  "main": "applications/Miniflux-Reader.app",
+  "data": [
+    "system/config/miniflux"
+  ],
+  "tested": [],
+  "languages": [
+    "en"
+  ],
+  "menu": [
+    {
+      "id": "U_Miniflux-Reader",
+      "path": "applications/Miniflux-Reader.app",
+      "title": {
+        "en": "Miniflux Reader"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/JuanJakobo/Pocketbook-Miniflux-Reader/releases/download/1.00/Miniflux-Reader.zip",
+      "kind": "zip",
+      "to": "applications/"
+    }
+  ]
+}

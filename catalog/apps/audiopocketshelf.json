@@ -31,7 +31,14 @@
   "main": "applications/AudioPocketShelf/audiopocketshelf",
   "tested": [],
   "languages": [
-    "en"
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "pl",
+    "sk"
   ],
   "menu": [
     {

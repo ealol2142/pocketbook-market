@@ -1,0 +1,76 @@
+{
+  "id": "cr3",
+  "version": "1.0.13",
+  "category": "reading",
+  "license": "GPL-2.0",
+  "author": "dderugin, CoolReader (Vadim Lopatin)",
+  "source": "https://github.com/dderugin/pocketbook-coolreader",
+  "name": {
+    "en": "CoolReader"
+  },
+  "summary": {
+    "sk": "Čítačka EPUB a FB2 so slovníkmi",
+    "cs": "Čtečka EPUB a FB2 se slovníky",
+    "en": "An EPUB and FB2 reader with dictionaries",
+    "de": "Lese-App für EPUB und FB2 mit Wörterbüchern",
+    "pl": "Czytnik EPUB i FB2 ze słownikami",
+    "fr": "Un lecteur EPUB et FB2 avec dictionnaires",
+    "es": "Un lector de EPUB y FB2 con diccionarios",
+    "it": "Un lettore di EPUB e FB2 con dizionari"
+  },
+  "description": {
+    "sk": "Písmo, okraje a ovládanie si nastavíte podľa seba, má záložky, hľadanie v knihe a slovníky bez internetu. Na farebných čítačkách zobrazuje sivo. Vyžaduje firmvér 6.10. Ak v ňom otvárate knihy predvolene, pred odstránením vráťte v nastaveniach čítačky pôvodnú aplikáciu. Inštalácia chce market 0.6.6.",
+    "cs": "Písmo, okraje a ovládání si nastavíte podle sebe, má záložky, hledání v knize a slovníky bez internetu. Na barevných čtečkách zobrazuje šedě. Vyžaduje firmware 6.10. Pokud v něm otevíráte knihy ve výchozím stavu, před odstraněním vraťte v nastavení čtečky původní aplikaci. Instalace chce market 0.6.6.",
+    "en": "Set the type, margins and controls as you like; with bookmarks, search in books and offline dictionaries. Color readers show gray. Needs firmware 6.10. If books open in it by default, choose the original app again in the settings of the reader before you remove it. Installing needs market 0.6.6.",
+    "de": "Schrift, Ränder und Bedienung stellen Sie nach Wunsch ein, mit Lesezeichen, Suche im Buch und Offline-Wörterbüchern. Farb-Reader zeigen Graustufen. Braucht Firmware 6.10. Öffnet die App Ihre Bücher standardmäßig, wählen Sie vor dem Entfernen in den Einstellungen des Readers wieder die ursprüngliche App. Zur Installation ist Market 0.6.6 nötig.",
+    "pl": "Czcionkę, marginesy i sterowanie ustawisz po swojemu; ma zakładki, wyszukiwanie w książce i słowniki offline. Na kolorowych czytnikach pokazuje szarości. Wymaga oprogramowania 6.10. Jeśli domyślnie otwiera książki, przed usunięciem przywróć w ustawieniach czytnika pierwotną aplikację. Instalacja wymaga marketu 0.6.6.",
+    "fr": "Police, marges et commandes à votre goût, avec signets, recherche dans le livre et dictionnaires hors ligne. Les liseuses couleur affichent en gris. Micrologiciel 6.10 requis. Si vos livres s’y ouvrent par défaut, rétablissez l’application d’origine dans les réglages de la liseuse avant de la supprimer. L’installation demande le market 0.6.6.",
+    "es": "Ajuste la letra, los márgenes y los controles a su gusto; con marcadores, búsqueda en el libro y diccionarios sin conexión. Los lectores en color muestran grises. Necesita el firmware 6.10. Si abre sus libros por defecto, vuelva a elegir la aplicación original en los ajustes del lector antes de quitarla. Para instalarla hace falta el market 0.6.6.",
+    "it": "Carattere, margini e comandi si regolano a piacere; con segnalibri, ricerca nel libro e dizionari offline. I lettori a colori mostrano i grigi. Richiede il firmware 6.10. Se apre i libri come predefinita, prima di rimuoverla scelga di nuovo l’app originale nelle impostazioni del lettore. Per installarla serve il market 0.6.6."
+  },
+  "main": "system/share/cr3/bin/cr3-pb-executable.app",
+  "tested": [],
+  "languages": [
+    "bg",
+    "ca",
+    "cs",
+    "de",
+    "en",
+    "es",
+    "et",
+    "fr",
+    "he",
+    "hu",
+    "it",
+    "lt",
+    "nl",
+    "pl",
+    "pt",
+    "ro",
+    "ru",
+    "tr",
+    "uk",
+    "zh"
+  ],
+  "menu": [
+    {
+      "id": "U_cr3",
+      "path": "applications/CoolReader.app",
+      "title": {
+        "en": "CoolReader"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "min_firmware": "6.10",
+      "url": "https://github.com/dderugin/pocketbook-coolreader/releases/download/v1.0.13/coolreader-pocketbook-armv7-softfp.zip",
+      "kind": "zip",
+      "to": ""
+    }
+  ],
+  "data": [
+    "system/config/cr3"
+  ]
+}

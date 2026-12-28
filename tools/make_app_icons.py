@@ -34,14 +34,18 @@ DRAWN = {
                 '<path d="M16 37H31M16 77H31M43 31H59M43 75H59"/>',
     "inkstation": '<rect x="23" y="11" width="54" height="63" rx="11"/><path d="M23 48H77M50 25V48M23 25H77M34 74L22 91M66 74L78 91M28 83H72"/>'
                   '<circle cx="35.5" cy="61" r="4.5"/><circle cx="64.5" cy="61" r="4.5"/>',
+    "miniflux-reader": '<path d="M14 14H86V86H14ZM27 68V34L41 52L55 34V68M65 34H75M65 51H75M65 68H75"/>',
     "opds-client": '<path d="M50 28C41 19 26 16 10 18V74C26 72 41 75 50 84C59 75 74 72 90 74V18C74 16 59 19 50 28V84"/>'
                    '<path d="M77 75L91 90"/><circle cx="67" cy="63" r="15"/>',
+    "pb-mahjong": '<path d="M24 22L16 14H66L74 22M24 22L16 14V78L24 86"/><rect x="24" y="22" width="58" height="64" rx="5"/>'
+                  '<circle cx="53" cy="54" r="19"/><circle cx="53" cy="54" r="7"/><path d="M53 35V47M53 61V73M34 54H46M60 54H72"/>',
     "pocketbeam": '<path d="M36 67H27a17 17 0 0 1-2-34a25 25 0 0 1 48-5a19.5 19.5 0 0 1 2 39H64M50 46V88M37 75L50 88L63 75"/>',
     "pocketchat": '<path d="M21 13H79a10 10 0 0 1 10 10V59a10 10 0 0 1-10 10H48L28 87V69H21a10 10 0 0 1-10-10V23a10 10 0 0 1 10-10Z"/>'
                   '<path d="M30 34H70M30 49H56"/>',
     "pocketpuzzles": '<path d="M12 34H34a10 10 0 1 1 17 0H73V54a10 10 0 1 1 0 17V91H51a10 10 0 1 0-17 0H12V71a10 10 0 1 0 0-17Z"/>',
     "reading-stats": '<path d="M13 12V87H90M25 69L42 47L58 58L82 25"/><circle cx="25" cy="69" r="4"/><circle cx="42" cy="47" r="4"/>'
                      '<circle cx="58" cy="58" r="4"/><circle cx="82" cy="25" r="4"/>',
+    "simple-news-feed": '<path d="M16 17a67 67 0 0 1 67 67M16 41a43 43 0 0 1 43 43"/><circle cx="24" cy="76" r="8"/>',
     "songbook": '<path d="M20 10H63L80 27V90H20ZM63 10V27H80M43 68V41L62 36V63"/><circle cx="37" cy="68" r="6"/><circle cx="56" cy="63" r="6"/>',
 }
 

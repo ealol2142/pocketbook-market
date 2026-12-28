@@ -1,0 +1,54 @@
+{
+  "id": "simple-news-feed",
+  "version": "0.2-beta2",
+  "category": "reading",
+  "license": "GPL-3.0",
+  "author": "GuillaumeTz",
+  "source": "https://github.com/GuillaumeTz/PBSimpleNewsFeed",
+  "name": {
+    "en": "Simple News Feed"
+  },
+  "summary": {
+    "sk": "Čítačka RSS a Atom bez účtu",
+    "cs": "Čtečka RSS a Atom bez účtu",
+    "en": "An RSS and Atom reader without an account",
+    "de": "RSS- und Atom-Reader ohne Konto",
+    "pl": "Czytnik RSS i Atom bez konta",
+    "fr": "Un lecteur RSS et Atom sans compte",
+    "es": "Un lector de RSS y Atom sin cuenta",
+    "it": "Un lettore RSS e Atom senza account"
+  },
+  "description": {
+    "sk": "Číta správy podľa priečinkov alebo od najnovších a tlačidlom DLRM stiahne celé články na čítanie bez internetu. Zdroje berie zo súboru subscriptions.opml, ktorý cez počítač uložíte do priečinka „Dropbox PocketBook“ v čítačke; vie ho vyviezť väčšina čítačiek RSS. Skúšobná verzia, po anglicky.",
+    "cs": "Čte zprávy podle složek nebo od nejnovějších a tlačítkem DLRM stáhne celé články ke čtení bez internetu. Zdroje bere ze souboru subscriptions.opml, který přes počítač uložíte do složky „Dropbox PocketBook“ ve čtečce; umí ho vyvézt většina čteček RSS. Zkušební verze, anglicky.",
+    "en": "Shows news by folders or newest first, and DLRM downloads whole articles for reading offline. The feeds come from the file subscriptions.opml, which you put on a computer into the folder \"Dropbox PocketBook\" of the reader; most RSS readers can export it. A beta version, in English.",
+    "de": "Zeigt Nachrichten nach Ordnern oder die neuesten zuerst; DLRM lädt ganze Artikel zum Lesen ohne Internet. Die Feeds stehen in der Datei subscriptions.opml, die Sie am Computer in den Ordner „Dropbox PocketBook“ des Readers legen; die meisten RSS-Reader können sie exportieren. Eine Beta-Version, auf Englisch.",
+    "pl": "Pokazuje wiadomości według folderów lub od najnowszych, a DLRM pobiera całe artykuły do czytania offline. Kanały bierze z pliku subscriptions.opml, który na komputerze zapiszesz w folderze „Dropbox PocketBook” czytnika; eksportuje go większość czytników RSS. Wersja beta, po angielsku.",
+    "fr": "Affiche les nouvelles par dossier ou les plus récentes d’abord ; DLRM télécharge les articles entiers pour les lire hors ligne. Les flux viennent du fichier subscriptions.opml, à placer depuis un ordinateur dans le dossier « Dropbox PocketBook » de la liseuse ; la plupart des lecteurs RSS l’exportent. Version bêta, en anglais.",
+    "es": "Muestra las noticias por carpetas o las más recientes primero; DLRM descarga los artículos enteros para leer sin conexión. Las fuentes vienen del archivo subscriptions.opml, que se copia desde un ordenador a la carpeta «Dropbox PocketBook» del lector; casi todos los lectores RSS lo exportan. Versión beta, en inglés.",
+    "it": "Mostra le notizie per cartelle o dalle più recenti; DLRM scarica gli articoli interi per leggerli offline. I feed vengono dal file subscriptions.opml, da copiare con un computer nella cartella «Dropbox PocketBook» del lettore; quasi tutti i lettori RSS lo esportano. Versione beta, in inglese."
+  },
+  "main": "applications/PBSimpleNewsFeed.app",
+  "tested": [],
+  "languages": [
+    "en"
+  ],
+  "menu": [
+    {
+      "id": "U_PBSimpleNewsFeed",
+      "path": "applications/PBSimpleNewsFeed.app",
+      "title": {
+        "en": "Simple News Feed"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/packages/PBSimpleNewsFeed-0.2-beta2.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "from": "PBSimpleNewsFeed.app"
+    }
+  ]
+}

@@ -29,7 +29,10 @@
     "it": "Sfoglia cataloghi OPDS come Calibre-Web, COPS o Project Gutenberg, con copertine e descrizioni, e scarica i libri. Un libro scaricato può non comparire subito nella biblioteca. In inglese."
   },
   "main": "applications/opds-client.app",
-  "tested": [],
+  "tested": [
+    "700",
+    "743K3"
+  ],
   "languages": [
     "en"
   ],

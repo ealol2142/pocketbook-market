@@ -1,0 +1,56 @@
+{
+  "id": "pb-mahjong",
+  "version": "0.4.1",
+  "category": "games",
+  "license": "GPL-3.0, CC BY-SA 4.0",
+  "author": "Oliver Haag, andy128k, Bìhǎi Fēng",
+  "source": "https://github.com/OliverHaag/pb-mahjong",
+  "name": {
+    "en": "Mahjong Solitaire"
+  },
+  "summary": {
+    "sk": "Skladanie dvojíc kameňov",
+    "cs": "Skládání dvojic kamenů",
+    "en": "Match pairs of tiles",
+    "de": "Steinpaare finden",
+    "pl": "Łączenie par kamieni",
+    "fr": "Associez les paires de tuiles",
+    "es": "Empareje las fichas",
+    "it": "Abbina le coppie di tessere"
+  },
+  "description": {
+    "sk": "Odoberajte dvojice rovnakých voľných kameňov, kým nie je stôl prázdny. Tri rozloženia, nápoveda, krok späť a uloženie rozohranej hry. Hrá sa na šírku, čítačku otočte; ponuku otvára tlačidlo Menu. Po anglicky, nemecky a rusky.",
+    "cs": "Odebírejte dvojice stejných volných kamenů, dokud není stůl prázdný. Tři rozložení, nápověda, krok zpět a uložení rozehrané hry. Hraje se na šířku, čtečku otočte; nabídku otevírá tlačítko Menu. Anglicky, německy a rusky.",
+    "en": "Remove pairs of equal free tiles until the table is empty. Three layouts, hints, undo and a saved game. It is played with the reader turned sideways; the Menu key opens the menu. In English, German and Russian.",
+    "de": "Entfernen Sie Paare gleicher freier Steine, bis der Tisch leer ist. Drei Aufstellungen, Hinweise, Zurücknehmen und ein gespeichertes Spiel. Gespielt wird im Querformat; die Menütaste öffnet das Menü. Auf Englisch, Deutsch und Russisch.",
+    "pl": "Zdejmuj pary jednakowych wolnych kamieni, aż stół będzie pusty. Trzy układy, podpowiedzi, cofanie i zapis gry. Gra się w poziomie, czytnik trzeba obrócić; menu otwiera przycisk Menu. Po angielsku, niemiecku i rosyjsku.",
+    "fr": "Retirez les paires de tuiles libres identiques jusqu’à vider la table. Trois dispositions, indices, annulation et partie enregistrée. Se joue avec la liseuse à l’horizontale ; la touche Menu ouvre le menu. En anglais, allemand et russe.",
+    "es": "Retire parejas de fichas libres iguales hasta vaciar la mesa. Tres disposiciones, pistas, deshacer y partida guardada. Se juega con el lector en horizontal; la tecla Menú abre el menú. En inglés, alemán y ruso.",
+    "it": "Tolga le coppie di tessere libere uguali finché il tavolo è vuoto. Tre disposizioni, suggerimenti, annullamento e partita salvata. Si gioca con il lettore in orizzontale; il tasto Menu apre il menu. In inglese, tedesco e russo."
+  },
+  "main": "applications/pb-mahjong.app",
+  "tested": [],
+  "languages": [
+    "de",
+    "en",
+    "ru"
+  ],
+  "menu": [
+    {
+      "id": "U_pb-mahjong",
+      "path": "applications/pb-mahjong.app",
+      "title": {
+        "en": "Mahjong Solitaire"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/packages/pb-mahjong-0.4.1.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "from": "pb-mahjong.app"
+    }
+  ]
+}

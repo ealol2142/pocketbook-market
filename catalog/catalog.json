@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202612271528,
- "version": "2026.12.14",
+ "serial": 202612281410,
+ "version": "2026.12.15",
  "apps": [
   {
    "id": "abs-client",
@@ -98,7 +98,14 @@
    "main": "applications/AudioPocketShelf/audiopocketshelf",
    "tested": [],
    "languages": [
-    "en"
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "pl",
+    "sk"
    ],
    "menu": [
     {
@@ -133,16 +140,20 @@
    "icon": "eNrtmGtMHFUUx//sUmgEK5Ta1kcfVoX6qi1aUFeDDdBirFaxGkRLSGy0pmyBNnb7kk0/WKnABq010cRCISaFNo2UksKH9osRv7TVaKTRkihUakyphUYw8pj17Mw+7i73zs7szHzb82nu3HPub2buPfd/7ni9cYtb3Myw4d72pkO1tYeajvdet2D4Gx2VT80DY/McVadGTAQM1a22g2P2nPqrpgCm2tcFAKnZxeUVLldFeXF2agBTdHzaKGHiSKYyVu6u7itsx5UzrhyFndU8YQjRtsQ3ii3/KPfT32haY/P1Lz0RO+HXtb4R0t8fFLsM7Ev3+RRdjo0g1SVT9IKDN9XdRmvnk9tsjxQDYuQVCk3cNhrd8x9XIrm+oD9lzi+iuNwftDlfXE3OSy7qRJybAyRs+0+r+6SbJj+1WxfiWBKQ0aUnonMukNymB0FPtfiSvjfvo49ra9f+oWhBPTCoe8dZAST1aJ3uW4GHhvWvxGsPAnO0TfzfS4G7B2LJqD9oV1ik5eGk9TTdl2JL2z6a+A0akrGOFm1XrLvPqQTAE9Xr8mxgZ+xb3HZawb9Ec6JtMNfAXj3xOPBctM2cpOJ7I2pwgUTlpPpj0MqoMqZqFcCySTWHI7SZjxpjjNwOHFXT7izgI6Py/AGwXEXj20n1bhpljKQBKuK7DqgxXsnsVVtaQ3bYBo0zfrch8U9R50Eg34ySLE8l2Ukxm81gfAk8Kapp7Ug0pYS9TgMJMuBr2kbMKZAfA07zeyqB3eYw3gN28HscwBlzGF3AM/yeDGDIHMYAMJ8/U0AKT8Ok1tqgtWqrOKUUgFs2fgtk8+63sMeaFm0vshL4jnf/BFDMu+9mGW5tjJcEItIElAsYDpdsjhDjt84DJY5WIaNMsL9/AjgFDDd71Xv4HcdtytlNqEVbgU8F+/4eDYwtzJf7WcTYDRxQH0uVsUIePWONky6OiRjRx1JlvAq81nNVeda95jNqgILaQmC73PoKeNF8xsv+aSiQWz8B98TCGOtooGz2dIxx/fP8jAVKnZSEhIgdPBiuwihM84+S1iDxGQ7XTjpi/SU3HwF6ww/CwfC1YgZjb0pcBl3lAmflZinwOYsoRdQdQWYsr6Z8rqYyK6TIkYzNQKPc/BCoYOLrw8L5jD3UsXVKqeUo0dLHBIyPgbfk5mkgjzmlp4WF8/O5BMiaChSMmSG1jGScA3ICKjE3FN4REV7KY7wOVAcbVUCDgHENuEWpNdNYUauPCOcyathvyCy+SIZ3IaD8gnka6OanhFtQcLq1MgoD4vAuW4GLwmNj7AD2y+3PgE0WMZqBjXL7G2ClRYwLtIKUU0ACkietYfxrh11JnsVAnzUML+XxefnG80CbRYyNQJN8YxewzyLGfkamNljEOEkqIN/4kZEpkxn9wMIZMmUyYzooUw+Hak6TGd67GJn6wiLGKkamnBYxihiZetYiRhlHpsxm0HkvRZYpKSRTZjN85UV/4AzZbR1DkSmqDuqsYygydRgo08Go11gz+BlBmVqlHh7+35QpXibvF9c+fkakTInCwwtiWiNbFP/Jt6mGG1dn2OX+6TsDMiUKD7cGisyspMK7kh7Dn8h0OC/wnTpkWxa4KvAVmz1nGzfn0EEcTkkYPvPk/gZTEm+SZh7ORdYiDOdAPOl+l/RGyauXwQvn2XinhwpvT+d46EeGy7X+iYDdd2/gKm8WZt3xaH6Jk9xDPzhmhBuz4f5pb9ziFre4xU2//Q8jNQ+B",
    "shots": [
     {
-     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/audiopocketshelf-4b5963affba5.mkp",
-     "sha256": "4b5963affba55517fd45a3c6a57a96cac10899425e014d95aa0af879f4283424"
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/audiopocketshelf-d587f47152cf.mkp",
+     "sha256": "d587f47152cf85d5f8d1fee5a3d3f6066087e078313df736d29c914090d61dff"
     },
     {
-     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/audiopocketshelf-39c5861c26bf.mkp",
-     "sha256": "39c5861c26bfce92384a4ca540c74ef7f11ed5a659d2e74b55ab4e1d6b61ae67"
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/audiopocketshelf-529a49a4a850.mkp",
+     "sha256": "529a49a4a8501220ebbe403294eec9ad855662b0816f29f019d0e4d2daf8712f"
     },
     {
-     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/audiopocketshelf-5cef55f3f1ce.mkp",
-     "sha256": "5cef55f3f1cef756aee05499a05fd31fa4571bf5876b783a007073bf97e69483"
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/audiopocketshelf-a62774449774.mkp",
+     "sha256": "a6277444977484f440dded13afe8b567d77581b25dab5f3b84cbac9458b2814d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/audiopocketshelf-a325f2e91f81.mkp",
+     "sha256": "a325f2e91f818026403c4bacadc8ae78ad382063697ad087fe382da25ca246a4"
     }
    ]
   },
@@ -233,6 +244,95 @@
     {
      "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/brogue-183bd6fbd899.mkp",
      "sha256": "183bd6fbd8996c9631ee4715181a888a5984a6e32116abbc99c90debc61e3f4a"
+    }
+   ]
+  },
+  {
+   "id": "cr3",
+   "version": "1.0.13",
+   "category": "reading",
+   "license": "GPL-2.0",
+   "author": "dderugin, CoolReader (Vadim Lopatin)",
+   "source": "https://github.com/dderugin/pocketbook-coolreader",
+   "name": {
+    "en": "CoolReader"
+   },
+   "summary": {
+    "sk": "Čítačka EPUB a FB2 so slovníkmi",
+    "cs": "Čtečka EPUB a FB2 se slovníky",
+    "en": "An EPUB and FB2 reader with dictionaries",
+    "de": "Lese-App für EPUB und FB2 mit Wörterbüchern",
+    "pl": "Czytnik EPUB i FB2 ze słownikami",
+    "fr": "Un lecteur EPUB et FB2 avec dictionnaires",
+    "es": "Un lector de EPUB y FB2 con diccionarios",
+    "it": "Un lettore di EPUB e FB2 con dizionari"
+   },
+   "description": {
+    "sk": "Písmo, okraje a ovládanie si nastavíte podľa seba, má záložky, hľadanie v knihe a slovníky bez internetu. Na farebných čítačkách zobrazuje sivo. Vyžaduje firmvér 6.10. Ak v ňom otvárate knihy predvolene, pred odstránením vráťte v nastaveniach čítačky pôvodnú aplikáciu. Inštalácia chce market 0.6.6.",
+    "cs": "Písmo, okraje a ovládání si nastavíte podle sebe, má záložky, hledání v knize a slovníky bez internetu. Na barevných čtečkách zobrazuje šedě. Vyžaduje firmware 6.10. Pokud v něm otevíráte knihy ve výchozím stavu, před odstraněním vraťte v nastavení čtečky původní aplikaci. Instalace chce market 0.6.6.",
+    "en": "Set the type, margins and controls as you like; with bookmarks, search in books and offline dictionaries. Color readers show gray. Needs firmware 6.10. If books open in it by default, choose the original app again in the settings of the reader before you remove it. Installing needs market 0.6.6.",
+    "de": "Schrift, Ränder und Bedienung stellen Sie nach Wunsch ein, mit Lesezeichen, Suche im Buch und Offline-Wörterbüchern. Farb-Reader zeigen Graustufen. Braucht Firmware 6.10. Öffnet die App Ihre Bücher standardmäßig, wählen Sie vor dem Entfernen in den Einstellungen des Readers wieder die ursprüngliche App. Zur Installation ist Market 0.6.6 nötig.",
+    "pl": "Czcionkę, marginesy i sterowanie ustawisz po swojemu; ma zakładki, wyszukiwanie w książce i słowniki offline. Na kolorowych czytnikach pokazuje szarości. Wymaga oprogramowania 6.10. Jeśli domyślnie otwiera książki, przed usunięciem przywróć w ustawieniach czytnika pierwotną aplikację. Instalacja wymaga marketu 0.6.6.",
+    "fr": "Police, marges et commandes à votre goût, avec signets, recherche dans le livre et dictionnaires hors ligne. Les liseuses couleur affichent en gris. Micrologiciel 6.10 requis. Si vos livres s’y ouvrent par défaut, rétablissez l’application d’origine dans les réglages de la liseuse avant de la supprimer. L’installation demande le market 0.6.6.",
+    "es": "Ajuste la letra, los márgenes y los controles a su gusto; con marcadores, búsqueda en el libro y diccionarios sin conexión. Los lectores en color muestran grises. Necesita el firmware 6.10. Si abre sus libros por defecto, vuelva a elegir la aplicación original en los ajustes del lector antes de quitarla. Para instalarla hace falta el market 0.6.6.",
+    "it": "Carattere, margini e comandi si regolano a piacere; con segnalibri, ricerca nel libro e dizionari offline. I lettori a colori mostrano i grigi. Richiede il firmware 6.10. Se apre i libri come predefinita, prima di rimuoverla scelga di nuovo l’app originale nelle impostazioni del lettore. Per installarla serve il market 0.6.6."
+   },
+   "main": "system/share/cr3/bin/cr3-pb-executable.app",
+   "tested": [],
+   "languages": [
+    "bg",
+    "ca",
+    "cs",
+    "de",
+    "en",
+    "es",
+    "et",
+    "fr",
+    "he",
+    "hu",
+    "it",
+    "lt",
+    "nl",
+    "pl",
+    "pt",
+    "ro",
+    "ru",
+    "tr",
+    "uk",
+    "zh"
+   ],
+   "menu": [
+    {
+     "id": "U_cr3",
+     "path": "applications/CoolReader.app",
+     "title": {
+      "en": "CoolReader"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "min_firmware": "6.10",
+     "url": "https://github.com/dderugin/pocketbook-coolreader/releases/download/v1.0.13/coolreader-pocketbook-armv7-softfp.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 7278699,
+     "sha256": "76d687fc5395a36a12e9824504ba86add81a10f256f3eb33558c045d633f7701"
+    }
+   ],
+   "data": [
+    "system/config/cr3"
+   ],
+   "icon": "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",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/cr3-28ee7085138b.mkp",
+     "sha256": "28ee7085138b3a4f09cf6f3016b5f080174dbf4ff49324b03e54572f7d6d3ef6"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/cr3-096d6e359085.mkp",
+     "sha256": "096d6e3590856e1a3702da15a6505b1a1ddf5adfadca94a904e381238dec3271"
     }
    ]
   },
@@ -1466,6 +1566,80 @@
    "icon": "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"
   },
   {
+   "id": "miniflux-reader",
+   "version": "1.00",
+   "category": "reading",
+   "menu_group": "services",
+   "license": "GPL-3.0",
+   "author": "JuanJakobo",
+   "source": "https://github.com/JuanJakobo/Pocketbook-Miniflux-Reader",
+   "name": {
+    "en": "Miniflux Reader"
+   },
+   "summary": {
+    "sk": "Články z vášho servera Miniflux",
+    "cs": "Články z vašeho serveru Miniflux",
+    "en": "Articles from your Miniflux server",
+    "de": "Artikel von Ihrem Miniflux-Server",
+    "pl": "Artykuły z Twojego serwera Miniflux",
+    "fr": "Les articles de votre serveur Miniflux",
+    "es": "Artículos de su servidor Miniflux",
+    "it": "Articoli dal suo server Miniflux"
+   },
+   "description": {
+    "sk": "Stiahne články na čítanie bez internetu, ukáže neprečítané aj označené a komentáre z Hacker News. Potrebuje vlastný účet Miniflux: adresu (url) a kľúč API (token) napíšte cez počítač do súboru system/config/miniflux/miniflux.cfg. V Minifluxe zapnite pri zdrojoch „Fetch original content“. Po anglicky.",
+    "cs": "Stáhne články ke čtení bez internetu, ukáže nepřečtené i označené a komentáře z Hacker News. Potřebuje vlastní účet Miniflux: adresu (url) a klíč API (token) napište přes počítač do souboru system/config/miniflux/miniflux.cfg. V Minifluxu zapněte u zdrojů „Fetch original content“. Anglicky.",
+    "en": "Downloads articles for reading offline, shows unread and starred ones and the comments of Hacker News. Needs your own Miniflux account: write its address (url) and API key (token) on a computer into the file system/config/miniflux/miniflux.cfg. Turn on \"Fetch original content\" for the feeds in Miniflux. In English.",
+    "de": "Lädt Artikel zum Lesen ohne Internet, zeigt ungelesene und markierte sowie Kommentare von Hacker News. Braucht ein eigenes Miniflux-Konto: Adresse (url) und API-Schlüssel (token) am Computer in die Datei system/config/miniflux/miniflux.cfg schreiben. In Miniflux bei den Feeds „Fetch original content“ einschalten. Auf Englisch.",
+    "pl": "Pobiera artykuły do czytania offline, pokazuje nieprzeczytane i oznaczone oraz komentarze z Hacker News. Wymaga własnego konta Miniflux: adres (url) i klucz API (token) wpisz na komputerze do pliku system/config/miniflux/miniflux.cfg. W Miniflux włącz przy kanałach „Fetch original content”. Po angielsku.",
+    "fr": "Télécharge les articles pour les lire hors ligne, affiche les non lus, les favoris et les commentaires de Hacker News. Il faut un compte Miniflux : écrivez l’adresse (url) et la clé API (token) sur un ordinateur dans system/config/miniflux/miniflux.cfg. Dans Miniflux, activez « Fetch original content » pour les flux. En anglais.",
+    "es": "Descarga artículos para leer sin conexión, muestra los no leídos, los destacados y los comentarios de Hacker News. Necesita su cuenta de Miniflux: escriba la dirección (url) y la clave API (token) en un ordenador en system/config/miniflux/miniflux.cfg. En Miniflux active «Fetch original content» en las fuentes. En inglés.",
+    "it": "Scarica gli articoli per leggerli offline, mostra i non letti, i preferiti e i commenti di Hacker News. Serve un account Miniflux: scriva l’indirizzo (url) e la chiave API (token) da un computer nel file system/config/miniflux/miniflux.cfg. In Miniflux attivi «Fetch original content» per i feed. In inglese."
+   },
+   "main": "applications/Miniflux-Reader.app",
+   "data": [
+    "system/config/miniflux"
+   ],
+   "tested": [],
+   "languages": [
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_Miniflux-Reader",
+     "path": "applications/Miniflux-Reader.app",
+     "title": {
+      "en": "Miniflux Reader"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/JuanJakobo/Pocketbook-Miniflux-Reader/releases/download/1.00/Miniflux-Reader.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "size": 216859,
+     "sha256": "0a28376b53fd126dd3412cbd430e0886fa48b49beb5ac5a32fa197b081f7e237"
+    }
+   ],
+   "icon": "eNrtmbFOwzAURV+7IDYqZqiY2FAFY0c6wDeUBX6CheC1n0AZkx0G+hUs/EArsVeMtAuNcUybuCSOEvm5KuLeJUp8lSPFfrkvsZQQBEF/T3E0YFIU2xghsSm0MQQfQ5QwurcM6pYzBMe8CjDAAAMMMP4vI47soZyNmS1A6q/MUOEe2IxBGthhUYhXZqiT5qjYN2qmRmcGtSZFtkkrawriKIvx+s9KNyknn3nX/LS08ajNoH7edU2cjGN1r+Fv05D0ABdD3BDtvK573naJrgQjY35GdDA1LR9HySRxMuT7PtH5V+ZYXKjFNpasDF0KRineETWeJTMjKenG0+raiyLeS3bG4pJob/xzKX1yzIzlLK+K73AqPTD0au0vi2+5ktkZuupUKT6ow6P0xJC6FHXxSW+MWYeo3SbqzHJjbhllnui3ufGmF3z5IdZSyUgsL4ykFIMio3NGCWnpIDzMed0mCQwwwABjCxl8GWU3uuVHWPIDNWT6Vqv6zemSUfgHAAYYYICxCUaPY3ewV87wvne3iT1IM9TcZI9QCIKgbdY3PFLPWw==",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/miniflux-reader-74465e0df3ce.mkp",
+     "sha256": "74465e0df3cec8f478bdd84810419e26c190e9cb85f21b842edad8ee61cb4aba"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/miniflux-reader-ebf55626f046.mkp",
+     "sha256": "ebf55626f0463d81bd1d716fb20a9af24099d01a01101c922e8b0bde7a44ea77"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/miniflux-reader-7d649a620d59.mkp",
+     "sha256": "7d649a620d59c85b65dfd52a0a14868aac7d24de96a69fe7aad21674897a2ba1"
+    }
+   ]
+  },
+  {
    "id": "mmiv",
    "version": "1.0.0",
    "category": "games",
@@ -1559,7 +1733,10 @@
     "it": "Sfoglia cataloghi OPDS come Calibre-Web, COPS o Project Gutenberg, con copertine e descrizioni, e scarica i libri. Un libro scaricato può non comparire subito nella biblioteca. In inglese."
    },
    "main": "applications/opds-client.app",
-   "tested": [],
+   "tested": [
+    "700",
+    "743K3"
+   ],
    "languages": [
     "en"
    ],
@@ -1586,6 +1763,65 @@
     "applications/OPDSClient"
    ],
    "icon": "eNrtmFtIFFEYx7/1gqukUSB4oYcgX1QQzCQKZRMJLfUhDVPUKGHxUgYSSUmtUuSg1oMipE+2IlReekl9sMALgig+KIIWFeq6EARaKq3u6p7OmRl1150Zx/GMEM3/ac583/l+u3Muc+aPkCZNmjRp+g+0srSstOvy0opE1Gkuz0+JCfMFVj4h0YYbZS2ja/JKr402l2UbokN8uN6+YTEp+eVm5940MwjJKyLr5ZRTsv63hqwIL8HO5r2ppt1Y4Ikgt9yQ4k+bwvU3Bx9EuqUGnQjcbZgEGJk94xYb19qwTva3MzlR/J+H8CfznoS5x+F82Ccqh2nvn7RucAHbwnhPpjDD5FlmfaIlO5grkzftHprO435AQPqriXXPnibZDKKt4Xuh7NgUWHZvWgrYMQgt6bUJ9zoYA8velcz+ZIYfFwcTQNrJ3Q7RLgdmYI1lkKrxs+R6Np5cZ4xJ5SthIDQQS+ZcJ0KdZO7EDkhnK2MgR40fgK6qSgegZzaRKgyEJs9wczVict9UxQy0nEIQqb+QigxkT8UIO1KVcag8jaExNIbG0Bga4wgZlg+NDNPYs6gaY6Y6lj/w6mKrZ9VgWIzebp8R179TZ9TqSWV9UklFRXESe+1fT5dhy2OPo138h9ZaZxppF9goMmwJuOL5EdfAMDkEJ9roMQpxPeOeY5ajDN/Mp8aoxdVeeMbI7XpKjEV/gFKhYDGeBPN0GDfxWAh+3djxmNymwijF62JEODoE4P2ZBsOAJ61YGE/hpzQYIQDdYuEOgDgaDLyiRT2OVT3orFQYSeJx/CB7qTCKxONGgCYqjEfi8YcAz/8ZxlE8q6MYc/2qqE/oR2fuhgJ0ioXfApyjsQYvAaSLha9Q2kvu4D1xWMS3obUnmm4BxAt6DfY4gEJZe7ukv8u+owJ2XhPuKsJb2YIkI9Ld380uaxbwd9m+9TilVvhdu+3vRgozZPm7EmeGu3s6ezDMMv1d/uyTSIy/IdcCg3HkTOrq73p4yM62ulY5/u72Ga6A3E7r4BfjyrurXGIlaRF/t7WuzYlkydPf3RnL++xpV28wVlQYDX6sbRovPEwy5O7v8gze33U7U89tXsNPqwUpk4u/yzIcNay/ezHnrI7/Noh79gXn/cE7ovcbpFTb/i5huPi71r4mhmnqs/JZv/HA+/YqhvD+Lp5QCRL+7k+8LgKGlENYf5eTuL+7eBrg+IRyiCx/9yueIMEzh4Bw/m6KpL87dRLg1NwhIPYcgNx9/N3RY/if/jgExNm2//r9iMctZhmpq/d4D7qwpjLkNV6blzdUhjTgqZG7pTKkUmhzp62SI2DImYCaNGlCfwE7MPTm"
+  },
+  {
+   "id": "pb-mahjong",
+   "version": "0.4.1",
+   "category": "games",
+   "license": "GPL-3.0, CC BY-SA 4.0",
+   "author": "Oliver Haag, andy128k, Bìhǎi Fēng",
+   "source": "https://github.com/OliverHaag/pb-mahjong",
+   "name": {
+    "en": "Mahjong Solitaire"
+   },
+   "summary": {
+    "sk": "Skladanie dvojíc kameňov",
+    "cs": "Skládání dvojic kamenů",
+    "en": "Match pairs of tiles",
+    "de": "Steinpaare finden",
+    "pl": "Łączenie par kamieni",
+    "fr": "Associez les paires de tuiles",
+    "es": "Empareje las fichas",
+    "it": "Abbina le coppie di tessere"
+   },
+   "description": {
+    "sk": "Odoberajte dvojice rovnakých voľných kameňov, kým nie je stôl prázdny. Tri rozloženia, nápoveda, krok späť a uloženie rozohranej hry. Hrá sa na šírku, čítačku otočte; ponuku otvára tlačidlo Menu. Po anglicky, nemecky a rusky.",
+    "cs": "Odebírejte dvojice stejných volných kamenů, dokud není stůl prázdný. Tři rozložení, nápověda, krok zpět a uložení rozehrané hry. Hraje se na šířku, čtečku otočte; nabídku otevírá tlačítko Menu. Anglicky, německy a rusky.",
+    "en": "Remove pairs of equal free tiles until the table is empty. Three layouts, hints, undo and a saved game. It is played with the reader turned sideways; the Menu key opens the menu. In English, German and Russian.",
+    "de": "Entfernen Sie Paare gleicher freier Steine, bis der Tisch leer ist. Drei Aufstellungen, Hinweise, Zurücknehmen und ein gespeichertes Spiel. Gespielt wird im Querformat; die Menütaste öffnet das Menü. Auf Englisch, Deutsch und Russisch.",
+    "pl": "Zdejmuj pary jednakowych wolnych kamieni, aż stół będzie pusty. Trzy układy, podpowiedzi, cofanie i zapis gry. Gra się w poziomie, czytnik trzeba obrócić; menu otwiera przycisk Menu. Po angielsku, niemiecku i rosyjsku.",
+    "fr": "Retirez les paires de tuiles libres identiques jusqu’à vider la table. Trois dispositions, indices, annulation et partie enregistrée. Se joue avec la liseuse à l’horizontale ; la touche Menu ouvre le menu. En anglais, allemand et russe.",
+    "es": "Retire parejas de fichas libres iguales hasta vaciar la mesa. Tres disposiciones, pistas, deshacer y partida guardada. Se juega con el lector en horizontal; la tecla Menú abre el menú. En inglés, alemán y ruso.",
+    "it": "Tolga le coppie di tessere libere uguali finché il tavolo è vuoto. Tre disposizioni, suggerimenti, annullamento e partita salvata. Si gioca con il lettore in orizzontale; il tasto Menu apre il menu. In inglese, tedesco e russo."
+   },
+   "main": "applications/pb-mahjong.app",
+   "tested": [],
+   "languages": [
+    "de",
+    "en",
+    "ru"
+   ],
+   "menu": [
+    {
+     "id": "U_pb-mahjong",
+     "path": "applications/pb-mahjong.app",
+     "title": {
+      "en": "Mahjong Solitaire"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/packages/pb-mahjong-0.4.1.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "from": "pb-mahjong.app",
+     "size": 135705,
+     "sha256": "fc695dc5f4587beda66bcabafa58966c8e114000c23b8184de026d386db1747a"
+    }
+   ],
+   "icon": "eNrtmc9PE0EUx7/SxUQ5KEaMiXCQ4I+zAiIWD1JLUQIeMCgBEzkYEPzBwXiTk0KiNIUafukJTooSCf4DCBdQEI0Kiid+CEgCJhYiClvftsy2KxR3d3YPJPsu7b6ZeZ+dH+/Nm1m/3xJLLLFkM4rYVqNZWle0MVqhQ0q0QapgPiTA2HHrtgbJ0QoJ9uOyliZiqcYWxNil9b1WSrS1IMadUpN7Qowq0WSIxGCdX+isVesi1cnUIrm6xt25oJIRhFzYqWcZ76wV1TGCEJ1SJKpj+MWLVPtw5W2NUnmImrlVMnw0UOXL2uPdMs1+7II6RidwaFlPUF0+CLxUx3gAVOqL3DeBWnUM9qtd/t/SYliMtbI09LS+oKD+ydCSSYwZT+Y2Fpe2O+pmjGd8KIpWhr/ooo/GMubKogKGk/JSgdTcpMCDrXzeQEb3PsnmycffWOHkowxJE//KMEaDQPbOvlGaeZ1NSqHRIMZdMrbnxVozHXFUcM8QRgNZSptcz8wkTQ6aDWB024DTvvXN+Bw0XD3cjDma7jRfJDM+6kn8PC+jDIibjDwcU3uBCk7GR/KLFxtN63Pyk098jCJatOF1pvKB/OlwjQso5mLMUAB5Harxxhlw96isgZBuYAuEaR6Gh7w7VKFZYMHKVhPS2gEvDyMTeCyXu6VIeDrb5ZBQHlndBDg5GL8omH+TB4ocJWNU+jdKry4MMv04ELOknzFEkVYudhLi1yqbIC65IBF4r5/xBMiVV1QUor+yh88CouTVRYfCdv2MOiCdHTMKKaSE6p4CClnJcaBePyNfufWdUXhFuJw3jJFtBoPG6ig7XuQCDsVY5bGSI1xj9VQ558IoexgRYJsxZs7fha9dGh47W7vp4ZOzn2vtSj4oB/YBcm/7l8DKPUE++Jbpx/h80E/73CO53CMlCZkuV6YUS+pkdSOQxROvaNIzwmJi9HoxkTr1kIfxnaz2h2oMuoKx/cxQSNdHgXKWa48qVngFbSjkMucVqW4WcIlzr6Vg27HRXvuMBm6EM2e4SjnDRGTG+G7gOm9eMh8PHIuY+/xMARJ+cOdwr2ilOiLkcD9pnxR6DchFaS9F6sR6ZsapF2gxJKeuJktxz9eaeUZzgRqDzgaBfMTVrzTT55TcvsWwM05PvOR69qZxVjjWaJc0Cb0GntXmK2yBGJKYQ1OQkpMYDCjXjDyrkQwX/3vmvDRs/Nl51uvczgAxWd5Zk+4Afr9r9xYUeNvf/7buS3BuxWRG6+r1vJkM9g3ATAa7njeVsQq5b+LdK4M49N4h/znw3ztkGbIVKP2jA3EFiF1UUZF9NTh4Q+unwhsHFMdENRBdUiz6VUMKY/UQYj2i2nEV29rExS631u8f7q5FvyWWWGLJJpa/hhso9Q=="
   },
   {
    "id": "pbnotes",
@@ -2275,6 +2511,73 @@
     }
    ],
    "icon": "eNrtmc1LG0EYxh+LkFKkGix4qIgHRVFI+nG1CMWrFyvUg/4DJi0IhZ5K6s1C47k9WEpSAqWHWqhQYkoOOVcSUcGDH9B6ktoS+gFJmumbmGBStjuzs/sWSua5hOyG/YWdeZ953hkhjIyMWkjleLzMzYgBMW5GBIgYhmG0KqOYjEbXi6yMbBCkgQwjI+tDVb4cG6NwBegKh7uBq0UuRpIQ+0IcdAIpLsZj4E7lMwxEuRkhRsY6cOlAiD16V+/ZxnwQ6AzNE+Ia25iLe6dTF+c32ebu9oVTRGCDrQZ/UpGPrC0vpxi9ZJ5eUo7XE9+2AU95ffcTWcgUr7f/ugn0fuZlPATOpXnXqEw7sMi7Dn7pB26UeBkzgP+Qdz1/QsX9mjczVDwk5D6X2OWNioeM/nDNsM0bKh4iZ9jmDSUPkTJs84aah0gZdnmjNA70nbhn2OWNRaA9I7xjWOQNVQ+RMhryxsvmOyd9wHjJC0ZhoJ434E803bkFdH/0pjeYxJmmj3U8RMp4UXt84DkFKPS80fAQGWOTHnU7Vc0b3+9SwWEuX/WWtYC6h0gY+WFgKF//9u4yQfpXgrWwlhNeMMpTQMdOw3I02zA4D7zpB5eAtldNVxJ+SHsZR4w0FdnCH9cS8l7GCeOoBxgrOO9lHDAKYzRXjzR6GQeMBXK8tE4vo85YpWp4pNXLKDN2LwKTVtt/GZ+sl1FlfBulJfyr5U+3rkt6GQVGNYbM0R/98LeckrLvZeSMbM0q8Ixt36ceQzDNtrd0FkOCRS5GUt8qlBkurMIxI8TIcGEV6mOubxXqc1ffKhzUoLZVOPISTavg7c8NwzAM439hTCx5J8uD2Qi8ldXBbOwfMMrx+16K/xDbyMiotfQbufNOkA=="
+  },
+  {
+   "id": "simple-news-feed",
+   "version": "0.2-beta2",
+   "category": "reading",
+   "license": "GPL-3.0",
+   "author": "GuillaumeTz",
+   "source": "https://github.com/GuillaumeTz/PBSimpleNewsFeed",
+   "name": {
+    "en": "Simple News Feed"
+   },
+   "summary": {
+    "sk": "Čítačka RSS a Atom bez účtu",
+    "cs": "Čtečka RSS a Atom bez účtu",
+    "en": "An RSS and Atom reader without an account",
+    "de": "RSS- und Atom-Reader ohne Konto",
+    "pl": "Czytnik RSS i Atom bez konta",
+    "fr": "Un lecteur RSS et Atom sans compte",
+    "es": "Un lector de RSS y Atom sin cuenta",
+    "it": "Un lettore RSS e Atom senza account"
+   },
+   "description": {
+    "sk": "Číta správy podľa priečinkov alebo od najnovších a tlačidlom DLRM stiahne celé články na čítanie bez internetu. Zdroje berie zo súboru subscriptions.opml, ktorý cez počítač uložíte do priečinka „Dropbox PocketBook“ v čítačke; vie ho vyviezť väčšina čítačiek RSS. Skúšobná verzia, po anglicky.",
+    "cs": "Čte zprávy podle složek nebo od nejnovějších a tlačítkem DLRM stáhne celé články ke čtení bez internetu. Zdroje bere ze souboru subscriptions.opml, který přes počítač uložíte do složky „Dropbox PocketBook“ ve čtečce; umí ho vyvézt většina čteček RSS. Zkušební verze, anglicky.",
+    "en": "Shows news by folders or newest first, and DLRM downloads whole articles for reading offline. The feeds come from the file subscriptions.opml, which you put on a computer into the folder \"Dropbox PocketBook\" of the reader; most RSS readers can export it. A beta version, in English.",
+    "de": "Zeigt Nachrichten nach Ordnern oder die neuesten zuerst; DLRM lädt ganze Artikel zum Lesen ohne Internet. Die Feeds stehen in der Datei subscriptions.opml, die Sie am Computer in den Ordner „Dropbox PocketBook“ des Readers legen; die meisten RSS-Reader können sie exportieren. Eine Beta-Version, auf Englisch.",
+    "pl": "Pokazuje wiadomości według folderów lub od najnowszych, a DLRM pobiera całe artykuły do czytania offline. Kanały bierze z pliku subscriptions.opml, który na komputerze zapiszesz w folderze „Dropbox PocketBook” czytnika; eksportuje go większość czytników RSS. Wersja beta, po angielsku.",
+    "fr": "Affiche les nouvelles par dossier ou les plus récentes d’abord ; DLRM télécharge les articles entiers pour les lire hors ligne. Les flux viennent du fichier subscriptions.opml, à placer depuis un ordinateur dans le dossier « Dropbox PocketBook » de la liseuse ; la plupart des lecteurs RSS l’exportent. Version bêta, en anglais.",
+    "es": "Muestra las noticias por carpetas o las más recientes primero; DLRM descarga los artículos enteros para leer sin conexión. Las fuentes vienen del archivo subscriptions.opml, que se copia desde un ordenador a la carpeta «Dropbox PocketBook» del lector; casi todos los lectores RSS lo exportan. Versión beta, en inglés.",
+    "it": "Mostra le notizie per cartelle o dalle più recenti; DLRM scarica gli articoli interi per leggerli offline. I feed vengono dal file subscriptions.opml, da copiare con un computer nella cartella «Dropbox PocketBook» del lettore; quasi tutti i lettori RSS lo esportano. Versione beta, in inglese."
+   },
+   "main": "applications/PBSimpleNewsFeed.app",
+   "tested": [],
+   "languages": [
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_PBSimpleNewsFeed",
+     "path": "applications/PBSimpleNewsFeed.app",
+     "title": {
+      "en": "Simple News Feed"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/packages/PBSimpleNewsFeed-0.2-beta2.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "from": "PBSimpleNewsFeed.app",
+     "size": 285535,
+     "sha256": "74dbef26e2374c31c427ed5859592ce52de511109b7a44be550b31f432d27dcb"
+    }
+   ],
+   "icon": "eNrtWWlIVFEU/qbNbHFpz2yDIqi0xRYI2oPKabQoyz8F0UKUlJOFpUFRYaI1ZUVUkOakjmmaSog/yjaCNmihzSi1oAVMZyoqUpvpvJlsSu59b8Z5tx/xzr9558x83O+e5TtvHA7NNNNMM83+b7OfSU09cMJy8d57cRhmtJj/SMM2y+NmoRguC5i760qT6lwlJm5du3RmeLAbJ3BxZoMY1mwPziYZBvyC6aQ3fxV2P7W564a4YII2PBCYa0/SJ+ucMLMu2AXC1Owb7kQZmf9DZOFcju0ooYSXCq3P1wkBEsrM+0JRGpK7E0j7dVahKHXxEmMhxWI72tNIibBlDWJRykIJZOBlsSDW1QTSbrddLEpFP0LRC+br3WwCGfFCLEjzznZAz2uCR2ZhFxpkZYJBbvWleswWDFJNjbJ9lmCQ9+GUw3mCQerGAR1LRYOMAjrf8FpfHckqqKz2eBS9HQb09q5OWrRP5/CYtDseiauXfagYbW3WV0HRJzxoFzf9gSi7V1wlxq2Mmda/BcZvSWmj0ncKSFHsbcNdfryduSLUBRN66ItC8FYqk6ttTJqqw5OcKL1TPsnGNc0CBrV9/j5NctLWX77Q3vYCYn2ogO/ZTmk1/ZFcUAlF+DTjm05LsrfTQbncWQUMsPlUzZ8TJDUSLZPIVqJ0vY8946F0+4Nvy0wTyi1fRXeTNPe6lvMD5pOC9Ln9lfagHpvDV/dEp+9TsYo2Ed1RrnsTMNZ3OfRuLIFw514daeFCFcTbFKKrgufdDoxWQddZw4BudzjOejpIuQpz781QkrofOM7NwGw1hutzyq6FHEZedQBUWUzLaFoc4vhigThVZAIx4veM7aoEglXZ479TW5nDmaIkIHJUOchDot3CdqUABodabIWwJ+NLHfzUWUg/0TxJZbsmAqfVOUgm0IctJNKAGHUwGqkSM5ieR5RZHr7vqs41mfJq+P5jJInYumsQcN0THXdunEtZjS/itbhvIbxhsQbY40Hfm+dWo5E8HZDE453E7DxliNH0212iNxujaN9DGAekimQ3M0mrgQAlLW6nU+i2OL9uNVJr0ju4SXqS6SCB8kRpWyWI3N8HJ5Dz7LgMar9Mhx7IV8CgcZrg/hQPRLDjntHqwORkG5CskLR0F3/w3EC7BSeFqdbvsp7nktiTx8ijfaXVyTntbzmQznp+lxJFHiMd2NKq/e1nR57iZG89TXx5jP1/XYfDYQRMnLcMwBimIxCoU+LK4FmWWAF/5vZL9SX/VrOG7vwPeV7vD90rTijts0zXDOCSPFnUqozuTxuBCbzIqZzfWgIUyGMUUQ2aWz5kUw2W8CIXcVantcBxhV4SSSDxTrrqN+paZfJftgLI5mjrDIVCt4VJf+IsMBr1VH8Y85EbuAE4ytmk05Qar03v7u0GPoQkoVNYz3d4NEGKI1wIESUKrz3M3jxvbbUWk8lSq/Ta44zdm+eaaaaZZpr9M/sJK4JELA==",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/simple-news-feed-960d943004d3.mkp",
+     "sha256": "960d943004d353d55561a3be57531c0119b4658fd38892edca53bcb44f1b6320"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/simple-news-feed-3713b30f7bb8.mkp",
+     "sha256": "3713b30f7bb82b36e092c37dd8294fc78ddb0bb34ab877d805ef52619612a8ce"
+    }
+   ]
   },
   {
    "id": "songbook",

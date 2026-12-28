@@ -69,6 +69,9 @@ signed by a person only this once: a robot finds its new releases, checks them a
 | <img src="catalog/icons/pocketdeck.png" width="32" alt=""> | [Pocketdeck](https://github.com/AndreasUfert/pocketdeck) | Saved articles from a Readeck server | Reading and articles |
 | <img src="catalog/icons/reading-stats.png" width="32" alt=""> | [Reading Stats](https://github.com/Aluriak/pb-stats) | Finished books, pace and a yearly goal | Reading and articles |
 | <img src="catalog/icons/storyback.png" width="32" alt=""> | [StoryBack](https://github.com/sualci/storyback) | A recap of what you have read so far | Reading and articles |
+| <img src="catalog/icons/cr3.png" width="32" alt=""> | [CoolReader](https://github.com/dderugin/pocketbook-coolreader) | An EPUB and FB2 reader with dictionaries | Reading and articles |
+| <img src="catalog/icons/miniflux-reader.png" width="32" alt=""> | [Miniflux Reader](https://github.com/JuanJakobo/Pocketbook-Miniflux-Reader) | Articles from your Miniflux server | Reading and articles |
+| <img src="catalog/icons/simple-news-feed.png" width="32" alt=""> | [Simple News Feed](https://github.com/GuillaumeTz/PBSimpleNewsFeed) | An RSS and Atom reader without an account | Reading and articles |
 | <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audiobooks from your own server | Audiobooks |
 | <img src="catalog/icons/audiopocketshelf.png" width="32" alt=""> | [AudioPocketShelf](https://github.com/misko903/abs-pocketbook) | Audiobooks from your own server, also offline and with the keys | Audiobooks |
 | <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 everyday apps](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Notes, tasks, calendar, recipes, games and more | Tools |
@@ -87,6 +90,7 @@ signed by a person only this once: a robot finds its new releases, checks them a
 | <img src="catalog/icons/dama.png" width="32" alt=""> | [Checkers](https://github.com/misko903/checkers-pocketbook) | The classic board game with four sets of rules | Games |
 | <img src="catalog/icons/pocketpuzzles.png" width="32" alt=""> | [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | A collection of logic puzzles | Games |
 | <img src="catalog/icons/mmiv.png" width="32" alt=""> | [World of Xeen](https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen) | Might and Magic IV and V, needs your copy of the game | Games |
+| <img src="catalog/icons/pb-mahjong.png" width="32" alt=""> | [Mahjong Solitaire](https://github.com/OliverHaag/pb-mahjong) | Match pairs of tiles | Games |
 
 ## Games on the web
 
@@ -185,6 +189,9 @@ len raz: jej nové vydania robot sám nájde, skontroluje a do pol hodiny ponúk
 | <img src="catalog/icons/pocketdeck.png" width="32" alt=""> | [Pocketdeck](https://github.com/AndreasUfert/pocketdeck) | Uložené články zo servera Readeck | Čítanie a články |
 | <img src="catalog/icons/storyback.png" width="32" alt=""> | [StoryBack](https://github.com/sualci/storyback) | Zhrnie, čo ste v knihe už prečítali | Čítanie a články |
 | <img src="catalog/icons/reading-stats.png" width="32" alt=""> | [Štatistiky čítania](https://github.com/Aluriak/pb-stats) | Prečítané knihy, tempo a ročný cieľ | Čítanie a články |
+| <img src="catalog/icons/cr3.png" width="32" alt=""> | [CoolReader](https://github.com/dderugin/pocketbook-coolreader) | Čítačka EPUB a FB2 so slovníkmi | Čítanie a články |
+| <img src="catalog/icons/miniflux-reader.png" width="32" alt=""> | [Miniflux Reader](https://github.com/JuanJakobo/Pocketbook-Miniflux-Reader) | Články z vášho servera Miniflux | Čítanie a články |
+| <img src="catalog/icons/simple-news-feed.png" width="32" alt=""> | [Simple News Feed](https://github.com/GuillaumeTz/PBSimpleNewsFeed) | Čítačka RSS a Atom bez účtu | Čítanie a články |
 | <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audioknihy z vlastného servera | Audioknihy |
 | <img src="catalog/icons/audiopocketshelf.png" width="32" alt=""> | [AudioPocketShelf](https://github.com/misko903/abs-pocketbook) | Audioknihy z vlastného servera, aj bez Wi-Fi a s tlačidlami | Audioknihy |
 | <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 appiek na každý deň](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Poznámky, úlohy, kalendár, recepty, hry a ďalšie | Nástroje |
@@ -203,6 +210,7 @@ len raz: jej nové vydania robot sám nájde, skontroluje a do pol hodiny ponúk
 | <img src="catalog/icons/dama.png" width="32" alt=""> | [Dáma](https://github.com/misko903/checkers-pocketbook) | Klasická dáma so štyrmi druhmi pravidiel | Hry |
 | <img src="catalog/icons/pocketpuzzles.png" width="32" alt=""> | [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | Zbierka logických hier | Hry |
 | <img src="catalog/icons/mmiv.png" width="32" alt=""> | [World of Xeen](https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen) | Might and Magic IV a V, treba vlastnú kópiu hry | Hry |
+| <img src="catalog/icons/pb-mahjong.png" width="32" alt=""> | [Mahjong Solitaire](https://github.com/OliverHaag/pb-mahjong) | Skladanie dvojíc kameňov | Hry |
 
 ## Hry na webe
 
