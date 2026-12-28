@@ -85,6 +85,7 @@ bool offered(State state, const Compatibility& c);
 std::string rowText(const App& app, State state, const Compatibility& c, const std::string& lang);
 // The same in the list of news: "Updated Dec 27 · Library loans".
 std::string newsText(const App& app, const std::string& lang);
+std::string dayText(const std::string& day);  // "2026-12-26" as "26. 12. 2026"; "" when it is not a day
 std::string numberText(long long n);  // "12 345", with spaces that do not break
 // Text for the user instead of an error of the core, the network or the server.
 std::string errorText(const std::string& err, const Catalog& catalog, const std::string& lang);

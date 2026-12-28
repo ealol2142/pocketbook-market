@@ -135,6 +135,7 @@
 {"went_back", "%s ist wieder auf Version %s."},
 {"held_note", "Sie sind von Version %s zurückgegangen, daher wird sie nicht als Update angeboten. Die nächste wieder."},
 {"popular", "Am häufigsten geladen"},
+{"released", "Veröffentlicht: %s"},
 {"downloads", "Downloads: %s"},
 {"author_notes", "Neu in dieser Version, laut Autor:\n%s"},
 {"save", "Speichern"},

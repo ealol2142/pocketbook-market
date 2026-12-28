@@ -26,6 +26,10 @@ class Stats(unittest.TestCase):
         self.assertEqual(stats.describe(app(), found), {"downloads": 0, "version": "1.2", "notes": "• Faster start"})
         self.assertNotIn("notes", stats.describe(app(), [release("v1.2", "v1.2")]))
 
+    def test_day_of_the_release(self):
+        found = [{**release("v1.3"), "published_at": "2026-12-28T10:00:00Z"}, {**release("v1.2"), "published_at": "2026-12-26T12:02:00Z"}]
+        self.assertEqual(stats.describe(app(), found), {"downloads": 0, "version": "1.2", "released": "2026-12-26"})
+
     def test_plain(self):
         self.assertEqual(stats.plain("# Title 🎉\n\n![shot](https://a/b.png)\n* [Fix](https://a) of `file_name` &amp; <b>menu</b>\n"
                                      "- [x] done\n---\n<!-- hidden\ntext -->\n```sh\nmake\n```\n"

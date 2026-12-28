@@ -381,9 +381,12 @@ TEST(downloads_and_notes) {
     CHECK(!mk::addStats("<html>", c));
     CHECK(!mk::addStats(R"({"format":2,"apps":{}})", c));
     CHECK(mk::addStats(R"({"format":1,"apps":{"gone":{"downloads":1},"notes":{"downloads":12345,"version":")" + version +
-                       R"(","notes":"Faster"},"other":{"downloads":-5,"version":"0.0.1","notes":"Old"},"third":{"downloads":"x"}}})", c));
+                       R"(","notes":"Faster","released":"2026-12-26"},"other":{"downloads":-5,"version":"0.0.1","notes":"Old","released":"2026-01-01"},"third":{"downloads":"x"}}})", c));
     CHECK_EQ(c.find("notes")->downloads, 12345);
     CHECK_EQ(c.find("notes")->notes, "Faster");
+    CHECK_EQ(mk::dayText(c.find("notes")->released), "2026-12-26");
+    CHECK_EQ(c.find("other")->released, "");
+    for (const char* bad : {"", "2026-13-01", "yesterday!", "2026-12-26T", "2026-1-001"}) CHECK_EQ(mk::dayText(bad), "");
     CHECK_EQ(c.find("other")->downloads, 0);
     CHECK_EQ(c.find("other")->notes, "");  // of another version
     CHECK_EQ(c.find("third")->downloads, 0);

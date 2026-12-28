@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <cstring>
 #include <iterator>
 #include <memory>
@@ -228,6 +229,15 @@ std::string newsText(const App& app, const std::string& lang) {
     const bool update = app.updated > app.added;
     return Tf(update ? "updated_on" : "added_on", formatDate(update ? app.updated : app.added, T("day_format")).c_str()) + " · " +
            pick(app.summary, lang);
+}
+
+std::string dayText(const std::string& day) {
+    int y = 0, m = 0, d = 0, end = 0;
+    if (day.size() != 10 || std::sscanf(day.c_str(), "%4d-%2d-%2d%n", &y, &m, &d, &end) != 3 || end != 10 || y < 2000 || m < 1 || m > 12 ||
+        d < 1 || d > 31)
+        return "";
+    const std::string format = T("date_format");  // the day comes before the time
+    return formatDate((y * 10000LL + m * 100 + d) * 10000, format.substr(0, format.rfind(' ')).c_str());
 }
 
 std::string numberText(long long n) {

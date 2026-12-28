@@ -770,8 +770,11 @@ void Ui::drawDetail() {
     if (c.build) facts += " · " + sizeText(c.build->size);
     facts += " · " + app->license;
     text(subFont, DGRAY, facts, 0);
-    text(subFont, DGRAY, app->author, app->downloads ? 0 : margin_ / 2);
-    if (app->downloads) text(subFont, DGRAY, Tf("downloads", numberText(app->downloads).c_str()), margin_ / 2);
+    const std::string day = dayText(app->released);
+    std::string release = day.empty() ? "" : Tf("released", day.c_str());
+    if (app->downloads) release += (release.empty() ? "" : " · ") + Tf("downloads", numberText(app->downloads).c_str());
+    text(subFont, DGRAY, app->author, release.empty() ? margin_ / 2 : 0);
+    if (!release.empty()) text(subFont, DGRAY, release, margin_ / 2);
     left = margin_;
     w = width_ - 2 * margin_;
     y = std::max(y, headerH_ + margin_ + side + margin_ / 2);

@@ -4,7 +4,7 @@ Usage: python3 tools/make_site.py <folder with own.json, feedback.json and stats
 Everything comes from the signed catalogue and from those files; the frame is in tools/site.html. The page loads nothing
 from elsewhere and works without scripts, also in the browser of a reader; the script only searches and sorts.
 """
-import datetime, glob, html, json, os, shutil, string, sys
+import glob, html, json, os, shutil, string, sys
 
 import check_updates, own_updates, stats
 
@@ -30,13 +30,6 @@ def address(url):
 
 def paragraphs(text):
     return "".join(f"<p>{e(line)}</p>" for line in text.split("\n") if line.strip())
-
-
-def day(minute):
-    if not minute:
-        return ""
-    d = datetime.datetime.strptime(str(minute), "%Y%m%d%H%M")
-    return f"{d.day} {d:%B %Y}"
 
 
 def languages(codes):
@@ -77,7 +70,8 @@ def row(app, date, count, feedback):
     confirmed = models(app, feedback.get("works", {}))
     shots = sorted(glob.glob(os.path.join(root, "catalog", "shots", app["id"] + "-[0-9].png")))
     facts = [("Runs on", runs_on(app)), ("Confirmed on", confirmed or "nobody has confirmed it yet"),
-             ("Languages", languages(app.get("languages", []))), ("Version", app["version"] + (f", {day(date.get('updated'))}" if date else "")),
+             ("Languages", languages(app.get("languages", []))), ("Version", app["version"]),
+             ("Released", count.get("released", "") if count.get("version") == app["version"] else ""),
              ("Licence", app["license"]), ("Author", app["author"])]
     news = english(app["news"]) if app.get("news") else ""
     notes = count.get("notes", "") if count.get("version") == app["version"] else ""

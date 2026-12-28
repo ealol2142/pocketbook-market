@@ -135,6 +135,7 @@
 {"went_back", "%s ma znowu wersję %s."},
 {"held_note", "Wersja %s została cofnięta, dlatego nie ma jej wśród aktualizacji. Następna już się pojawi."},
 {"popular", "Najczęściej pobierane"},
+{"released", "Wydano: %s"},
 {"downloads", "Pobrania: %s"},
 {"author_notes", "Nowości w tej wersji według autora:\n%s"},
 {"save", "Zapisz"},

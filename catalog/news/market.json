@@ -1,11 +1,11 @@
 {
   "version": "0.6.5",
-  "sk": "Že appka funguje na vašej čítačke, potvrdíte priamo v markete, bez účtu a bez mobilu. Hodnotenia ukazujú aj potvrdené modely.",
-  "cs": "Že aplikace funguje na vaší čtečce, potvrdíte přímo v marketu, bez účtu a bez mobilu. Hodnocení ukazují i potvrzené modely.",
-  "en": "Confirm right in the market that an app works on your reader, no account or phone needed. Reviews also show the confirmed models.",
-  "de": "Bestätigen Sie direkt im Market, dass eine App auf Ihrem Reader läuft, ohne Konto und Handy. Die Bewertungen zeigen auch die bestätigten Modelle.",
-  "pl": "Potwierdź wprost w markecie, że aplikacja działa na Twoim czytniku, bez konta i telefonu. Oceny pokazują też potwierdzone modele.",
-  "fr": "Confirmez directement dans le market qu’une app fonctionne sur votre liseuse, sans compte ni téléphone. Les avis montrent aussi les modèles confirmés.",
-  "es": "Confirme en el propio market que una app funciona en su lector, sin cuenta ni móvil. Las opiniones muestran también los modelos confirmados.",
-  "it": "Confermi direttamente nel market che un’app funziona sul suo lettore, senza account né telefono. Le recensioni mostrano anche i modelli confermati."
+  "sk": "Že appka funguje na vašej čítačke, potvrdíte priamo v markete, bez účtu a bez mobilu. Hodnotenia ukazujú aj potvrdené modely. Pri appke je aj dátum vydania.",
+  "cs": "Že aplikace funguje na vaší čtečce, potvrdíte přímo v marketu, bez účtu a bez mobilu. Hodnocení ukazují i potvrzené modely. U aplikace je i datum vydání.",
+  "en": "Confirm right in the market that an app works on your reader, no account or phone needed. Reviews also show the confirmed models. The page of an app shows the release date.",
+  "de": "Bestätigen Sie direkt im Market, dass eine App auf Ihrem Reader läuft, ohne Konto und Handy. Die Bewertungen zeigen auch die bestätigten Modelle. Bei jeder App steht das Datum der Veröffentlichung.",
+  "pl": "Potwierdź wprost w markecie, że aplikacja działa na Twoim czytniku, bez konta i telefonu. Oceny pokazują też potwierdzone modele. Przy aplikacji jest też data wydania.",
+  "fr": "Confirmez directement dans le market qu’une app fonctionne sur votre liseuse, sans compte ni téléphone. Les avis montrent aussi les modèles confirmés. La page d’une app indique la date de publication.",
+  "es": "Confirme en el propio market que una app funciona en su lector, sin cuenta ni móvil. Las opiniones muestran también los modelos confirmados. La página de cada app muestra la fecha de publicación.",
+  "it": "Confermi direttamente nel market che un’app funziona sul suo lettore, senza account né telefono. Le recensioni mostrano anche i modelli confermati. La pagina di ogni app mostra la data di pubblicazione."
 }

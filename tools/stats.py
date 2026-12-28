@@ -5,7 +5,7 @@ The own.json of the robot is looked for beside the first file.
 GitHub counts how many times each file of a release was downloaded, by the market or in any other way; nothing is asked from
 the readers. An application counts the packages that the catalogue offers, in all the versions; their names may differ only
 in numbers. An application whose file is not in a release has no number.
-The notes are those of the author for the version offered now, as plain text. An application of which nothing could be
+The notes and the day of the release are those of the author for the version offered now, as plain text. An application of which nothing could be
 found out this time keeps what it had. The file is not signed: the readers only show it (addStats in src/core/catalog.h).
 """
 import html, json, os, re, sys, unicodedata, urllib.parse, urllib.request
@@ -16,7 +16,7 @@ root = check_updates.root
 MAX_NOTES, MAX_PAGES = 700, 20
 SAME_TITLE = re.compile(r"(what.?s (new|changed)|changes|changed|change ?log|release notes|highlights|news|čo je nové)\W*$", re.I)
 INSTALL_TITLE = re.compile(r"(how to )?(install|upgrad|updating|download|checksum|sha-?256|requirements|files|assets|verif|new contributors|code signing)", re.I)
-INSTALL_LINE = re.compile(r"\bunzip\b|\bunpack\b|pick the zip|sha256sums|applications/? (folder|directory)|^installation:", re.I)
+INSTALL_LINE = re.compile(r"\bunzip\b|\bunpack\b|pick the zip|sha256sums|applications/? (folder|directory)|^install(ation)?:", re.I)
 
 
 def offered(catalog, own):
@@ -97,7 +97,10 @@ def describe(app, found):
     tag = urllib.parse.unquote(links[0][1])
     count = sum(a["download_count"] for r in found for a in r["assets"] if pattern(a["name"]) in names)
     entry = {"downloads": count}
-    notes = next((plain(r["body"]) for r in found if r["tag_name"] == tag), "")
+    release = next((r for r in found if r["tag_name"] == tag), {})
+    notes, released = plain(release.get("body")), (release.get("published_at") or "")[:10]
+    if released:
+        entry.update(version=app["version"], released=released)
     if notes and notes.lstrip("v") != app["version"]:
         entry.update(version=app["version"], notes=notes)
     return entry

@@ -60,6 +60,7 @@ struct App {
     std::vector<Shot> shots;
     std::map<std::string, int> confirmed;  // models on which users say it works, and how many of them
     std::vector<Comment> comments;         // the newest first
+    std::string released;                  // the day of its release on GitHub, "2026-12-26"; "" = not known
     long long downloads = 0;               // of its packages from GitHub, in all the versions; 0 = not known
     std::string notes;                     // of the author, for this version; not translated
     long long added = 0, updated = 0;      // to the catalogue and to this version, YYYYMMDDhhmm; 0 = not known

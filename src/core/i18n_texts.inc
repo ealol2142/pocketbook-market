@@ -160,6 +160,7 @@
 {"went_back", "%s is back at version %s.", "%s je zpět na verzi %s.", "%s je späť na verzii %s."},
 {"held_note", "You went back from version %s, so it is not offered among the updates. The next one will be.", "Od verze %s jste se vrátili, proto se mezi aktualizacemi nenabízí. Další se už nabídne.", "Od verzie %s ste sa vrátili, preto sa medzi aktualizáciami neponúka. Ďalšia sa už ponúkne."},
 {"popular", "Most downloaded", "Nejstahovanější", "Najsťahovanejšie"},
+{"released", "Released: %s", "Vydáno: %s", "Vydané: %s"},
 {"downloads", "Downloads: %s", "Stažení: %s", "Stiahnutia: %s"},
 {"author_notes", "New in this version, by its author:\n%s", "Novinky ve verzi podle autora:\n%s", "Novinky vo verzii podľa autora:\n%s"},
 {"save", "Save", "Uložit", "Uložiť"},

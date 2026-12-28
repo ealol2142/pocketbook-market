@@ -379,7 +379,9 @@ bool addStats(const std::string& json, Catalog& catalog) {
     for (App& a : catalog.apps) {
         const cJSON *entry = item(list, a.id.c_str()), *n = item(entry, "downloads");
         a.downloads = cJSON_IsNumber(n) && n->valuedouble > 0 && n->valuedouble < 1e12 ? static_cast<long long>(n->valuedouble) : 0;
-        a.notes = str(entry, "version") == a.version ? str(entry, "notes") : "";
+        const bool same = str(entry, "version") == a.version;
+        a.notes = same ? str(entry, "notes") : "";
+        a.released = same ? str(entry, "released") : "";
         if (a.notes.size() > MAX_NOTES) a.notes.clear();
     }
     catalog.stats = json;
