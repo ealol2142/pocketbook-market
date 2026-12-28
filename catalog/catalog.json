@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612281413,
+ "serial": 202612281515,
  "version": "2026.12.15",
  "apps": [
   {
@@ -67,7 +67,7 @@
   },
   {
    "id": "audiopocketshelf",
-   "version": "1.2.0",
+   "version": "1.3.0",
    "category": "audio",
    "license": "MIT",
    "author": "leelynne, misko903",
@@ -119,19 +119,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.2.0/audiopocketshelf.zip",
+     "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.3.0/audiopocketshelf.zip",
      "kind": "zip",
      "to": "",
-     "size": 1392374,
-     "sha256": "dc956494dc859c8e20377e86dc3e287048161cae6ee9431a7293073431eb2be0"
+     "size": 1471501,
+     "sha256": "2ac26d4ceb45cd61bca4676e1b71a20d8702ad52d5444336acbf23e22f209697"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.2.0/audiopocketshelf.zip",
+     "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.3.0/audiopocketshelf.zip",
      "kind": "zip",
      "to": "",
-     "size": 1392374,
-     "sha256": "dc956494dc859c8e20377e86dc3e287048161cae6ee9431a7293073431eb2be0"
+     "size": 1471501,
+     "sha256": "2ac26d4ceb45cd61bca4676e1b71a20d8702ad52d5444336acbf23e22f209697"
     }
    ],
    "data": [
@@ -159,7 +159,7 @@
   },
   {
    "id": "brogue",
-   "version": "0.3.10",
+   "version": "0.3.11",
    "category": "games",
    "license": "AGPL-3.0",
    "author": "Brian Walker, Brogue CE, misko903",
@@ -211,19 +211,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.10/brogue-pocketbook.zip",
+     "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.11/brogue-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 2044292,
-     "sha256": "f64621f745f64da173c1b09b6d424d23f0bed68d3640cd0479aaa019760406d2"
+     "size": 2045865,
+     "sha256": "02098ba6e5db92ba9561d8e136782a818f28ba23630508c50ba50494a5cdd4b3"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.10/brogue-pocketbook.zip",
+     "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.11/brogue-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 2044292,
-     "sha256": "f64621f745f64da173c1b09b6d424d23f0bed68d3640cd0479aaa019760406d2"
+     "size": 2045865,
+     "sha256": "02098ba6e5db92ba9561d8e136782a818f28ba23630508c50ba50494a5cdd4b3"
     }
    ],
    "data": [
