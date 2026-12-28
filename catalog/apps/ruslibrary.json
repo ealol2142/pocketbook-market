@@ -1,0 +1,48 @@
+{
+  "id": "ruslibrary",
+  "version": "2026.12.28",
+  "category": "library",
+  "license": "AGPL-3.0",
+  "author": "lis1991",
+  "source": "https://github.com/lis1991/RusLibrary-pbapp",
+  "name": {
+    "en": "ruslibrary"
+  },
+  "summary": {
+    "en": "Shops and catalogs of e-books (OPDS, WebDAV)"
+  },
+  "description": {
+    "en": "A modular book application for PocketBook readers (firmware 6.x); one universal zip for softfp/hardfloat. Several sources in one app, each source is a module added by one line in the app registry: - Online shops: author.today, Litres, Yandex Books, Wildberries Books. Shop modules use your own shop account (login and password are stored locally in the app settings); books available to the account c"
+  },
+  "main": "applications/ruslibrary.app",
+  "tested": [
+    "632"
+  ],
+  "languages": [
+    "ru"
+  ],
+  "menu": [
+    {
+      "id": "U_ruslibrary",
+      "path": "applications/ruslibrary.app",
+      "title": {
+        "en": "ruslibrary"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/lis1991/RusLibrary-pbapp/releases/download/v2026.12.28-r86/ruslibrary-pb-86-bc9fe7c-universal.zip",
+      "kind": "zip",
+      "to": "",
+      "max_firmware": "6.10"
+    },
+    {
+      "platform": "rk3566",
+      "url": "https://github.com/lis1991/RusLibrary-pbapp/releases/download/v2026.12.28-r86/ruslibrary-pb-86-bc9fe7c-universal.zip",
+      "kind": "zip",
+      "to": ""
+    }
+  ]
+}

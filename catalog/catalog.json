@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612281515,
+ "serial": 202612281954,
  "version": "2026.12.15",
  "apps": [
   {
@@ -2651,6 +2651,59 @@
     }
    ],
    "icon": "eNrtmc1LG0EYxh+LkFKkGix4qIgHRVFI+nG1CMWrFyvUg/4DJi0IhZ5K6s1C47k9WEpSAqWHWqhQYkoOOVcSUcGDH9B6ktoS+gFJmumbmGBStjuzs/sWSua5hOyG/YWdeZ953hkhjIyMWkjleLzMzYgBMW5GBIgYhmG0KqOYjEbXi6yMbBCkgQwjI+tDVb4cG6NwBegKh7uBq0UuRpIQ+0IcdAIpLsZj4E7lMwxEuRkhRsY6cOlAiD16V+/ZxnwQ6AzNE+Ia25iLe6dTF+c32ebu9oVTRGCDrQZ/UpGPrC0vpxi9ZJ5eUo7XE9+2AU95ffcTWcgUr7f/ugn0fuZlPATOpXnXqEw7sMi7Dn7pB26UeBkzgP+Qdz1/QsX9mjczVDwk5D6X2OWNioeM/nDNsM0bKh4iZ9jmDSUPkTJs84aah0gZdnmjNA70nbhn2OWNRaA9I7xjWOQNVQ+RMhryxsvmOyd9wHjJC0ZhoJ434E803bkFdH/0pjeYxJmmj3U8RMp4UXt84DkFKPS80fAQGWOTHnU7Vc0b3+9SwWEuX/WWtYC6h0gY+WFgKF//9u4yQfpXgrWwlhNeMMpTQMdOw3I02zA4D7zpB5eAtldNVxJ+SHsZR4w0FdnCH9cS8l7GCeOoBxgrOO9lHDAKYzRXjzR6GQeMBXK8tE4vo85YpWp4pNXLKDN2LwKTVtt/GZ+sl1FlfBulJfyr5U+3rkt6GQVGNYbM0R/98LeckrLvZeSMbM0q8Ixt36ceQzDNtrd0FkOCRS5GUt8qlBkurMIxI8TIcGEV6mOubxXqc1ffKhzUoLZVOPISTavg7c8NwzAM439hTCx5J8uD2Qi8ldXBbOwfMMrx+16K/xDbyMiotfQbufNOkA=="
+  },
+  {
+   "id": "ruslibrary",
+   "version": "2026.12.28",
+   "category": "library",
+   "license": "AGPL-3.0",
+   "author": "lis1991",
+   "source": "https://github.com/lis1991/RusLibrary-pbapp",
+   "name": {
+    "en": "ruslibrary"
+   },
+   "summary": {
+    "en": "Shops and catalogs of e-books (OPDS, WebDAV)"
+   },
+   "description": {
+    "en": "A modular book application for PocketBook readers (firmware 6.x); one universal zip for softfp/hardfloat. Several sources in one app, each source is a module added by one line in the app registry: - Online shops: author.today, Litres, Yandex Books, Wildberries Books. Shop modules use your own shop account (login and password are stored locally in the app settings); books available to the account c"
+   },
+   "main": "applications/ruslibrary.app",
+   "tested": [
+    "632"
+   ],
+   "languages": [
+    "ru"
+   ],
+   "menu": [
+    {
+     "id": "U_ruslibrary",
+     "path": "applications/ruslibrary.app",
+     "title": {
+      "en": "ruslibrary"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/lis1991/RusLibrary-pbapp/releases/download/v2026.12.28-r86/ruslibrary-pb-86-bc9fe7c-universal.zip",
+     "kind": "zip",
+     "to": "",
+     "max_firmware": "6.10",
+     "size": 6609288,
+     "sha256": "46d5906c7d78baecfda325e7d343e0ce2188f1052894ad1a2bf097f727aeefee"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/lis1991/RusLibrary-pbapp/releases/download/v2026.12.28-r86/ruslibrary-pb-86-bc9fe7c-universal.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 6609288,
+     "sha256": "46d5906c7d78baecfda325e7d343e0ce2188f1052894ad1a2bf097f727aeefee"
+    }
+   ],
+   "icon": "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"
   },
   {
    "id": "simple-news-feed",
