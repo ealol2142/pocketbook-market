@@ -37,7 +37,6 @@
 {"state_manual", "Wgrana bez Marketu"},
 {"changed_note", "Aplikacja zmieniła się od instalacji, prawdopodobnie przez własną aktualizację. Ponowna instalacja przywróci wersję %s."},
 {"manual_note", "Ta aplikacja została wgrana do czytnika bez Marketu. Instalacja zastąpi ją wersją %s."},
-{"detail", "Aplikacja"},
 {"version", "Wersja %s"},
 {"languages", "Języki: %s"},
 {"install", "Zainstaluj"},

@@ -37,7 +37,6 @@
 {"state_manual", "Copiée sans le Market"},
 {"changed_note", "L'appli a changé depuis son installation, sans doute par sa propre mise à jour. La réinstaller remet la version %s."},
 {"manual_note", "Cette appli a été copiée sur la liseuse sans le Market. L'installation la remplace par la version %s."},
-{"detail", "Appli"},
 {"version", "Version %s"},
 {"languages", "Langues : %s"},
 {"install", "Installer"},

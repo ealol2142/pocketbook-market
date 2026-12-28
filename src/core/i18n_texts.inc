@@ -44,7 +44,6 @@
 {"manual_note", "This app was copied to the reader without the market. Installing replaces it with version %s.",
  "Tato aplikace byla do čtečky nahrána bez marketu. Instalace ji nahradí verzí %s.",
  "Táto appka bola do čítačky nahraná bez marketu. Inštalácia ju nahradí verziou %s."},
-{"detail", "App", "Aplikace", "Appka"},
 {"version", "Version %s", "Verze %s", "Verzia %s"},
 {"languages", "Languages: %s", "Jazyky: %s", "Jazyky: %s"},
 {"install", "Install", "Instalovat", "Inštalovať"},

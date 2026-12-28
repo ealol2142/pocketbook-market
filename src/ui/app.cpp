@@ -677,12 +677,11 @@ void Ui::drawHeader() {
     const bool adding = screen_ == Screen::Address && addressFrom_ == Screen::More;
     const bool web = screen_ == Screen::Web || (screen_ == Screen::Address && addressFrom_ == Screen::Web);
     const bool feedback = screen_ == Screen::Feedback || screen_ == Screen::Address || screen_ == Screen::Comments;
-    const App* app = screen_ == Screen::Shots ? catalog_.find(appId_) : nullptr;
+    const App* app = screen_ == Screen::Detail || screen_ == Screen::Shots ? catalog_.find(appId_) : nullptr;
     const std::string title = screen_ == Screen::Main     ? T("title")
                               : screen_ == Screen::More   ? T("more")
                               : screen_ == Screen::About  ? T("about")
                               : screen_ == Screen::Settings ? T("settings")
-                              : screen_ == Screen::Detail ? T("detail")
                               : web                       ? T("web_games")
                               : adding                    ? T("add_app")
                               : feedback ? T(feedbackId_ == MARKET_ID ? "feedback" : "reviews")
@@ -765,7 +764,8 @@ void Ui::drawDetail() {
         left += side + margin_ * 3 / 4;
         w -= side + margin_ * 3 / 4;
     }
-    text(titleFont, BLACK, pick(app->name, lang_), margin_ / 4);
+    // the name is in the header; what the application is stands here, unless the text below says only the same
+    if (!app->description.empty()) text(rowFont, BLACK, pick(app->summary, lang_), margin_ / 4);
     std::string facts = Tf("version", app->version.c_str());
     if (c.build) facts += " · " + sizeText(c.build->size);
     facts += " · " + app->license;
