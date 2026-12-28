@@ -91,6 +91,7 @@ signed by a person only this once: a robot finds its new releases, checks them a
 | <img src="catalog/icons/pocketpuzzles.png" width="32" alt=""> | [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | A collection of logic puzzles | Games |
 | <img src="catalog/icons/mmiv.png" width="32" alt=""> | [World of Xeen](https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen) | Might and Magic IV and V, needs your copy of the game | Games |
 | <img src="catalog/icons/pb-mahjong.png" width="32" alt=""> | [Mahjong Solitaire](https://github.com/OliverHaag/pb-mahjong) | Match pairs of tiles | Games |
+| <img src="catalog/icons/pbdoom.png" width="32" alt=""> | [PBDoom](https://github.com/imustafin/pbdoom) | Doom on the reader, needs the game data | Games |
 
 ## Games on the web
 
@@ -211,6 +212,7 @@ len raz: jej nové vydania robot sám nájde, skontroluje a do pol hodiny ponúk
 | <img src="catalog/icons/pocketpuzzles.png" width="32" alt=""> | [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | Zbierka logických hier | Hry |
 | <img src="catalog/icons/mmiv.png" width="32" alt=""> | [World of Xeen](https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen) | Might and Magic IV a V, treba vlastnú kópiu hry | Hry |
 | <img src="catalog/icons/pb-mahjong.png" width="32" alt=""> | [Mahjong Solitaire](https://github.com/OliverHaag/pb-mahjong) | Skladanie dvojíc kameňov | Hry |
+| <img src="catalog/icons/pbdoom.png" width="32" alt=""> | [PBDoom](https://github.com/imustafin/pbdoom) | Doom na čítačke, treba dáta hry | Hry |
 
 ## Hry na webe
 

@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612281410,
+ "serial": 202612281411,
  "version": "2026.12.15",
  "apps": [
   {
@@ -268,14 +268,14 @@
     "it": "Un lettore di EPUB e FB2 con dizionari"
    },
    "description": {
-    "sk": "Písmo, okraje a ovládanie si nastavíte podľa seba, má záložky, hľadanie v knihe a slovníky bez internetu. Na farebných čítačkách zobrazuje sivo. Vyžaduje firmvér 6.10. Ak v ňom otvárate knihy predvolene, pred odstránením vráťte v nastaveniach čítačky pôvodnú aplikáciu. Inštalácia chce market 0.6.6.",
-    "cs": "Písmo, okraje a ovládání si nastavíte podle sebe, má záložky, hledání v knize a slovníky bez internetu. Na barevných čtečkách zobrazuje šedě. Vyžaduje firmware 6.10. Pokud v něm otevíráte knihy ve výchozím stavu, před odstraněním vraťte v nastavení čtečky původní aplikaci. Instalace chce market 0.6.6.",
-    "en": "Set the type, margins and controls as you like; with bookmarks, search in books and offline dictionaries. Color readers show gray. Needs firmware 6.10. If books open in it by default, choose the original app again in the settings of the reader before you remove it. Installing needs market 0.6.6.",
-    "de": "Schrift, Ränder und Bedienung stellen Sie nach Wunsch ein, mit Lesezeichen, Suche im Buch und Offline-Wörterbüchern. Farb-Reader zeigen Graustufen. Braucht Firmware 6.10. Öffnet die App Ihre Bücher standardmäßig, wählen Sie vor dem Entfernen in den Einstellungen des Readers wieder die ursprüngliche App. Zur Installation ist Market 0.6.6 nötig.",
-    "pl": "Czcionkę, marginesy i sterowanie ustawisz po swojemu; ma zakładki, wyszukiwanie w książce i słowniki offline. Na kolorowych czytnikach pokazuje szarości. Wymaga oprogramowania 6.10. Jeśli domyślnie otwiera książki, przed usunięciem przywróć w ustawieniach czytnika pierwotną aplikację. Instalacja wymaga marketu 0.6.6.",
-    "fr": "Police, marges et commandes à votre goût, avec signets, recherche dans le livre et dictionnaires hors ligne. Les liseuses couleur affichent en gris. Micrologiciel 6.10 requis. Si vos livres s’y ouvrent par défaut, rétablissez l’application d’origine dans les réglages de la liseuse avant de la supprimer. L’installation demande le market 0.6.6.",
-    "es": "Ajuste la letra, los márgenes y los controles a su gusto; con marcadores, búsqueda en el libro y diccionarios sin conexión. Los lectores en color muestran grises. Necesita el firmware 6.10. Si abre sus libros por defecto, vuelva a elegir la aplicación original en los ajustes del lector antes de quitarla. Para instalarla hace falta el market 0.6.6.",
-    "it": "Carattere, margini e comandi si regolano a piacere; con segnalibri, ricerca nel libro e dizionari offline. I lettori a colori mostrano i grigi. Richiede il firmware 6.10. Se apre i libri come predefinita, prima di rimuoverla scelga di nuovo l’app originale nelle impostazioni del lettore. Per installarla serve il market 0.6.6."
+    "sk": "Písmo, okraje a ovládanie si nastavíte podľa seba, má záložky, hľadanie v knihe a slovníky bez internetu. Na farebných čítačkách zobrazuje sivo. Vyžaduje firmvér 6.10. Ak v ňom otvárate knihy predvolene, pred odstránením vráťte v nastaveniach čítačky pôvodnú aplikáciu. Inštalácia chce market 0.6.7.",
+    "cs": "Písmo, okraje a ovládání si nastavíte podle sebe, má záložky, hledání v knize a slovníky bez internetu. Na barevných čtečkách zobrazuje šedě. Vyžaduje firmware 6.10. Pokud v něm otevíráte knihy ve výchozím stavu, před odstraněním vraťte v nastavení čtečky původní aplikaci. Instalace chce market 0.6.7.",
+    "en": "Set the type, margins and controls as you like; with bookmarks, search in books and offline dictionaries. Color readers show gray. Needs firmware 6.10. If books open in it by default, choose the original app again in the settings of the reader before you remove it. Installing needs market 0.6.7.",
+    "de": "Schrift, Ränder und Bedienung stellen Sie nach Wunsch ein, mit Lesezeichen, Suche im Buch und Offline-Wörterbüchern. Farb-Reader zeigen Graustufen. Braucht Firmware 6.10. Öffnet die App Ihre Bücher standardmäßig, wählen Sie vor dem Entfernen in den Einstellungen des Readers wieder die ursprüngliche App. Zur Installation ist Market 0.6.7 nötig.",
+    "pl": "Czcionkę, marginesy i sterowanie ustawisz po swojemu; ma zakładki, wyszukiwanie w książce i słowniki offline. Na kolorowych czytnikach pokazuje szarości. Wymaga oprogramowania 6.10. Jeśli domyślnie otwiera książki, przed usunięciem przywróć w ustawieniach czytnika pierwotną aplikację. Instalacja wymaga marketu 0.6.7.",
+    "fr": "Police, marges et commandes à votre goût, avec signets, recherche dans le livre et dictionnaires hors ligne. Les liseuses couleur affichent en gris. Micrologiciel 6.10 requis. Si vos livres s’y ouvrent par défaut, rétablissez l’application d’origine dans les réglages de la liseuse avant de la supprimer. L’installation demande le market 0.6.7.",
+    "es": "Ajuste la letra, los márgenes y los controles a su gusto; con marcadores, búsqueda en el libro y diccionarios sin conexión. Los lectores en color muestran grises. Necesita el firmware 6.10. Si abre sus libros por defecto, vuelva a elegir la aplicación original en los ajustes del lector antes de quitarla. Para instalarla hace falta el market 0.6.7.",
+    "it": "Carattere, margini e comandi si regolano a piacere; con segnalibri, ricerca nel libro e dizionari offline. I lettori a colori mostrano i grigi. Richiede il firmware 6.10. Se apre i libri come predefinita, prima di rimuoverla scelga di nuovo l’app originale nelle impostazioni del lettore. Per installarla serve il market 0.6.7."
    },
    "main": "system/share/cr3/bin/cr3-pb-executable.app",
    "tested": [],
@@ -1822,6 +1822,72 @@
     }
    ],
    "icon": "eNrtmc9PE0EUx7/SxUQ5KEaMiXCQ4I+zAiIWD1JLUQIeMCgBEzkYEPzBwXiTk0KiNIUafukJTooSCf4DCBdQEI0Kiid+CEgCJhYiClvftsy2KxR3d3YPJPsu7b6ZeZ+dH+/Nm1m/3xJLLLFkM4rYVqNZWle0MVqhQ0q0QapgPiTA2HHrtgbJ0QoJ9uOyliZiqcYWxNil9b1WSrS1IMadUpN7Qowq0WSIxGCdX+isVesi1cnUIrm6xt25oJIRhFzYqWcZ76wV1TGCEJ1SJKpj+MWLVPtw5W2NUnmImrlVMnw0UOXL2uPdMs1+7II6RidwaFlPUF0+CLxUx3gAVOqL3DeBWnUM9qtd/t/SYliMtbI09LS+oKD+ydCSSYwZT+Y2Fpe2O+pmjGd8KIpWhr/ooo/GMubKogKGk/JSgdTcpMCDrXzeQEb3PsnmycffWOHkowxJE//KMEaDQPbOvlGaeZ1NSqHRIMZdMrbnxVozHXFUcM8QRgNZSptcz8wkTQ6aDWB024DTvvXN+Bw0XD3cjDma7jRfJDM+6kn8PC+jDIibjDwcU3uBCk7GR/KLFxtN63Pyk098jCJatOF1pvKB/OlwjQso5mLMUAB5Harxxhlw96isgZBuYAuEaR6Gh7w7VKFZYMHKVhPS2gEvDyMTeCyXu6VIeDrb5ZBQHlndBDg5GL8omH+TB4ocJWNU+jdKry4MMv04ELOknzFEkVYudhLi1yqbIC65IBF4r5/xBMiVV1QUor+yh88CouTVRYfCdv2MOiCdHTMKKaSE6p4CClnJcaBePyNfufWdUXhFuJw3jJFtBoPG6ig7XuQCDsVY5bGSI1xj9VQ558IoexgRYJsxZs7fha9dGh47W7vp4ZOzn2vtSj4oB/YBcm/7l8DKPUE++Jbpx/h80E/73CO53CMlCZkuV6YUS+pkdSOQxROvaNIzwmJi9HoxkTr1kIfxnaz2h2oMuoKx/cxQSNdHgXKWa48qVngFbSjkMucVqW4WcIlzr6Vg27HRXvuMBm6EM2e4SjnDRGTG+G7gOm9eMh8PHIuY+/xMARJ+cOdwr2ilOiLkcD9pnxR6DchFaS9F6sR6ZsapF2gxJKeuJktxz9eaeUZzgRqDzgaBfMTVrzTT55TcvsWwM05PvOR69qZxVjjWaJc0Cb0GntXmK2yBGJKYQ1OQkpMYDCjXjDyrkQwX/3vmvDRs/Nl51uvczgAxWd5Zk+4Afr9r9xYUeNvf/7buS3BuxWRG6+r1vJkM9g3ATAa7njeVsQq5b+LdK4M49N4h/znw3ztkGbIVKP2jA3EFiF1UUZF9NTh4Q+unwhsHFMdENRBdUiz6VUMKY/UQYj2i2nEV29rExS631u8f7q5FvyWWWGLJJpa/hhso9Q=="
+  },
+  {
+   "id": "pbdoom",
+   "version": "0.0.5",
+   "category": "games",
+   "license": "GPL-2.0",
+   "author": "imustafin",
+   "source": "https://github.com/imustafin/pbdoom",
+   "name": {
+    "en": "PBDoom"
+   },
+   "summary": {
+    "sk": "Doom na čítačke, treba dáta hry",
+    "cs": "Doom na čtečce, třeba data hry",
+    "en": "Doom on the reader, needs the game data",
+    "de": "Doom auf dem Reader, braucht Spieldaten",
+    "pl": "Doom na czytniku, wymaga danych gry",
+    "fr": "Doom sur la liseuse, données du jeu requises",
+    "es": "Doom en el lector, requiere datos del juego",
+    "it": "Doom sul lettore, servono i dati del gioco"
+   },
+   "description": {
+    "sk": "Bez dát hry sa nespustí: súbor WAD, napríklad doom1.wad z voľne šíriteľnej ukážky alebo doom2.wad z kúpenej hry, dajte cez počítač do priečinka applications/pbdoom. Názov musí byť malými písmenami. Ovláda sa len dotykom. Ak je obraz pomalý, skúste v ponuke iné Render. Po anglicky.",
+    "cs": "Bez dat hry se nespustí: soubor WAD, například doom1.wad z volně šiřitelné ukázky nebo doom2.wad z koupené hry, dejte přes počítač do složky applications/pbdoom. Název musí být malými písmeny. Ovládá se jen dotykem. Je-li obraz pomalý, zkuste v nabídce jiné Render. Anglicky.",
+    "en": "Does not start without the game data: copy a WAD file on a computer into the folder applications/pbdoom, such as doom1.wad of the free shareware or doom2.wad of a bought game. The name must be in lower case. Played by touch only. If the picture is slow, try another Render in the menu. In English.",
+    "de": "Startet nicht ohne Spieldaten: Legen Sie am Computer eine WAD-Datei in den Ordner applications/pbdoom, etwa doom1.wad der freien Shareware oder doom2.wad eines gekauften Spiels. Der Name muss klein geschrieben sein. Nur mit Touch spielbar. Ist das Bild langsam, hilft ein anderes Render im Menü. Auf Englisch.",
+    "pl": "Bez danych gry się nie uruchomi: skopiuj na komputerze plik WAD do folderu applications/pbdoom, na przykład doom1.wad z darmowej wersji shareware lub doom2.wad z kupionej gry. Nazwa musi być małymi literami. Sterowanie tylko dotykiem. Jeśli obraz jest wolny, wybierz w menu inny Render. Po angielsku.",
+    "fr": "Ne démarre pas sans les données du jeu : copiez depuis un ordinateur un fichier WAD dans applications/pbdoom, comme doom1.wad de la version shareware gratuite ou doom2.wad d’un jeu acheté. Nom en minuscules. Se joue uniquement au toucher. Si l’image est lente, essayez un autre Render dans le menu. En anglais.",
+    "es": "No arranca sin los datos del juego: copie desde un ordenador un archivo WAD en applications/pbdoom, como doom1.wad de la versión shareware gratuita o doom2.wad de un juego comprado. El nombre debe ir en minúsculas. Solo se juega con el tacto. Si la imagen va lenta, pruebe otro Render en el menú. En inglés.",
+    "it": "Non si avvia senza i dati del gioco: copi da un computer un file WAD in applications/pbdoom, come doom1.wad della versione shareware gratuita o doom2.wad di un gioco acquistato. Il nome va in minuscolo. Si gioca solo con il tocco. Se l’immagine è lenta, provi un altro Render nel menu. In inglese."
+   },
+   "main": "applications/pbdoom/game.app",
+   "tested": [],
+   "languages": [
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_pbdoom",
+     "path": "applications/pbdoom.app",
+     "title": {
+      "en": "PBDoom"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/imustafin/pbdoom/releases/download/v0.0.5/applications.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "size": 182130,
+     "sha256": "8bcc32892eb1ed0a786cea5de62e961a5b2df7cd318698d4ad66cbd2b43aeb1d"
+    }
+   ],
+   "icon": "eNrtWGtsFFUU/mb7ruUh/jJYK9JSrSCUamLAxBg2gtttkT9oIib4+tEf1m4hXUPADeiPjdYVq7VKMMRtoGClFgKVh8ZHNEIsVBFspEARbDDFvqKyWww7ntnS3Tu7M3PvzK7GmDk/Nnvnu3u/nXPuPec7V5Zts822dNifp7q2Nvv9b2/tOnXln1i/v3nVHQ7EzHHnqpb+9BJsLIOGlW06ny6GQ05pYs2sEufqGq+3ZvWSkszrr/PQJ+lgOFwRXS3f3XQkFH8a+uYNV14UuPfTVBnOuJV1Mt3toWTsyi5XhoIuP5sKQ+TdAloj54k+3UDV5tOEPP81yxRDDysuf/qS0ZyBJ5Xd5hq2SPHd7fTru4/xpnXPpWmzT1ii+HwqIHnH+RPDDbTvpn1pgWIfbZupnWJzO6ZQULpMU3yWC8w8KTr7xM1E8oVJih5yVLGJZHF2FrnLXEyGKNwzTeWjC4VA0WUTP7i2FJh+0tyb/zCNtnBEfP5m2lEdZiO4l3bXW8Kz++jwrjO/ExuAgnOik5cB88fNc4TpMLpFczmQcdzKqf2WUqRYFo6UA89ayz5PAfcITTxIbr1kjWPgBuCwyEQnUGc1Uz8HLBWpShIyLZfpc5mQBCrWRips1qsalc1N/FmlQLt1jl1AKd9VwJSQdY4QZXmus5qB6lQkADnrHd6clcCbqXA0AY/x5swGehL2yvZAYIdmntdCuoE5HIoxCdlsqop8WD6hCBfuTsjbOkg4C47fjTmOAXOZ4ciyuLp1jcoiSFmSIxKtE6hkFlJkTf7yek+1ItXmjYogVN72G3O0sPkwQv9VWjsSXdMjsez6iJIXtxhzvAI0xAbttND2yUGQlvqIj8ge4HVjjpeB9bHBAmBNHKoDKviI/ALg52arF2Nbkzw+EoeGSdT18xBZXg+8ZMzRyPzBHQlHvhJo4yHRl+L4agsT81eBtSxWDzTykGjM3+MoV6bsN6qcHo1mgIdEBcdeY47jwF2Mr6oSPLKTh8jyHICj/kaB3KuTTRJFluldhvIg/cxD5PEcSH9wEtZtQEz3UELyxJFaRnToI0f5OVF+FGiZ/L6bTlpwcvA+nbROPkK5/XEBqbsiljFctFRd1ClDtRK7X/WRagHRS7W2IByLzjyla3V7PJVKLz5/jImbDhKmRriPW8hKgD3xpSrjGbxqTLU5tJEOEc0grwMeYQ/MxDUDKpJaQ02kCtjA5zgtIesX9sH5tkCgTVPVJSMXxDSc/ABQb6C4W1sNmqXnAaeIsthPUR800h1NuuCvpKkPCsmXhUCNHjY8A5ihe3HxDLBArCWkF8n4XgerV6K8Ri/ZUY9zQLxXK7+qrctzFI5s7RPwV4V4ryb35gI+PRW5eDGwUhPcQKfyJ2FB+Rrg0BIwRyRIXx+lj6+0+i/y1GYTdwAPAjeeTn5+f1TMUtq8LzmyvdOBJWbuyn6bBRQmnbsPKBRnJoKS1KJcpKJQNGiuDSb5VzqgfjZeTELVT0YasTihf79I5a+gx+x1KMW9qFf1aBt7t7tNBf14K73iAdmsdWQDN6l+FmQ5gizyMZ3M7D0WupVDVAocvgibqrwxY5NWxOegBs/aZXL3LYn/V9uU9yu0dPlBNrhI7yyqzAcsuixbNZ8oh0+2Of5lDnWRZUfp4wiq9jE7Sh+HeiV9xOawOf4jHE7/dXMy39UjZ6ocYpYCR1CUI2idg62uXrfbqzdqjci22Wabbf8H+xv0nnJz",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pbdoom-f243f6f3672e.mkp",
+     "sha256": "f243f6f3672e41456b4e90bbc227d4616c3512abfc441a646cb08a2f2bca1db9"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pbdoom-741de474392a.mkp",
+     "sha256": "741de474392ac9bdad87c1f8a54a62c4a8969539009006813a98a5f9c8220316"
+    }
+   ]
   },
   {
    "id": "pbnotes",

@@ -1,0 +1,53 @@
+{
+  "id": "pbdoom",
+  "version": "0.0.5",
+  "category": "games",
+  "license": "GPL-2.0",
+  "author": "imustafin",
+  "source": "https://github.com/imustafin/pbdoom",
+  "name": {
+    "en": "PBDoom"
+  },
+  "summary": {
+    "sk": "Doom na čítačke, treba dáta hry",
+    "cs": "Doom na čtečce, třeba data hry",
+    "en": "Doom on the reader, needs the game data",
+    "de": "Doom auf dem Reader, braucht Spieldaten",
+    "pl": "Doom na czytniku, wymaga danych gry",
+    "fr": "Doom sur la liseuse, données du jeu requises",
+    "es": "Doom en el lector, requiere datos del juego",
+    "it": "Doom sul lettore, servono i dati del gioco"
+  },
+  "description": {
+    "sk": "Bez dát hry sa nespustí: súbor WAD, napríklad doom1.wad z voľne šíriteľnej ukážky alebo doom2.wad z kúpenej hry, dajte cez počítač do priečinka applications/pbdoom. Názov musí byť malými písmenami. Ovláda sa len dotykom. Ak je obraz pomalý, skúste v ponuke iné Render. Po anglicky.",
+    "cs": "Bez dat hry se nespustí: soubor WAD, například doom1.wad z volně šiřitelné ukázky nebo doom2.wad z koupené hry, dejte přes počítač do složky applications/pbdoom. Název musí být malými písmeny. Ovládá se jen dotykem. Je-li obraz pomalý, zkuste v nabídce jiné Render. Anglicky.",
+    "en": "Does not start without the game data: copy a WAD file on a computer into the folder applications/pbdoom, such as doom1.wad of the free shareware or doom2.wad of a bought game. The name must be in lower case. Played by touch only. If the picture is slow, try another Render in the menu. In English.",
+    "de": "Startet nicht ohne Spieldaten: Legen Sie am Computer eine WAD-Datei in den Ordner applications/pbdoom, etwa doom1.wad der freien Shareware oder doom2.wad eines gekauften Spiels. Der Name muss klein geschrieben sein. Nur mit Touch spielbar. Ist das Bild langsam, hilft ein anderes Render im Menü. Auf Englisch.",
+    "pl": "Bez danych gry się nie uruchomi: skopiuj na komputerze plik WAD do folderu applications/pbdoom, na przykład doom1.wad z darmowej wersji shareware lub doom2.wad z kupionej gry. Nazwa musi być małymi literami. Sterowanie tylko dotykiem. Jeśli obraz jest wolny, wybierz w menu inny Render. Po angielsku.",
+    "fr": "Ne démarre pas sans les données du jeu : copiez depuis un ordinateur un fichier WAD dans applications/pbdoom, comme doom1.wad de la version shareware gratuite ou doom2.wad d’un jeu acheté. Nom en minuscules. Se joue uniquement au toucher. Si l’image est lente, essayez un autre Render dans le menu. En anglais.",
+    "es": "No arranca sin los datos del juego: copie desde un ordenador un archivo WAD en applications/pbdoom, como doom1.wad de la versión shareware gratuita o doom2.wad de un juego comprado. El nombre debe ir en minúsculas. Solo se juega con el tacto. Si la imagen va lenta, pruebe otro Render en el menú. En inglés.",
+    "it": "Non si avvia senza i dati del gioco: copi da un computer un file WAD in applications/pbdoom, come doom1.wad della versione shareware gratuita o doom2.wad di un gioco acquistato. Il nome va in minuscolo. Si gioca solo con il tocco. Se l’immagine è lenta, provi un altro Render nel menu. In inglese."
+  },
+  "main": "applications/pbdoom/game.app",
+  "tested": [],
+  "languages": [
+    "en"
+  ],
+  "menu": [
+    {
+      "id": "U_pbdoom",
+      "path": "applications/pbdoom.app",
+      "title": {
+        "en": "PBDoom"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/imustafin/pbdoom/releases/download/v0.0.5/applications.zip",
+      "kind": "zip",
+      "to": "applications/"
+    }
+  ]
+}
