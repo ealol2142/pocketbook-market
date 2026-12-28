@@ -6,13 +6,27 @@
   "author": "lis1991",
   "source": "https://github.com/lis1991/RusLibrary-pbapp",
   "name": {
-    "en": "ruslibrary"
+    "en": "Rus.Library"
   },
   "summary": {
-    "en": "Shops and catalogs of e-books (OPDS, WebDAV)"
+    "sk": "Knihy z OPDS, WebDAV a ruských obchodov",
+    "cs": "Knihy z OPDS, WebDAV a ruských obchodů",
+    "en": "Books from OPDS, WebDAV and Russian shops",
+    "de": "Bücher aus OPDS, WebDAV und russischen Shops",
+    "pl": "Książki z OPDS, WebDAV i rosyjskich sklepów",
+    "fr": "Livres depuis OPDS, WebDAV et boutiques russes",
+    "es": "Libros de OPDS, WebDAV y tiendas rusas",
+    "it": "Libri da OPDS, WebDAV e negozi russi"
   },
   "description": {
-    "en": "A modular book application for PocketBook readers (firmware 6.x); one universal zip for softfp/hardfloat. Several sources in one app, each source is a module added by one line in the app registry: - Online shops: author.today, Litres, Yandex Books, Wildberries Books. Shop modules use your own shop account (login and password are stored locally in the app settings); books available to the account c"
+    "sk": "Sťahuje knihy z OPDS katalógov, z vlastného servera WebDAV a z obchodov Author.Today, Litres, Yandex Knihy a Wildberries, kde treba vlastný účet. Obchody používa neoficiálnou cestou, preto môže prestať fungovať; dodržujte ich podmienky. Heslá ku katalógom a serverom nie sú šifrované. Po rusky.",
+    "cs": "Stahuje knihy z OPDS katalogů, z vlastního serveru WebDAV a z obchodů Author.Today, Litres, Yandex Knihy a Wildberries, kde je potřeba vlastní účet. Obchody používá neoficiální cestou, proto může přestat fungovat; dodržujte jejich podmínky. Hesla ke katalogům a serverům nejsou šifrovaná. Rusky.",
+    "en": "Downloads books from OPDS catalogues, your own WebDAV server and the shops Author.Today, Litres, Yandex Books and Wildberries, where you need your own account. It uses the shops in an unofficial way, so it may stop working; keep to their terms. Passwords of catalogues and servers are not encrypted. In Russian.",
+    "de": "Lädt Bücher aus OPDS-Katalogen, vom eigenen WebDAV-Server und aus den Shops Author.Today, Litres, Yandex Books und Wildberries (eigenes Konto nötig). Die Shops werden inoffiziell genutzt, das kann jederzeit ausfallen; beachten Sie deren Bedingungen. Passwörter für Kataloge und Server sind unverschlüsselt. Auf Russisch.",
+    "pl": "Pobiera książki z katalogów OPDS, własnego serwera WebDAV oraz sklepów Author.Today, Litres, Yandex Books i Wildberries, gdzie potrzebne jest własne konto. Ze sklepów korzysta nieoficjalnie, więc może przestać działać; przestrzegaj ich regulaminów. Hasła do katalogów i serwerów nie są szyfrowane. Po rosyjsku.",
+    "fr": "Télécharge des livres depuis des catalogues OPDS, votre serveur WebDAV et les boutiques Author.Today, Litres, Yandex Books et Wildberries (compte personnel requis). L'accès aux boutiques n'est pas officiel et peut cesser ; respectez leurs conditions. Les mots de passe des catalogues et serveurs ne sont pas chiffrés. En russe.",
+    "es": "Descarga libros de catálogos OPDS, de su servidor WebDAV y de las tiendas Author.Today, Litres, Yandex Books y Wildberries, donde necesita su propia cuenta. El acceso a las tiendas no es oficial y puede dejar de funcionar; respete sus condiciones. Las contraseñas de catálogos y servidores no se cifran. En ruso.",
+    "it": "Scarica libri da cataloghi OPDS, dal proprio server WebDAV e dai negozi Author.Today, Litres, Yandex Books e Wildberries, dove serve un proprio account. L'accesso ai negozi non è ufficiale e può smettere di funzionare; rispettate le loro condizioni. Le password di cataloghi e server non sono cifrate. In russo."
   },
   "main": "applications/ruslibrary.app",
   "tested": [
@@ -23,10 +37,10 @@
   ],
   "menu": [
     {
-      "id": "U_ruslibrary",
+      "id": "U_RusLibrary",
       "path": "applications/ruslibrary.app",
       "title": {
-        "en": "ruslibrary"
+        "en": "Rus.Library"
       }
     }
   ],
