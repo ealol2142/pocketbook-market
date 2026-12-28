@@ -1,11 +1,11 @@
 {
-  "version": "0.6.6",
-  "sk": "Pri potvrdených modeloch je aj firmvér, s ktorým appka funguje.",
-  "cs": "U potvrzených modelů je i firmware, se kterým aplikace funguje.",
-  "en": "Confirmed models also show the firmware with which the app works.",
-  "de": "Bei bestätigten Modellen steht auch die Firmware, mit der die App läuft.",
-  "pl": "Przy potwierdzonych modelach jest też oprogramowanie, z którym aplikacja działa.",
-  "fr": "Les modèles confirmés indiquent aussi le micrologiciel avec lequel l’app fonctionne.",
-  "es": "Los modelos confirmados muestran también el firmware con el que funciona la app.",
-  "it": "I modelli confermati mostrano anche il firmware con cui l’app funziona."
+  "version": "0.6.7",
+  "sk": "Dá sa nainštalovať CoolReader.",
+  "cs": "Lze nainstalovat CoolReader.",
+  "en": "CoolReader can be installed.",
+  "de": "CoolReader lässt sich installieren.",
+  "pl": "Można zainstalować CoolReader.",
+  "fr": "CoolReader peut être installé.",
+  "es": "Se puede instalar CoolReader.",
+  "it": "Si può installare CoolReader."
 }
