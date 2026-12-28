@@ -1,11 +1,11 @@
 {
-  "version": "0.6.7",
-  "sk": "Dá sa nainštalovať CoolReader.",
-  "cs": "Lze nainstalovat CoolReader.",
-  "en": "CoolReader can be installed.",
-  "de": "CoolReader lässt sich installieren.",
-  "pl": "Można zainstalować CoolReader.",
-  "fr": "CoolReader peut être installé.",
-  "es": "Se puede instalar CoolReader.",
-  "it": "Si può installare CoolReader."
+  "version": "0.6.8",
+  "sk": "Názov appky je v hlavičke jej stránky, pod ním je hneď vidieť, na čo slúži.",
+  "cs": "Název aplikace je v záhlaví její stránky, pod ním je hned vidět, k čemu slouží.",
+  "en": "The name of an app is in the header of its page, with what it does right below.",
+  "de": "Der Name einer App steht oben in der Kopfzeile, gleich darunter, was sie kann.",
+  "pl": "Nazwa aplikacji jest w nagłówku jej strony, a tuż pod nią jej przeznaczenie.",
+  "fr": "Le nom de l’app est dans l’en-tête de sa page, avec sa fonction juste en dessous.",
+  "es": "El nombre de la app está en la cabecera de su página, y debajo, para qué sirve.",
+  "it": "Il nome dell’app è nell’intestazione della sua pagina, con sotto a cosa serve."
 }
