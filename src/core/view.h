@@ -79,6 +79,9 @@ int reviewCount(const App& app);
 std::string commentHeader(const Comment& c);
 // "Tested on your model", "It should work", "Needs firmware 6.10 …"
 std::string fitText(const Compatibility& c);
+// "For: InkPad One, Verta, PocketBook Q · firmware 6.8 – 6.10": the readers with the processors of its packages, and the
+// firmware of those for the platform of this one (of all of them when it has none).
+std::string readersText(const App& app, const std::string& platform);
 // Whether the lists offer the application: it runs on this reader, or it is already there.
 bool offered(State state, const Compatibility& c);
 // Second line of an application in a list.

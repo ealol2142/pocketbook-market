@@ -392,6 +392,13 @@ std::string mainFile(const App& app, const Build& build) {
     return build.launcher ? "applications/" + app.id + "/" + app.id : app.main;
 }
 
+namespace {
+// The processor of a model on which an application was confirmed. Those with RK3566: InkPad One, Verta, Verta Color.
+std::string platformOf(const std::string& model) {
+    return model == "1030" || model == "635" || model == "635k3" ? "rk3566" : "allwinner";
+}
+}  // namespace
+
 Compatibility compatibility(const App& app, const Device& device) {
     Compatibility best;
     for (const Build& b : app.builds) {
@@ -412,6 +419,10 @@ Compatibility compatibility(const App& app, const Device& device) {
             for (const std::string& m : app.tested)
                 if (!device.model.empty() && toLower(m) == device.model) c.fit = Fit::Tested;
             if (app.confirmed.count(device.model)) c.fit = Fit::Tested;
+            if (c.fit == Fit::Likely) {
+                for (const std::string& m : app.tested) c.similar |= platformOf(toLower(m)) == device.platform;
+                for (const auto& m : app.confirmed) c.similar |= platformOf(m.first) == device.platform;
+            }
             return c;
         }
         c.build = nullptr;

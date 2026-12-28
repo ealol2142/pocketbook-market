@@ -116,6 +116,39 @@ TEST(device_from_software_version) {
     CHECK_EQ(mk::deviceFrom("allwinner", "").model, "");
 }
 
+TEST(readers) {
+    mk::setLang("en");
+    mk::App a;
+    auto add = [&](const char* platform, const char* low, const char* high) {
+        mk::Build b;
+        b.platform = platform;
+        b.minFirmware = low;
+        b.maxFirmware = high;
+        a.builds.push_back(b);
+    };
+    CHECK_EQ(mk::readersText(a, "allwinner"), "");
+    add("allwinner", "6.10", "6.10");
+    CHECK_EQ(mk::readersText(a, "allwinner"), "For: Verse, Era, InkPad 4 and most others · firmware 6.10");
+    add("allwinner", "6.8", "6.9");
+    CHECK_EQ(mk::readersText(a, "rk3566"), "For: Verse, Era, InkPad 4 and most others · firmware 6.8 – 6.10");
+    add("rk3566", "", "");
+    CHECK_EQ(mk::readersText(a, "rk3566"), "For: all readers");
+    CHECK_EQ(mk::readersText(a, "allwinner"), "For: all readers · firmware 6.8 – 6.10");
+    a.builds.assign(1, a.builds[2]);
+    a.builds[0].maxFirmware = "6.12";
+    CHECK_EQ(mk::readersText(a, "rk3566"), "For: InkPad One, Verta, PocketBook Q · firmware up to 6.12");
+
+    const mk::Device verta = mk::deviceFrom("rk3566", "U635.6.12.1004"), era = mk::deviceFrom("allwinner", "U700.6.10.1");
+    add("allwinner", "", "");
+    a.confirmed = {{"634", 1}};
+    CHECK(!mk::compatibility(a, verta).similar);
+    CHECK_EQ(mk::fitText(mk::compatibility(a, era)), "Should work, confirmed on a similar model");
+    a.tested = {"1030"};
+    CHECK(mk::compatibility(a, verta).similar);
+    a.confirmed["700"] = 1;
+    CHECK_EQ(mk::fitText(mk::compatibility(a, era)), "Tested on your model");
+}
+
 TEST(versions) {
     CHECK_EQ(mk::compareVersions("6.10", "6.9"), 1);
     CHECK_EQ(mk::compareVersions("v1.2", "1.2.0"), 0);

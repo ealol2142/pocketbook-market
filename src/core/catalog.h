@@ -121,6 +121,7 @@ struct Compatibility {
     Why why = Why::Platform;
     const Build* build = nullptr;  // the one to install; null when fit is No
     std::string firmware;          // the limit that is not met
+    bool similar = false;  // Fit::Likely, and it is confirmed on another model with the same processor
 };
 // The installed file by which the application is recognised, when installed from this build.
 std::string mainFile(const App& app, const Build& build);

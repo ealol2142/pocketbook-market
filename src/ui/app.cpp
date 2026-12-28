@@ -781,7 +781,8 @@ void Ui::drawDetail() {
     const Languages languages = languageNames(app->languages, lang_, 2);
     const bool known = !app->languages.empty();
     const std::string confirmed = confirmedModels(*app, 6);
-    text(rowFont, BLACK, fitText(c), known || !confirmed.empty() ? margin_ / 4 : margin_ / 2);
+    text(rowFont, BLACK, fitText(c), margin_ / 4);
+    text(subFont, DGRAY, readersText(*app, device_.platform), known || !confirmed.empty() ? margin_ / 8 : margin_ / 2);
     if (!confirmed.empty()) text(subFont, DGRAY, Tf("confirmed", confirmed.c_str()), known ? margin_ / 8 : margin_ / 2);
     if (known) {  // on one line, the language of the reader in bold
         const int h = height_ / 34;

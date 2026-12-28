@@ -8,6 +8,7 @@
 #include <cstring>
 #include <iterator>
 #include <memory>
+#include <set>
 #include <sstream>
 #include "cJSON.h"
 
@@ -204,9 +205,31 @@ std::string commentHeader(const Comment& c) {
     return out;
 }
 
+std::string readersText(const App& app, const std::string& platform) {
+    std::set<std::string> platforms;
+    for (const Build& b : app.builds) platforms.insert(b.platform);
+    if (platforms.empty()) return "";
+    std::string low, high;
+    bool anyLow = false, anyHigh = false;  // a package without the limit
+    for (const Build& b : app.builds) {
+        if (platforms.count(platform) && b.platform != platform) continue;
+        if (b.minFirmware.empty()) anyLow = true;
+        else if (low.empty() || compareVersions(b.minFirmware, low) < 0) low = b.minFirmware;
+        if (b.maxFirmware.empty()) anyHigh = true;
+        else if (high.empty() || compareVersions(b.maxFirmware, high) > 0) high = b.maxFirmware;
+    }
+    if (anyLow) low.clear();
+    if (anyHigh) high.clear();
+    const std::string out = T(platforms.size() > 1 ? "readers_all" : *platforms.begin() == "rk3566" ? "readers_rk3566" : "readers_most");
+    if (low.empty() && high.empty()) return out;
+    return out + " · " + (high.empty()  ? Tf("firmware_from", low.c_str())
+                          : low.empty() ? Tf("firmware_to", high.c_str())
+                                        : Tf("firmware_range", low == high ? low.c_str() : (low + " – " + high).c_str()));
+}
+
 std::string fitText(const Compatibility& c) {
     if (c.fit == Fit::Tested) return T("fit_tested");
-    if (c.fit == Fit::Likely) return T("fit_likely");
+    if (c.fit == Fit::Likely) return T(c.similar ? "fit_similar" : "fit_likely");
     if (c.why == Why::FirmwareOld) return Tf("fit_old", c.firmware.c_str());
     if (c.why == Why::FirmwareNew) return Tf("fit_new", c.firmware.c_str());
     return T("fit_platform");
