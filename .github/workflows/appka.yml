@@ -1,8 +1,9 @@
 name: Proposed application
 
 # The form "Add an application" is checked by itself and the result is written under it. When the owner gives it the
-# label "approved", the application goes into the next catalogue, the branch "novy-katalog". It reaches the readers only
-# after a person signs that catalogue.
+# label "approved", the application goes into the next catalogue, the branch "novy-katalog", and into its list
+# catalog/approved.json. The robot (own-updates.yml) then offers it to the markets since 0.6.9 at once, the older ones get
+# it after a person signs that catalogue.
 on:
   issues:
     types: [opened, edited, reopened, labeled]
@@ -55,6 +56,7 @@ jobs:
     timeout-minutes: 20
     concurrency: updates
     permissions:
+      actions: write  # starts own-updates.yml
       contents: write
       issues: write
     steps:
@@ -73,11 +75,14 @@ jobs:
           APP: ${{ steps.propose.outputs.app }}
         run: |
           if [ -n "$APP" ]; then
+            python3 tools/approve_app.py "$APP"
             git add catalog
             git commit -qm "New application: $APP" -m "Closes #$NUMBER"
             git push -q origin novy-katalog
-            { echo; echo "**Accepted.** The application is in the next catalogue and readers get it once that is signed."; } >> report.md
+            { echo; echo "**Accepted.** Readers with the market 0.6.9 or newer get the application within an hour, the older ones with the next signed catalogue."; } >> report.md
+            gh workflow run own-updates.yml --ref main
           else
             gh issue edit "$NUMBER" --remove-label approved
           fi
           gh issue comment "$NUMBER" --body-file report.md
+          [ -z "$APP" ] || gh issue close "$NUMBER"

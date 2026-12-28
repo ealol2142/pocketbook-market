@@ -3,10 +3,12 @@
 ## An application of somebody else
 The author fills in the form "Add an application". `.github/workflows/appka.yml` checks the package
 (`tools/propose_app.py`) and writes the result under the form. The label `approved`, given by the owner of the repository,
-puts the application into the branch `novy-katalog`, where the daily check puts new versions too. Then the catalogue has
-to be signed and `main` moved to that branch, which closes the form by itself. The icon comes from the link in the form,
+puts the application into the branch `novy-katalog`, where the daily check puts new versions too, and into its list
+`catalog/approved.json` (`tools/approve_app.py`), closes the form and starts the robot. The robot offers the application to
+the markets since 0.6.9 at once; the older ones get it after the catalogue is signed and `main` moved to that branch. The icon comes from the link in the form,
 else from the package, else it is drawn by the category. The description is in English only; translations and a better
-icon can be added before signing.
+icon can be added to that branch later, the robot takes them over. Only the owner decides what is in `approved.json`.
+To withdraw an application that is not signed yet, take it out of that list.
 
 ## Adding or changing an application
 1. Edit `catalog/apps/<id>.json` and add the icon `catalog/icons/<id>.png` (100 × 100 points, gray). An application that
@@ -66,7 +68,7 @@ They need no signature: the readers show them together with those from the forms
   To look at it: `python3 tools/make_site.py <folder with those files, may be empty> /tmp/site`
 
 ## New versions without a signature
-A person signs an application once, when it comes into the catalogue. A robot brings its new versions: the release on GitHub
+The owner approves an application once, when it comes into the catalogue. A robot brings its new versions: the release on GitHub
 is the approval. `.github/workflows/own-updates.yml` runs every half an hour and after a release of the market, checks the
 packages with the code of the market and signs `own.json` with a key of its own into the branch `own-updates`. The market
 takes from it only the version, the news, the address, the size and the SHA-256 (`addOwnUpdates` in `src/core/catalog.h`).
@@ -74,6 +76,10 @@ Which files belong to the application, its entry in the menu and the firmware it
 - `apps`: the market, Brogue, Knihovníček and Checkers and their repositories (`OWN` in `src/core/catalog.cpp`), since 0.5.5.
 - `others`: all the other applications, since 0.6.1. The package must be a release of the same repository as in the signed
   catalogue, otherwise the reader leaves the entry out.
+- `added`: whole applications from `catalog/approved.json` of the branch `novy-katalog` that wait for the signature, since
+  0.6.9. All their packages must be releases of the repository named as `source`; the reader leaves out one whose id,
+  program or entry in the menu belongs to another application. So whoever controls the GitHub account of the owner can
+  add an application, but not change what a signed one is.
 - `dates`: since when the catalogue has each application and its version, for the list "What is new", since 0.6.1. The robot
   keeps them itself; `catalog/dates.json` only holds those from the time before.
 - `refused`: versions that did not pass the check. The reader keeps the older one, and the daily check

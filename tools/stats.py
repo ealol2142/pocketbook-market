@@ -20,7 +20,9 @@ INSTALL_LINE = re.compile(r"\bunzip\b|\bunpack\b|pick the zip|sha256sums|applica
 
 
 def offered(catalog, own):
-    """The applications of the signed catalogue in the versions that the robot has put on top of it."""
+    """The applications of the signed catalogue and those added by the robot, in the versions that it has put on top."""
+    signed = {a["id"] for a in catalog["apps"]}
+    catalog["apps"] += [a for a in own.get("added", []) if a["id"] not in signed]
     published = {a["id"]: a for a in own.get("apps", []) + own.get("others", [])}
     for app in catalog["apps"]:
         p = published.get(app["id"])

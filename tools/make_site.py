@@ -91,8 +91,12 @@ def row(app, date, count, feedback):
 </details>'''
 
 
+def icon(app):
+    return os.path.join(root, "catalog", "icons", app["id"] + ".png")
+
+
 def make(catalog, own, feedback, counts, target):
-    apps = [a for a in stats.offered(catalog, own) if a["category"] in CATEGORIES]
+    apps = [a for a in stats.offered(catalog, own) if a["category"] in CATEGORIES and os.path.exists(icon(a))]
     dates = own.get("dates", {})
     apps.sort(key=lambda a: (-counts.get(a["id"], {}).get("downloads", 0), english(a["name"]).lower()))
     rows = [row(a, dates.get(a["id"], {}), counts.get(a["id"], {}), feedback.get(a["id"], {})) for a in apps]
@@ -105,7 +109,7 @@ def make(catalog, own, feedback, counts, target):
     for folder in ("icons", "shots", "images"):
         os.makedirs(os.path.join(target, folder), exist_ok=True)
     for a in apps:
-        shutil.copy(os.path.join(root, "catalog", "icons", a["id"] + ".png"), os.path.join(target, "icons"))
+        shutil.copy(icon(a), os.path.join(target, "icons"))
         for p in glob.glob(os.path.join(root, "catalog", "shots", a["id"] + "-[0-9].png")):
             shutil.copy(p, os.path.join(target, "shots"))
     for name in ("icon", "home-en", "list-en", "detail-en", "share"):

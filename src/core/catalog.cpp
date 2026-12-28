@@ -190,6 +190,21 @@ bool readApp(const cJSON* j, App& a, std::string& err) {
     return err.empty();
 }
 
+// Whether the robot may offer a, which nobody has signed: all its packages are releases of its own repository on GitHub,
+// and nothing of it stands in the place of another application.
+bool mayBeAdded(const App& a, const std::vector<App>& apps) {
+    if (ownApp(a.id)) return false;
+    for (const Build& b : a.builds)
+        if (!sameRepository(a.source + "/releases/download/", b.url)) return false;
+    for (const App& other : apps) {
+        if (other.id == a.id || toLower(other.main) == toLower(a.main)) return false;
+        for (const MenuItem& m : a.menu)
+            for (const MenuItem& o : other.menu)
+                if (m.id == o.id || toLower(m.path) == toLower(o.path)) return false;
+    }
+    return true;
+}
+
 // true when firmware is above max, whose sub-versions still belong to it ("6.10" covers 6.10.3425)
 bool above(const std::string& firmware, const std::string& max) {
     return compareVersions(firmware, max) > 0 && !startsWith(firmware, max + ".");
@@ -335,6 +350,11 @@ bool addOwnUpdates(const std::string& json, const std::string& minisig, const st
                 return false;
             }
         }
+    }
+    cJSON_ArrayForEach(j, item(root.get(), "added")) {
+        App a;
+        std::string why;
+        if (readApp(j, a, why) && mayBeAdded(a, apps)) apps.push_back(a);
     }
     cJSON_ArrayForEach(j, item(root.get(), "others"))
         for (App& a : apps)

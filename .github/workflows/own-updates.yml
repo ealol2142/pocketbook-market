@@ -2,7 +2,9 @@ name: Own updates
 
 # New versions of the applications get to the readers without a person, who signs an application only once, when it comes
 # into the catalogue. The robot checks the packages and signs only the versions, addresses and hashes, with its own key.
-# A reader takes nothing else from it, and only releases of the same repository, see addOwnUpdates in src/core/catalog.h. The result is in the branch "own-updates", main is not touched.
+# A reader takes nothing else from it, and only releases of the same repository, see addOwnUpdates in src/core/catalog.h.
+# Since the market 0.6.9 it also adds the applications that the owner has approved on GitHub (appka.yml) and that still wait
+# for the signature in the branch "novy-katalog". The result is in the branch "own-updates", main is not touched.
 on:
   schedule:
     - cron: "7,37 * * * *"
@@ -44,6 +46,12 @@ jobs:
           if [ -n "$(git ls-remote --heads origin own-updates)" ]; then
             git fetch -q --depth 1 origin own-updates
             git show FETCH_HEAD:own.json > "$RUNNER_TEMP/last/own.json"
+          fi
+          # only data is taken from the branch, the programs are those of main
+          if [ -n "$(git ls-remote --heads origin novy-katalog)" ]; then
+            git fetch -q --depth 1 origin novy-katalog
+            git show FETCH_HEAD:catalog/catalog.json > "$RUNNER_TEMP/last/next.json"
+            git show FETCH_HEAD:catalog/approved.json > "$RUNNER_TEMP/last/approved.json" || rm "$RUNNER_TEMP/last/approved.json"
           fi
           cmake -B build && cmake --build build -j --target check_catalog robot_sign
           python3 tools/own_updates.py "$RUNNER_TEMP/last/own.json" "$RUNNER_TEMP/new"

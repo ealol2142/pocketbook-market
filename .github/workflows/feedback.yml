@@ -39,7 +39,8 @@ jobs:
             git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/last"
             if [ -e "$RUNNER_TEMP/last/votes.json" ]; then cp "$RUNNER_TEMP/last/votes.json" "$RUNNER_TEMP/new/"; fi
           fi
-          python3 tools/feedback.py "$GITHUB_REPOSITORY" "$RUNNER_TEMP/new/feedback.json" "$RUNNER_TEMP/new/votes.json"
+          git fetch -q --depth 1 origin own-updates && git show FETCH_HEAD:own.json > "$RUNNER_TEMP/own.json"
+          python3 tools/feedback.py "$GITHUB_REPOSITORY" "$RUNNER_TEMP/new/feedback.json" "$RUNNER_TEMP/new/votes.json" "$RUNNER_TEMP/own.json"
       - run: |
           if diff -rq "$RUNNER_TEMP/last" "$RUNNER_TEMP/new"; then echo "Nothing new"; exit; fi
           git config user.name "github-actions[bot]"
