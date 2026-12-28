@@ -1,9 +1,12 @@
 """Puts what users say about the applications together for the market: .github/workflows/feedback.yml.
 
-Usage: GH_TOKEN=... python3 tools/feedback.py <owner/repo> <feedback.json to write>
+Usage: GH_TOKEN=... python3 tools/feedback.py <owner/repo> <feedback.json to write> <votes.json to read and write>
 Reads the forms "It works for me" (label "works") and "Comment" (label "comment"). A confirmation counts by itself, once
 for each account, application and model. A text is shown only when the owner gave the form the label "approved" and its
 author has not edited it since; after an edit the label is taken away. A form closed as not planned does not count.
+The market also sends confirmations itself, without an account, as messages to WORKS_URL (confirmation in src/core/view.h),
+which keeps them for 12 hours; votes.json holds those taken over: {application: {model: [identifiers]}}. Anybody can write
+there, so every message is checked and one run takes over at most MAX_NEW for an application and model.
 Confirmations from elsewhere, such as Reddit, are written by hand into catalog/confirmed.json.
 What is done with gets closed, so the open ones are those that wait for the owner.
 The file is not signed: the readers only show it, as plain text (addFeedback in src/core/catalog.h).
@@ -13,6 +16,8 @@ import glob, json, os, re, sys, unicodedata, urllib.request
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIELDS = ("Application", "Reader model", "Firmware", "Version of the application", "Comment")
 MAX_TEXT, MAX_COMMENTS = 400, 20
+WORKS_URL = "https://ntfy.sh/pb-community-market-works"  # as in src/core/brand.h
+MAX_NEW, MAX_VOTES, MAX_ANSWER = 5, 500, 10_000_000
 QUERY = """query($owner: String!, $name: String!, $after: String) {
   repository(owner: $owner, name: $name) {
     issues(first: 100, after: $after, labels: ["works", "comment"], orderBy: {field: CREATED_AT, direction: ASC}) {
@@ -85,6 +90,57 @@ def names():
     return out
 
 
+def messages():
+    """The texts sent by the readers; without the service only those taken over before count."""
+    try:
+        r = urllib.request.Request(WORKS_URL + "/json?poll=1", headers={"User-Agent": "pocketbook-market"})
+        with urllib.request.urlopen(r, timeout=60) as answer:
+            lines = answer.read(MAX_ANSWER).decode("utf-8", "replace").splitlines()
+    except OSError as e:
+        print("::warning::The confirmations of the readers could not be read:", e)
+        return []
+    out = []
+    for line in lines:
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(entry, dict) and entry.get("event") == "message":
+            out.append(entry.get("message"))
+    return out
+
+
+def take(votes, texts, known):
+    """Adds the valid new messages to votes and returns how many there were."""
+    new = {}
+    for text in texts:
+        try:
+            vote = json.loads(text)
+        except (TypeError, ValueError, RecursionError):
+            continue
+        if not isinstance(vote, dict) or vote.get("format") != 1:
+            continue
+        app, reader, firmware, number = (vote.get(k) if isinstance(vote.get(k), str) else "" for k in ("app", "model", "firmware", "id"))
+        if app not in known.values() or not re.fullmatch(r"[0-9]{3,4}(k3|-[0-9])?", reader) or \
+                not re.fullmatch(r"6(\.[0-9]{1,6}){1,3}", firmware) or not re.fullmatch(r"[0-9a-f]{16}", number):
+            continue
+        numbers = votes.setdefault(app, {}).setdefault(reader, [])
+        if number not in numbers and new.get((app, reader), 0) < MAX_NEW and len(numbers) < MAX_VOTES:
+            numbers.append(number)
+            new[app, reader] = new.get((app, reader), 0) + 1
+    return sum(new.values())
+
+
+def add(elsewhere, votes):
+    out = {app: dict(works) for app, works in elsewhere.items()}
+    for app, readers in votes.items():
+        for reader, numbers in readers.items():
+            if numbers:
+                works = out.setdefault(app, {})
+                works[reader] = works.get(reader, 0) + len(numbers)
+    return out
+
+
 def collect(found, known, elsewhere=None):
     """(contents of feedback.json, {number: what to do with the issue: "close" or "again"})
 
@@ -122,9 +178,16 @@ def collect(found, known, elsewhere=None):
     return {"format": 1, "apps": dict(sorted(apps.items()))}, todo
 
 
-def main(repo, target):
+def main(repo, target, votes_path):
+    votes, known = {}, names()
+    if os.path.exists(votes_path):
+        with open(votes_path, encoding="utf-8") as f:
+            votes = json.load(f)
+    print(take(votes, messages(), known), "new confirmations from the readers")
+    with open(votes_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(votes, indent=1, sort_keys=True) + "\n")
     with open(os.path.join(root, "catalog", "confirmed.json"), encoding="utf-8") as f:
-        result, todo = collect(issues(repo), names(), json.load(f))
+        result, todo = collect(issues(repo), known, add(json.load(f), votes))
     with open(target, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
     for number, what in todo.items():
@@ -139,4 +202,4 @@ def main(repo, target):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

@@ -87,6 +87,10 @@ private:
     void drawShot();
     void openWeb(const std::string& url);  // in the browser of the reader, else as a QR code
     void openFeedback(const std::string& appId);  // about an application, or MARKET_ID
+    void askConfirm(const std::string& appId);  // "It works for me", sent by the reader itself
+    void sendConfirmation(const std::string& appId);
+    static bool confirmedHere(const std::string& appId);
+    static void addOwnConfirmations(Catalog& catalog);  // until the collected ones have them
     void showForm(Feedback kind, const char* text);  // about feedbackId_
     bool askWorks();  // about an application installed a few days ago; false when there is none
     void showAddress(const std::string& text, const std::string& url);  // as a QR code for a phone

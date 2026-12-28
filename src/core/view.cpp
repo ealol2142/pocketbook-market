@@ -6,10 +6,13 @@
 #include <cmath>
 #include <cstring>
 #include <iterator>
+#include <memory>
 #include <sstream>
+#include "cJSON.h"
 
 #include "i18n.h"
 #include "qr.h"
+#include "sha256.h"
 #include "util.h"
 
 namespace mk {
@@ -172,6 +175,19 @@ std::string confirmedModels(const App& app, size_t max) {
     }
     if (models.size() > max) out += " +" + std::to_string(models.size() - max);
     return out;
+}
+
+std::string confirmation(const std::string& app, const std::string& version, const Device& device, const std::string& secret) {
+    if (device.model.empty() || secret.empty()) return "";
+    std::unique_ptr<cJSON, void (*)(cJSON*)> root(cJSON_CreateObject(), cJSON_Delete);
+    cJSON_AddNumberToObject(root.get(), "format", 1);
+    cJSON_AddStringToObject(root.get(), "app", app.c_str());
+    cJSON_AddStringToObject(root.get(), "version", version.c_str());
+    cJSON_AddStringToObject(root.get(), "model", device.model.c_str());
+    cJSON_AddStringToObject(root.get(), "firmware", device.firmware.c_str());
+    cJSON_AddStringToObject(root.get(), "id", sha256Hex(secret + "\n" + app + "\n" + device.model).substr(0, 16).c_str());
+    std::unique_ptr<char, void (*)(void*)> text(cJSON_PrintUnformatted(root.get()), cJSON_free);
+    return text ? text.get() : "";
 }
 
 int reviewCount(const App& app) {

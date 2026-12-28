@@ -43,6 +43,12 @@ is shown only after the owner gives its form the label `approved`; an edit takes
 hides the text, and closing a form as "not planned" takes its confirmation out. Finished forms are closed by the robot, so
 the open ones wait for the owner. The file is not signed: it can show a text or "tested", never change what gets installed.
 
+The market also sends "It works on my reader" itself, without an account: the application, its version, the model, the
+firmware and a hash that lets it count once (`confirmation` in `src/core/view.h`) go to a public topic of
+[ntfy.sh](https://ntfy.sh), which keeps them for 12 hours. The workflow collects them every half an hour into `votes.json`
+in the branch `feedback`. Anybody can send there, so the robot checks the values and takes over at most five new ones for
+an application and model at a time. To remove false ones, delete them from `votes.json` once the topic has forgotten them.
+
 Confirmations that came another way, such as on Reddit, go into `catalog/confirmed.json` (application, model, number of users).
 They need no signature: the readers show them together with those from the forms.
 

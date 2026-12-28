@@ -1,11 +1,11 @@
 {
-  "version": "0.6.4",
-  "sk": "Počet stiahnutí je aj pri každej appke. Po aktualizácii si market nové údaje stiahne hneď.",
-  "cs": "Počet stažení je i u každé aplikace. Po aktualizaci si market nové údaje stáhne hned.",
-  "en": "The number of downloads is also on the page of each app. After an update the market gets the new data at once.",
-  "de": "Die Zahl der Downloads steht auch auf der Seite jeder App. Nach einem Update lädt der Market die neuen Daten sofort.",
-  "pl": "Liczba pobrań jest też na stronie każdej aplikacji. Po aktualizacji market od razu pobiera nowe dane.",
-  "fr": "Le nombre de téléchargements figure aussi sur la page de chaque app. Après une mise à jour, le market récupère aussitôt les nouvelles données.",
-  "es": "El número de descargas aparece también en la página de cada app. Tras una actualización, el market obtiene los datos nuevos enseguida.",
-  "it": "Il numero di download è anche nella pagina di ogni app. Dopo un aggiornamento il market scarica subito i nuovi dati."
+  "version": "0.6.5",
+  "sk": "Že appka funguje na vašej čítačke, potvrdíte priamo v markete, bez účtu a bez mobilu. Hodnotenia ukazujú aj potvrdené modely.",
+  "cs": "Že aplikace funguje na vaší čtečce, potvrdíte přímo v marketu, bez účtu a bez mobilu. Hodnocení ukazují i potvrzené modely.",
+  "en": "Confirm right in the market that an app works on your reader, no account or phone needed. Reviews also show the confirmed models.",
+  "de": "Bestätigen Sie direkt im Market, dass eine App auf Ihrem Reader läuft, ohne Konto und Handy. Die Bewertungen zeigen auch die bestätigten Modelle.",
+  "pl": "Potwierdź wprost w markecie, że aplikacja działa na Twoim czytniku, bez konta i telefonu. Oceny pokazują też potwierdzone modele.",
+  "fr": "Confirmez directement dans le market qu’une app fonctionne sur votre liseuse, sans compte ni téléphone. Les avis montrent aussi les modèles confirmés.",
+  "es": "Confirme en el propio market que una app funciona en su lector, sin cuenta ni móvil. Las opiniones muestran también los modelos confirmados.",
+  "it": "Confermi direttamente nel market che un’app funziona sul suo lettore, senza account né telefono. Le recensioni mostrano anche i modelli confermati."
 }

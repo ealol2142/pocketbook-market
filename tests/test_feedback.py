@@ -1,5 +1,5 @@
 """python3 tests/test_feedback.py"""
-import os, sys, unittest
+import json, os, sys, unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 import feedback
@@ -33,6 +33,21 @@ class Feedback(unittest.TestCase):
     def test_confirmations_from_elsewhere(self):
         result, _ = feedback.collect([issue(1, "works")], KNOWN, {"brogue": {"634": 2, "700": 1}, "gone": {"700": 1}})
         self.assertEqual(result["apps"], {"brogue": {"works": {"634": 3, "700": 1}}})
+
+    def test_confirmations_sent_by_the_readers(self):
+        def vote(**more):
+            return json.dumps({"format": 1, "app": "brogue", "version": "0.3.10", "model": "634", "firmware": "6.10.3425",
+                               "id": "0123456789abcdef", **more})
+        votes = {"market": {"700": ["f" * 16]}}
+        bad = [None, "hello", "[]", "5", "[" * 100000, vote(app="gone"), vote(app=[]), vote(model="<b>"), vote(model="634\n"),
+               vote(firmware="5.1"), vote(id="x"), vote(format=2)]
+        self.assertEqual(feedback.take(votes, bad + [vote(), vote(), vote(model="743k3")], KNOWN), 2)
+        self.assertEqual(feedback.take(votes, [vote()], KNOWN), 0)
+        self.assertEqual(votes, {"market": {"700": ["f" * 16]}, "brogue": {"634": ["0123456789abcdef"], "743k3": ["0123456789abcdef"]}})
+        flood = [vote(id=f"{i:016x}") for i in range(100)]
+        self.assertEqual(feedback.take(votes, flood, KNOWN), feedback.MAX_NEW)
+        self.assertEqual(feedback.add({"market": {"700": 1}}, {"market": {"700": ["a"], "710": ["b"]}, "brogue": {"634": []}}),
+                         {"market": {"700": 2, "710": 1}})
 
     def test_text_waits_for_approval(self):
         result, todo = feedback.collect([issue(1, "comment", text="Good"), issue(2, "works", text="Runs well")], KNOWN)

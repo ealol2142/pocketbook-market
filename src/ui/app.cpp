@@ -10,6 +10,7 @@
 #include <cstdarg>
 #include <cstdio>
 #include <ctime>
+#include <fstream>
 #include <map>
 #include <sstream>
 
@@ -48,6 +49,8 @@ const std::string STATS_PATH = CONFIG + "/stats.json";
 const std::string CHECKED_PATH = CONFIG + "/checked";  // time of the last quiet check
 const std::string AUTO_PATH = CONFIG + "/auto_refresh";  // "0": the catalogue is refreshed only by hand
 const std::string ASKED_PATH = CONFIG + "/asked.txt";  // see askAbout in view.h
+const std::string SECRET_PATH = CONFIG + "/secret";      // see confirmation in view.h
+const std::string WORKS_PATH = CONFIG + "/works.txt";   // the applications confirmed here, each with the model
 const std::string SEEN_PATH = CONFIG + "/news_seen";   // the newest time in the list of news when it was last open
 const std::string OFFERED_PATH = CONFIG + "/list_offered";  // the installation of the list was offered at the start
 const char* const APP_LIST = "/PB Community Market apps.list";  // in the root, for USB; a .txt would be among the books
@@ -252,6 +255,7 @@ void Ui::loadCatalog() {
     }
     addOwn(catalog_);
     if (readFile(FEEDBACK_PATH, json)) addFeedback(json, catalog_);
+    addOwnConfirmations(catalog_);
     if (readFile(STATS_PATH, json)) addStats(json, catalog_);
     appLog("catalogue %lld, %d apps", catalog_.serial, static_cast<int>(catalog_.apps.size()));
 }
@@ -295,6 +299,7 @@ bool Ui::fetchCatalog(const std::atomic<bool>* cancel, long long current, Catalo
     }
     if (get(FEEDBACK_URL, json) && addFeedback(json, out)) writeFileAtomic(FEEDBACK_PATH, json);
     else if (readFile(FEEDBACK_PATH, json)) addFeedback(json, out);
+    addOwnConfirmations(out);
     if (get(STATS_URL, json) && addStats(json, out)) writeFileAtomic(STATS_PATH, json);
     else if (readFile(STATS_PATH, json)) addStats(json, out);
     err.clear();
@@ -515,12 +520,19 @@ void Ui::buildRows() {
         };
         const App* about = catalog_.find(feedbackId_);
         const bool market = feedbackId_ == MARKET_ID;
+        const int count = about ? reviewCount(*about) : 0;
+        if (about && !about->confirmed.empty())
+            rows_.push_back({T("confirmed_on"), confirmedModels(*about, 5), Icon::Check, nullptr, "", -1, "",
+                             count - static_cast<int>(about->comments.size())});
+        if (!count) rows_.push_back({T("no_reviews"), "", Icon::Reviews, nullptr, ""});
         if (about && !about->comments.empty())
             rows_.push_back({T("comments"), "", Icon::Info, [this] {
                 commentPage_ = 0;
                 open(Screen::Comments);
             }, "", -1, "", static_cast<int>(about->comments.size())});
-        if (market || (about && stateOf(*about) != State::None)) form("works_question", Icon::Check, Feedback::Works, "works_text");
+        if (confirmedHere(feedbackId_)) rows_.push_back({T("works_here"), T("works_done"), Icon::Check, nullptr, ""});
+        else if (market || (about && stateOf(*about) != State::None))
+            rows_.push_back({T("works_here"), T("works_tap"), Icon::Check, [this] { askConfirm(feedbackId_); }, ""});
         form("write_comment", Icon::Plus, Feedback::Comment, "comment_text");
         form("report_bug", Icon::Info, Feedback::Bug, "bug_text");
         if (about && !market)
@@ -929,6 +941,76 @@ void Ui::openFeedback(const std::string& appId) {
     open(Screen::Feedback);
 }
 
+bool Ui::confirmedHere(const std::string& appId) {
+    std::string saved;
+    readFile(WORKS_PATH, saved);
+    std::istringstream lines(saved);
+    for (std::string id, model; lines >> id >> model;)
+        if (id == appId) return true;
+    return false;
+}
+
+void Ui::addOwnConfirmations(Catalog& catalog) {
+    std::string saved;
+    readFile(WORKS_PATH, saved);
+    std::istringstream lines(saved);
+    for (std::string id, model; lines >> id >> model;)
+        for (App& a : catalog.apps)
+            if (a.id == id) a.confirmed.insert({model, 1});
+}
+
+void Ui::askConfirm(const std::string& appId) {
+    const App* a = catalog_.find(appId);
+    if (device_.model.empty() || !a) return showForm(Feedback::Works, "works_text");
+    dialog(ICON_QUESTION, Tf("works_ask", pick(a->name, lang_).c_str(), orUnknown(GetDeviceModel()).c_str()), T("works_send"), T("cancel"),
+           nullptr, [this, appId](int b) {
+        if (b == 1) sendConfirmation(appId);
+        else draw();
+    });
+}
+
+void Ui::sendConfirmation(const std::string& appId) {
+    const App* a = catalog_.find(appId);
+    if (!a) return;
+    std::string secret;
+    if (!readFile(SECRET_PATH, secret) || secret.size() < 32) {
+        char random[16];
+        std::ifstream source("/dev/urandom", std::ios::binary);
+        if (!source.read(random, sizeof random)) return error("read: urandom");
+        secret = sha256Hex(std::string(random, sizeof random));
+        if (!makeDirs(CONFIG) || !writeFileAtomic(SECRET_PATH, secret)) return error("write: secret");
+    }
+    if (!online()) return;
+    const std::string body = confirmation(appId, appId == MARKET_ID ? MK_VERSION : installer_.version(*a), device_, secret);
+    appLog("confirmation: %s", body.c_str());
+    run(T("works_sending"), [body](Task& t, std::string& err) {
+        Http http;
+        http.setCancel(&t.cancel);
+        HttpResponse r;
+        // Firebase: no - it need not go to phones through Google
+        if (!http.request("POST", WORKS_URL, {"Content-Type: text/plain", "Firebase: no"}, body, 30, r, err)) return false;
+        if (r.code != 200) err = "HTTP " + std::to_string(r.code);
+        return r.code == 200;
+    }, [this, appId](bool ok, const std::string& err) {
+        if (!ok) {
+            draw();
+            if (err == "cancelled") return;
+            appLog("error: %s", err.c_str());
+            return dialog(ICON_ERROR, T("works_failed"), T("works_phone"), T("close"), nullptr, [this, appId](int b) {
+                feedbackId_ = appId;
+                if (b == 1) showForm(Feedback::Works, "works_text");
+                else draw();
+            });
+        }
+        std::string saved;
+        readFile(WORKS_PATH, saved);
+        writeFileAtomic(WORKS_PATH, saved + appId + " " + device_.model + "\n");
+        addOwnConfirmations(catalog_);
+        draw();
+        info(ICON_INFORMATION, T("works_thanks"));
+    });
+}
+
 void Ui::showForm(Feedback kind, const char* text) {
     const App* a = catalog_.find(feedbackId_);
     const std::string version = feedbackId_ == MARKET_ID ? MK_VERSION : a ? installer_.version(*a) : "";
@@ -959,7 +1041,7 @@ bool Ui::askWorks() {
     if (!app) return false;
     dialog(ICON_QUESTION, Tf("ask_works", pick(app->name, lang_).c_str()), T("works_yes"), T("works_no"), T("close"), [this, id](int b) {
         feedbackId_ = id;
-        if (b == 1) showForm(Feedback::Works, "works_text");
+        if (b == 1) askConfirm(id);
         else if (b == 2) showForm(Feedback::Bug, "bug_text");
         else draw();
     });

@@ -70,6 +70,9 @@ struct Languages {
 Languages languageNames(const std::vector<std::string>& codes, const std::string& current, size_t max);
 // "PB634 (3), PB635": the models on which users say it works, the most confirmed first, at most max of them.
 std::string confirmedModels(const App& app, size_t max);
+// What the reader sends to WORKS_URL. secret: random, never sent; the hash made of it lets a confirmation count once and does
+// not tell which ones came from the same reader. "" when the model is not known.
+std::string confirmation(const std::string& app, const std::string& version, const Device& device, const std::string& secret);
 // Confirmations and comments together.
 int reviewCount(const App& app);
 // The line above a comment: "anna · PB634 · 0.3.10 · 2026-12-27", without what is not known.

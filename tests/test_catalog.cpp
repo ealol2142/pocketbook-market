@@ -330,6 +330,12 @@ TEST(feedback_of_users) {
     CHECK_EQ(mk::confirmedModels(a, 6), "PB743K3 (2), PB635");
     CHECK_EQ(mk::confirmedModels(a, 1), "PB743K3 (2) +1");
     CHECK_EQ(mk::reviewCount(a), 4);
+    const mk::Device reader = mk::deviceFrom("allwinner", "U634.6.10.3425");
+    const std::string sent = mk::confirmation("notes", "1.2", reader, "secret");
+    CHECK_EQ(sent.substr(0, sent.size() - 18), R"({"format":1,"app":"notes","version":"1.2","model":"634","firmware":"6.10.3425","id":")");
+    CHECK_EQ(mk::confirmation("notes", "1.2", reader, "secret"), sent);  // counts once
+    CHECK(mk::confirmation("notes", "1.2", reader, "another") != sent);
+    CHECK_EQ(mk::confirmation("notes", "1.2", mk::deviceFrom("allwinner", "6.5.1"), "secret"), "");
     CHECK_EQ(mk::commentHeader(a.comments[0]), "anna · PB635 · 2026-12-27");
     CHECK_EQ(mk::reviewCount(*c.find("other")), 0);
     mk::Device d;

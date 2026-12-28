@@ -2,7 +2,10 @@ name: Feedback
 
 # Confirmations and approved comments from the forms get to the readers as feedback.json in the branch "feedback".
 # A comment is shown after the owner gives its form the label "approved", see tools/feedback.py.
+# The readers also send confirmations without an account, those are collected every half an hour.
 on:
+  schedule:
+    - cron: "22,52 * * * *"
   issues:
     types: [opened, edited, closed, reopened, deleted, labeled, unlabeled]
   push:
@@ -29,17 +32,21 @@ jobs:
           ref: main
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 tools/feedback.py "$GITHUB_REPOSITORY" "$RUNNER_TEMP/feedback.json"
-      - run: |
+        run: |
+          mkdir "$RUNNER_TEMP/last" "$RUNNER_TEMP/new"
           if [ -n "$(git ls-remote --heads origin feedback)" ]; then
             git fetch -q --depth 1 origin feedback
-            if git show FETCH_HEAD:feedback.json | cmp -s - "$RUNNER_TEMP/feedback.json"; then echo "Nothing new"; exit; fi
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/last"
+            if [ -e "$RUNNER_TEMP/last/votes.json" ]; then cp "$RUNNER_TEMP/last/votes.json" "$RUNNER_TEMP/new/"; fi
           fi
+          python3 tools/feedback.py "$GITHUB_REPOSITORY" "$RUNNER_TEMP/new/feedback.json" "$RUNNER_TEMP/new/votes.json"
+      - run: |
+          if diff -rq "$RUNNER_TEMP/last" "$RUNNER_TEMP/new"; then echo "Nothing new"; exit; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q --orphan feedback-new
           git rm -rfq --cached .
-          cp "$RUNNER_TEMP/feedback.json" .
-          git add -f feedback.json
+          cp "$RUNNER_TEMP"/new/*.json .
+          git add -f feedback.json votes.json
           git commit -qm "What users say about the applications"
           git push -q --force origin HEAD:feedback
