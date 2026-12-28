@@ -20,6 +20,7 @@
 {"row_likely", "Non confermata"},
 {"unsuitable", "Non adatte a questo lettore"},
 {"fit_tested", "Verificata sul suo modello"},
+{"fit_tested_firmware", "Verificata sul suo modello con il firmware %s"},
 {"fit_likely", "Dovrebbe funzionare, non confermato sul suo modello"},
 {"fit_similar", "Dovrebbe funzionare, confermato su un modello simile"},
 {"readers_most", "Per: Verse, Era, InkPad 4 e quasi tutti gli altri"},

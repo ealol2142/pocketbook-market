@@ -58,6 +58,7 @@ struct App {
     std::vector<MenuItem> menu;
     std::vector<Build> builds;
     std::vector<Shot> shots;
+    std::map<std::string, std::vector<std::string>> confirmedFirmware;  // {"634": {"6.8", "6.10"}}, rising; not all are known
     std::map<std::string, int> confirmed;  // models on which users say it works, and how many of them
     std::vector<Comment> comments;         // the newest first
     std::string released;                  // the day of its release on GitHub, "2026-12-26"; "" = not known
@@ -120,7 +121,7 @@ struct Compatibility {
     Fit fit = Fit::No;
     Why why = Why::Platform;
     const Build* build = nullptr;  // the one to install; null when fit is No
-    std::string firmware;          // the limit that is not met
+    std::string firmware;          // the limit that is not met; for Fit::Tested the one of the users, when only another than here
     bool similar = false;  // Fit::Likely, and it is confirmed on another model with the same processor
 };
 // The installed file by which the application is recognised, when installed from this build.

@@ -27,28 +27,42 @@ class Feedback(unittest.TestCase):
             issue(8, "works", by="spam", state="CLOSED", stateReason="NOT_PLANNED"),
             issue(9, "works", model="mine", firmware="new", by="dana"),
         ], KNOWN)
-        self.assertEqual(result["apps"], {"brogue": {"works": {"634": 2, "635": 1, "743k3": 1}}})
+        self.assertEqual(result["apps"], {"brogue": {"works": {"634": 2, "635": 1, "743k3": 1}, "firmware": {"634": ["6.10"], "635": ["6.12"]}}})
         self.assertEqual(todo, {n: "close" for n in (1, 2, 3, 4, 5, 7)})
 
     def test_confirmations_from_elsewhere(self):
         result, _ = feedback.collect([issue(1, "works")], KNOWN, {"brogue": {"634": 2, "700": 1}, "gone": {"700": 1}})
-        self.assertEqual(result["apps"], {"brogue": {"works": {"634": 3, "700": 1}}})
+        self.assertEqual(result["apps"], {"brogue": {"works": {"634": 3, "700": 1}, "firmware": {"634": ["6.10"]}}})
 
     def test_confirmations_sent_by_the_readers(self):
         def vote(**more):
             return json.dumps({"format": 1, "app": "brogue", "version": "0.3.10", "model": "634", "firmware": "6.10.3425",
                                "id": "0123456789abcdef", **more})
-        votes = {"market": {"700": ["f" * 16]}}
+        old = {"f" * 16: {"firmware": "6.8", "version": "1"}}
+        one = {"0123456789abcdef": {"firmware": "6.10.3425", "version": "0.3.10"}}
+        votes = {"market": {"700": dict(old)}}
         bad = [None, "hello", "[]", "5", "[" * 100000, vote(app="gone"), vote(app=[]), vote(model="<b>"), vote(model="634\n"),
                vote(firmware="5.1"), vote(id="x"), vote(format=2)]
         self.assertEqual(feedback.take(votes, bad + [vote(), vote(), vote(model="743k3")], KNOWN), True)
         self.assertEqual(feedback.take(votes, [vote()], KNOWN), False)
-        self.assertEqual(votes, {"market": {"700": ["f" * 16]}, "brogue": {"634": ["0123456789abcdef"], "743k3": ["0123456789abcdef"]}})
+        self.assertEqual(votes, {"market": {"700": old}, "brogue": {"634": one, "743k3": one}})
         flood = [vote(id=f"{i:016x}") for i in range(100)]
         self.assertTrue(feedback.take(votes, flood, KNOWN))
         self.assertEqual(len(votes["brogue"]["634"]), 1 + feedback.MAX_NEW)
         self.assertEqual(feedback.add({"market": {"700": 1}}, {"market": {"700": ["a"], "710": ["b"]}, "brogue": {"634": []}}),
                          {"market": {"700": 2, "710": 1}})
+
+    def test_firmware_of_the_confirmations(self):
+        self.assertEqual([feedback.short(f) for f in ("U634.6.10.3425", "6.8.1", "6.8", "U743K3.6.10.2854", "", "none", "5.17")],
+                         ["6.10", "6.8", "6.8", "6.10", "", "", ""])
+        votes = {"brogue": {"634": {"a": {"firmware": "6.10.1"}, "b": {"firmware": "6.8.2"}, "c": {"firmware": "6.10.2"}}}}
+        result, _ = feedback.collect([issue(1, "works", firmware="U634.6.9.1")], KNOWN, feedback.add({"market": {"700": 1}}, votes), votes)
+        self.assertEqual(result["apps"], {"brogue": {"works": {"634": 4}, "firmware": {"634": ["6.8", "6.9", "6.10"]}},
+                                          "market": {"works": {"700": 1}}})
+        vote = {"format": 1, "app": "brogue", "model": "634", "firmware": "6.10", "id": "0" * 16, "version": "<b>"}
+        taken = {}
+        feedback.take(taken, [json.dumps(vote)], KNOWN)
+        self.assertEqual(taken["brogue"]["634"]["0" * 16], {"firmware": "6.10", "version": ""})
 
     def test_a_reader_takes_its_confirmation_back(self):
         key = "a" * 64
@@ -62,7 +76,7 @@ class Feedback(unittest.TestCase):
 
     def test_text_waits_for_approval(self):
         result, todo = feedback.collect([issue(1, "comment", text="Good"), issue(2, "works", text="Runs well")], KNOWN)
-        self.assertEqual(result["apps"], {"brogue": {"works": {"634": 1}}})
+        self.assertEqual(result["apps"], {"brogue": {"works": {"634": 1}, "firmware": {"634": ["6.10"]}}})
         self.assertEqual(todo, {})
 
     def test_approved_text(self):

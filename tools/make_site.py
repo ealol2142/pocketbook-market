@@ -38,12 +38,12 @@ def languages(codes):
     return ", ".join(known[:MAX_LANGUAGES]) + (f" and {rest} more" if known and rest else "" if known else ", ".join(codes))
 
 
-def models(app, works):
+def models(app, works, firmware):
     """Those the owner of the market has tried and those confirmed by users."""
     counts = {m.lower(): 0 for m in app.get("tested", [])}
     for m, n in works.items():
         counts[m] = counts.get(m, 0) + n
-    return ", ".join("PB" + m.upper() for m in sorted(counts, key=lambda m: (-counts[m], m)))
+    return ", ".join("PB" + m.upper() + (f" (firmware {', '.join(firmware[m])})" if m in firmware else "") for m in sorted(counts, key=lambda m: (-counts[m], m)))
 
 
 def runs_on(app):
@@ -67,7 +67,7 @@ def runs_on(app):
 def row(app, date, count, feedback):
     name, summary = english(app["name"]), english(app["summary"])
     description = english(app.get("description", {}))
-    confirmed = models(app, feedback.get("works", {}))
+    confirmed = models(app, feedback.get("works", {}), feedback.get("firmware", {}))
     shots = sorted(glob.glob(os.path.join(root, "catalog", "shots", app["id"] + "-[0-9].png")))
     facts = [("Runs on", runs_on(app)), ("Confirmed on", confirmed or "nobody has confirmed it yet"),
              ("Languages", languages(app.get("languages", []))), ("Version", app["version"]),

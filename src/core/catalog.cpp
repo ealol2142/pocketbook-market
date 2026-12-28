@@ -358,10 +358,17 @@ bool addFeedback(const std::string& json, Catalog& catalog) {
     if (!cJSON_IsNumber(format) || format->valueint != 1 || !cJSON_IsObject(list)) return false;
     for (App& a : catalog.apps) {
         a.confirmed.clear();
+        a.confirmedFirmware.clear();
         a.comments.clear();
         const cJSON *entry = item(list, a.id.c_str()), *j = nullptr;
         cJSON_ArrayForEach(j, item(entry, "works"))
             if (j->string && cJSON_IsNumber(j) && j->valueint > 0) a.confirmed[toLower(j->string)] = j->valueint;
+        cJSON_ArrayForEach(j, item(entry, "firmware")) {
+            const cJSON* f = nullptr;
+            cJSON_ArrayForEach(f, j)
+                if (j->string && cJSON_IsString(f) && *f->valuestring && isFirmware(f->valuestring))
+                    a.confirmedFirmware[toLower(j->string)].push_back(f->valuestring);
+        }
         cJSON_ArrayForEach(j, item(entry, "comments")) {
             const Comment c = {str(j, "by"), str(j, "date"), str(j, "model"), str(j, "version"), str(j, "text")};
             if (!c.text.empty() && c.text.size() <= MAX_TEXT && a.comments.size() < MAX_COMMENTS) a.comments.push_back(c);
@@ -418,7 +425,16 @@ Compatibility compatibility(const App& app, const Device& device) {
             c.fit = Fit::Likely;
             for (const std::string& m : app.tested)
                 if (!device.model.empty() && toLower(m) == device.model) c.fit = Fit::Tested;
-            if (app.confirmed.count(device.model)) c.fit = Fit::Tested;
+            if (c.fit != Fit::Tested && app.confirmed.count(device.model)) {
+                c.fit = Fit::Tested;
+                const auto known = app.confirmedFirmware.find(device.model);
+                if (known != app.confirmedFirmware.end() && !device.firmware.empty()) {
+                    bool here = false;
+                    for (const std::string& f : known->second)
+                        here |= device.firmware == f || startsWith(device.firmware, f + ".");
+                    if (!here) c.firmware = known->second.back();
+                }
+            }
             if (c.fit == Fit::Likely) {
                 for (const std::string& m : app.tested) c.similar |= platformOf(toLower(m)) == device.platform;
                 for (const auto& m : app.confirmed) c.similar |= platformOf(m.first) == device.platform;

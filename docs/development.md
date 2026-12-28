@@ -46,7 +46,7 @@ the open ones wait for the owner. The file is not signed: it can show a text or 
 The market also sends "It works on my reader" itself, without an account: the application, its version, the model, the
 firmware and a hash that lets it count once (`confirmation` in `src/core/view.h`) go to a public topic of
 [ntfy.sh](https://ntfy.sh), which keeps them for 12 hours. The workflow collects them every half an hour into `votes.json`
-in the branch `feedback`. Anybody can send there, so the robot checks the values and takes over at most five new ones for
+in the branch `feedback`, with the firmware and the version of the application. Anybody can send there, so the robot checks the values and takes over at most five new ones for
 an application and model at a time. The reader can take its
 confirmation back; only it knows the key of which the public identifier is a hash. To remove false ones, delete them from `votes.json` once the topic has forgotten them.
 

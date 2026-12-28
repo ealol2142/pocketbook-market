@@ -522,7 +522,7 @@ void Ui::buildRows() {
         const bool market = feedbackId_ == MARKET_ID;
         const int count = about ? reviewCount(*about) : 0;
         if (about && !about->confirmed.empty())
-            rows_.push_back({T("confirmed_on"), confirmedModels(*about, 5), Icon::Check, nullptr, "", -1, "",
+            rows_.push_back({T("confirmed_on"), confirmedModels(*about, 4, true), Icon::Check, nullptr, "", -1, "",
                              count - static_cast<int>(about->comments.size())});
         if (!count) rows_.push_back({T("no_reviews"), "", Icon::Reviews, nullptr, ""});
         if (about && !about->comments.empty())

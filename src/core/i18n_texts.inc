@@ -23,6 +23,7 @@
 {"row_likely", "Not confirmed", "Neověřeno", "Neoverené"},
 {"unsuitable", "Not for this reader", "Nevhodné pro tuto čtečku", "Nevhodné pre túto čítačku"},
 {"fit_tested", "Tested on your model", "Ověřeno na vašem modelu", "Overené na vašom modeli"},
+{"fit_tested_firmware", "Tested on your model with firmware %s", "Ověřeno na vašem modelu s firmwarem %s", "Overené na vašom modeli s firmvérom %s"},
 {"fit_likely", "Should work, not confirmed on your model", "Mělo by fungovat, na vašem modelu nepotvrzeno", "Malo by fungovať, na vašom modeli nepotvrdené"},
 {"fit_similar", "Should work, confirmed on a similar model", "Mělo by fungovat, potvrzeno na podobném modelu", "Malo by fungovať, potvrdené na podobnom modeli"},
 {"readers_most", "For: Verse, Era, InkPad 4 and most others", "Pro: Verse, Era, InkPad 4 a většinu ostatních", "Pre: Verse, Era, InkPad 4 a väčšinu ostatných"},

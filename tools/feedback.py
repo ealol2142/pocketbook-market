@@ -5,7 +5,8 @@ Reads the forms "It works for me" (label "works") and "Comment" (label "comment"
 for each account, application and model. A text is shown only when the owner gave the form the label "approved" and its
 author has not edited it since; after an edit the label is taken away. A form closed as not planned does not count.
 The market also sends confirmations itself, without an account, as messages to WORKS_URL (confirmation in src/core/view.h),
-which keeps them for 12 hours; votes.json holds those taken over: {application: {model: [identifiers]}}. Anybody can write
+which keeps them for 12 hours; votes.json holds those taken over:
+{application: {model: {identifier: {firmware, version}}}}. Anybody can write
 there, so every message is checked and one run takes over at most MAX_NEW for an application and model. A reader takes its
 confirmation back with "undo": the key of which the public identifier is a hash, so nobody else can do it.
 Confirmations from elsewhere, such as Reddit, are written by hand into catalog/confirmed.json.
@@ -121,16 +122,17 @@ def take(votes, texts, known):
             continue
         if not isinstance(vote, dict) or vote.get("format") != 1:
             continue
-        app, reader, firmware, number = (vote.get(k) if isinstance(vote.get(k), str) else "" for k in ("app", "model", "firmware", "id"))
+        app, reader, firmware, number, version = (
+            vote.get(k) if isinstance(vote.get(k), str) else "" for k in ("app", "model", "firmware", "id", "version"))
         if app not in known.values() or not re.fullmatch(r"[0-9]{3,4}(k3|-[0-9])?", reader) or \
                 not re.fullmatch(r"6(\.[0-9]{1,6}){1,3}", firmware) or not re.fullmatch(r"[0-9a-f]{16}", number):
             continue
-        numbers = votes.setdefault(app, {}).setdefault(reader, [])
+        numbers = votes.setdefault(app, {}).setdefault(reader, {})
         if "undo" in vote:
             if hashlib.sha256(str(vote["undo"]).encode("utf-8", "replace")).hexdigest()[:16] == number and number in numbers:
-                numbers.remove(number)
+                del numbers[number]
         elif number not in numbers and new.get((app, reader), 0) < MAX_NEW and len(numbers) < MAX_VOTES:
-            numbers.append(number)
+            numbers[number] = {"firmware": firmware, "version": version if re.fullmatch(r"[\w.+-]{1,20}", version, re.A) else ""}
             new[app, reader] = new.get((app, reader), 0) + 1
     return json.dumps(votes) != before
 
@@ -145,11 +147,20 @@ def add(elsewhere, votes):
     return out
 
 
-def collect(found, known, elsewhere=None):
+def short(firmware):
+    """The part of a firmware that matters: "6.10.3425" -> "6.10"."""
+    m = re.search(r"(?<![\d.])6\.\d{1,3}(?!\d)", re.sub(r"^\D{0,3}\d{3,4}(K3|-\d)?\.", "", firmware, flags=re.I))
+    return m[0] if m else ""
+
+
+def collect(found, known, elsewhere=None, votes=None):
     """(contents of feedback.json, {number: what to do with the issue: "close" or "again"})
 
-    elsewhere: confirmations that did not come through the forms, {application: {model: how many users}}"""
+    elsewhere: confirmations that did not come through the forms, {application: {model: how many users}}
+    votes: those sent by the readers, counted in elsewhere already; here for the firmware"""
     counted, comments, todo = set(), {}, {}
+    firmware = {(app, reader, short(v["firmware"])) for app, readers in (votes or {}).items()
+                for reader, sent in readers.items() for v in sent.values()}
     for issue in found:
         if issue["stateReason"] == "NOT_PLANNED" and issue["state"] == "CLOSED":
             continue
@@ -162,6 +173,7 @@ def collect(found, known, elsewhere=None):
         reader, text = model(form), plain(form.get("Comment", ""), MAX_TEXT)
         if "works" in labels and reader and login:
             counted.add((app, reader, login))
+            firmware.add((app, reader, short(form.get("Firmware", ""))))
         approved = [e["createdAt"] for e in issue["timelineItems"]["nodes"] if (e.get("label") or {}).get("name") == "approved"]
         edited = issue["lastEditedAt"]
         if "approved" in labels and edited and (not approved or approved[-1] < edited):
@@ -177,6 +189,9 @@ def collect(found, known, elsewhere=None):
     for app, reader, _ in sorted(counted):
         works = apps.setdefault(app, {}).setdefault("works", {})
         works[reader] = works.get(reader, 0) + 1
+    for app, reader, number in sorted(firmware, key=lambda f: (f[:2], [int(n) for n in f[2].split(".") if n])):
+        if number and app in apps:  # not in "works", where the released markets take only numbers
+            apps[app].setdefault("firmware", {}).setdefault(reader, []).append(number)
     for app, entries in comments.items():
         apps.setdefault(app, {})["comments"] = entries[::-1][:MAX_COMMENTS]  # the newest first
     return {"format": 1, "apps": dict(sorted(apps.items()))}, todo
@@ -191,7 +206,7 @@ def main(repo, target, votes_path):
     with open(votes_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(votes, indent=1, sort_keys=True) + "\n")
     with open(os.path.join(root, "catalog", "confirmed.json"), encoding="utf-8") as f:
-        result, todo = collect(issues(repo), known, add(json.load(f), votes))
+        result, todo = collect(issues(repo), known, add(json.load(f), votes), votes)
     with open(target, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
     for number, what in todo.items():

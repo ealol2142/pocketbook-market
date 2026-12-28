@@ -69,7 +69,8 @@ struct Languages {
 };
 Languages languageNames(const std::vector<std::string>& codes, const std::string& current, size_t max);
 // "PB634 (3), PB635": the models on which users say it works, the most confirmed first, at most max of them.
-std::string confirmedModels(const App& app, size_t max);
+// With the firmware, where it is known: "PB743K3 (2, firmware 6.8 – 6.10), PB635".
+std::string confirmedModels(const App& app, size_t max, bool firmware = false);
 // What the reader sends to WORKS_URL. secret: random, never sent; the hash made of it lets a confirmation count once and does
 // not tell which ones came from the same reader. undo: takes the confirmation back; what the public identifier was made of
 // goes with it, so that only the same reader can do it. "" when the model is not known.

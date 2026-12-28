@@ -166,14 +166,20 @@ std::string readerName(const std::string& model) {  // "743k3" -> "PB743K3"
 }
 }  // namespace
 
-std::string confirmedModels(const App& app, size_t max) {
+std::string confirmedModels(const App& app, size_t max, bool firmware) {
     std::vector<std::pair<std::string, int>> models(app.confirmed.begin(), app.confirmed.end());
     std::stable_sort(models.begin(), models.end(),
                      [](const std::pair<std::string, int>& a, const std::pair<std::string, int>& b) { return a.second > b.second; });
     std::string out;
     for (size_t i = 0; i < models.size() && i < max; ++i) {
         out += (i ? ", " : "") + readerName(models[i].first);
-        if (models[i].second > 1) out += " (" + std::to_string(models[i].second) + ")";
+        std::string more = models[i].second > 1 ? std::to_string(models[i].second) : "";
+        const auto known = app.confirmedFirmware.find(models[i].first);
+        if (firmware && known != app.confirmedFirmware.end()) {
+            const std::string &low = known->second.front(), &high = known->second.back();
+            more += (more.empty() ? "" : ", ") + Tf("firmware_range", (low == high ? low : low + " – " + high).c_str());
+        }
+        if (!more.empty()) out += " (" + more + ")";
     }
     if (models.size() > max) out += " +" + std::to_string(models.size() - max);
     return out;
@@ -231,7 +237,7 @@ std::string readersText(const App& app, const std::string& platform) {
 }
 
 std::string fitText(const Compatibility& c) {
-    if (c.fit == Fit::Tested) return T("fit_tested");
+    if (c.fit == Fit::Tested) return c.firmware.empty() ? T("fit_tested") : Tf("fit_tested_firmware", c.firmware.c_str());
     if (c.fit == Fit::Likely) return T(c.similar ? "fit_similar" : "fit_likely");
     if (c.why == Why::FirmwareOld) return Tf("fit_old", c.firmware.c_str());
     if (c.why == Why::FirmwareNew) return Tf("fit_new", c.firmware.c_str());

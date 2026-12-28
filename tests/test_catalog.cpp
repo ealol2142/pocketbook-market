@@ -148,6 +148,10 @@ TEST(readers) {
     CHECK(mk::compatibility(a, verta).similar);
     a.confirmed["700"] = 1;
     CHECK_EQ(mk::fitText(mk::compatibility(a, era)), "Tested on your model");
+    a.confirmedFirmware["700"] = {"6.1", "6.8"};
+    CHECK_EQ(mk::fitText(mk::compatibility(a, era)), "Tested on your model with firmware 6.8");
+    a.confirmedFirmware["700"].push_back("6.10");
+    CHECK_EQ(mk::fitText(mk::compatibility(a, era)), "Tested on your model");
 }
 
 TEST(versions) {
@@ -364,6 +368,11 @@ TEST(feedback_of_users) {
     CHECK_EQ(mk::confirmedModels(a, 6), "PB743K3 (2), PB635");
     CHECK_EQ(mk::confirmedModels(a, 1), "PB743K3 (2) +1");
     CHECK_EQ(mk::reviewCount(a), 4);
+    mk::Catalog f = c;
+    CHECK(mk::addFeedback(R"({"format":1,"apps":{"notes":{"works":{"743K3":2,"635":1},"firmware":{"743k3":["6.8","x",5,"","6.10"],"700":"6.1"}}}})", f));
+    const mk::App& g = *f.find("notes");
+    CHECK_EQ(mk::confirmedModels(g, 6, true), "PB743K3 (2, firmware 6.8 – 6.10), PB635");
+    CHECK_EQ(mk::confirmedModels(g, 6), "PB743K3 (2), PB635");
     const mk::Device reader = mk::deviceFrom("allwinner", "U634.6.10.3425");
     const std::string sent = mk::confirmation("notes", "1.2", reader, "secret");
     CHECK_EQ(sent.substr(0, sent.size() - 18), R"({"format":1,"app":"notes","version":"1.2","model":"634","firmware":"6.10.3425","id":")");
