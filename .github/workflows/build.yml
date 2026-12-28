@@ -50,6 +50,7 @@ jobs:
           key: pocketbook-sdk-b288-${{ steps.sdkrev.outputs.sha }}
       - name: Fetch SDK (SDK-B288 only)
         if: steps.cache.outputs.cache-hit != 'true'
+        timeout-minutes: 15  # a download that hangs would block a release for six hours
         run: |
           git clone --depth 1 --filter=blob:none --sparse -b 6.5 https://github.com/pocketbook/SDK_6.3.0.git "$SDK"
           git -C "$SDK" sparse-checkout set SDK-B288
