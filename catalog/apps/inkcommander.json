@@ -1,0 +1,69 @@
+{
+  "id": "inkcommander",
+  "version": "0.1.0",
+  "category": "tools",
+  "license": "GPL-3.0",
+  "author": "misko903",
+  "source": "https://github.com/misko903/ink-commander",
+  "name": {
+    "en": "Ink Commander"
+  },
+  "summary": {
+    "sk": "Správca súborov s dvoma panelmi",
+    "cs": "Správce souborů se dvěma panely",
+    "en": "File manager with two panels",
+    "de": "Dateimanager mit zwei Fenstern",
+    "pl": "Menedżer plików z dwoma panelami",
+    "fr": "Gestionnaire de fichiers à deux volets",
+    "es": "Gestor de archivos con dos paneles",
+    "it": "Gestore di file a due pannelli"
+  },
+  "description": {
+    "sk": "Skúšobná verzia, na skutočnej čítačke zatiaľ nevyskúšaná. Skúšajte ju najprv na kópiách kníh. Čítačka sa drží naležato. Súbory kopíruje, presúva, premenúva a maže do koša, z ktorého sa dajú vrátiť. Priečinok system sa v nej nedá meniť. Pred odstránením appky vyprázdnite kôš.",
+    "cs": "Zkušební verze, na skutečné čtečce zatím nevyzkoušená. Zkoušejte ji nejdřív na kopiích knih. Čtečka se drží naležato. Soubory kopíruje, přesouvá, přejmenovává a maže do koše, ze kterého jdou vrátit. Složka system se v ní nedá měnit. Před odebráním aplikace vyprázdněte koš.",
+    "en": "Test version, not tried on a real reader yet. Try it on copies of your books first. The reader is held sideways. Copies, moves and renames files and deletes them to a trash, from which they can be brought back. The folder system cannot be changed in it. Empty the trash before you remove the app.",
+    "de": "Testversion, noch auf keinem echten Reader ausprobiert. Testen Sie sie zuerst mit Kopien Ihrer Bücher. Der Reader wird quer gehalten. Kopiert, verschiebt und benennt Dateien um und löscht sie in einen Papierkorb, aus dem sie zurückgeholt werden können. Der Ordner system lässt sich darin nicht ändern. Leeren Sie den Papierkorb, bevor Sie die App entfernen.",
+    "pl": "Wersja testowa, jeszcze niewypróbowana na prawdziwym czytniku. Najpierw wypróbuj ją na kopiach książek. Czytnik trzyma się poziomo. Kopiuje, przenosi i zmienia nazwy plików, a usunięte trafiają do kosza, skąd można je przywrócić. Folderu system nie można w niej zmieniać. Przed usunięciem aplikacji opróżnij kosz.",
+    "fr": "Version de test, pas encore essayée sur une vraie liseuse. Essayez-la d’abord sur des copies de vos livres. La liseuse se tient à l’horizontale. Copie, déplace et renomme les fichiers, et les supprime vers une corbeille d’où ils peuvent être restaurés. Le dossier system n’y est pas modifiable. Videz la corbeille avant de retirer l’application.",
+    "es": "Versión de prueba, aún sin probar en un lector real. Pruébala primero con copias de tus libros. El lector se sostiene en horizontal. Copia, mueve y renombra archivos y los elimina a una papelera, de donde se pueden recuperar. La carpeta system no se puede modificar. Vacía la papelera antes de quitar la aplicación.",
+    "it": "Versione di prova, non ancora provata su un lettore reale. Provala prima su copie dei tuoi libri. Il lettore si tiene in orizzontale. Copia, sposta e rinomina i file e li elimina in un cestino da cui si possono recuperare. La cartella system non si può modificare. Svuota il cestino prima di rimuovere l’app."
+  },
+  "main": "applications/inkcommander/inkcommander",
+  "tested": [],
+  "languages": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "pl",
+    "sk"
+  ],
+  "menu": [
+    {
+      "id": "U_inkcommander",
+      "path": "applications/InkCommander.app",
+      "title": {
+        "en": "Ink Commander"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/misko903/ink-commander/releases/download/v0.1.0/ink-commander-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    },
+    {
+      "platform": "rk3566",
+      "url": "https://github.com/misko903/ink-commander/releases/download/v0.1.0/ink-commander-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    }
+  ],
+  "data": [
+    "system/config/ink-commander"
+  ]
+}

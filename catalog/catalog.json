@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612281956,
+ "serial": 202612282217,
  "version": "2026.12.16",
  "apps": [
   {
@@ -1022,6 +1022,90 @@
     {
      "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkcanvas-493f0cc68f63.mkp",
      "sha256": "493f0cc68f63c92bf25770aa8355de71e8c497d67df3ae13cb2628c54227c07f"
+    }
+   ]
+  },
+  {
+   "id": "inkcommander",
+   "version": "0.1.0",
+   "category": "tools",
+   "license": "GPL-3.0",
+   "author": "misko903",
+   "source": "https://github.com/misko903/ink-commander",
+   "name": {
+    "en": "Ink Commander"
+   },
+   "summary": {
+    "sk": "Správca súborov s dvoma panelmi",
+    "cs": "Správce souborů se dvěma panely",
+    "en": "File manager with two panels",
+    "de": "Dateimanager mit zwei Fenstern",
+    "pl": "Menedżer plików z dwoma panelami",
+    "fr": "Gestionnaire de fichiers à deux volets",
+    "es": "Gestor de archivos con dos paneles",
+    "it": "Gestore di file a due pannelli"
+   },
+   "description": {
+    "sk": "Skúšobná verzia, na skutočnej čítačke zatiaľ nevyskúšaná. Skúšajte ju najprv na kópiách kníh. Čítačka sa drží naležato. Súbory kopíruje, presúva, premenúva a maže do koša, z ktorého sa dajú vrátiť. Priečinok system sa v nej nedá meniť. Pred odstránením appky vyprázdnite kôš.",
+    "cs": "Zkušební verze, na skutečné čtečce zatím nevyzkoušená. Zkoušejte ji nejdřív na kopiích knih. Čtečka se drží naležato. Soubory kopíruje, přesouvá, přejmenovává a maže do koše, ze kterého jdou vrátit. Složka system se v ní nedá měnit. Před odebráním aplikace vyprázdněte koš.",
+    "en": "Test version, not tried on a real reader yet. Try it on copies of your books first. The reader is held sideways. Copies, moves and renames files and deletes them to a trash, from which they can be brought back. The folder system cannot be changed in it. Empty the trash before you remove the app.",
+    "de": "Testversion, noch auf keinem echten Reader ausprobiert. Testen Sie sie zuerst mit Kopien Ihrer Bücher. Der Reader wird quer gehalten. Kopiert, verschiebt und benennt Dateien um und löscht sie in einen Papierkorb, aus dem sie zurückgeholt werden können. Der Ordner system lässt sich darin nicht ändern. Leeren Sie den Papierkorb, bevor Sie die App entfernen.",
+    "pl": "Wersja testowa, jeszcze niewypróbowana na prawdziwym czytniku. Najpierw wypróbuj ją na kopiach książek. Czytnik trzyma się poziomo. Kopiuje, przenosi i zmienia nazwy plików, a usunięte trafiają do kosza, skąd można je przywrócić. Folderu system nie można w niej zmieniać. Przed usunięciem aplikacji opróżnij kosz.",
+    "fr": "Version de test, pas encore essayée sur une vraie liseuse. Essayez-la d’abord sur des copies de vos livres. La liseuse se tient à l’horizontale. Copie, déplace et renomme les fichiers, et les supprime vers une corbeille d’où ils peuvent être restaurés. Le dossier system n’y est pas modifiable. Videz la corbeille avant de retirer l’application.",
+    "es": "Versión de prueba, aún sin probar en un lector real. Pruébala primero con copias de tus libros. El lector se sostiene en horizontal. Copia, mueve y renombra archivos y los elimina a una papelera, de donde se pueden recuperar. La carpeta system no se puede modificar. Vacía la papelera antes de quitar la aplicación.",
+    "it": "Versione di prova, non ancora provata su un lettore reale. Provala prima su copie dei tuoi libri. Il lettore si tiene in orizzontale. Copia, sposta e rinomina i file e li elimina in un cestino da cui si possono recuperare. La cartella system non si può modificare. Svuota il cestino prima di rimuovere l’app."
+   },
+   "main": "applications/inkcommander/inkcommander",
+   "tested": [],
+   "languages": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "pl",
+    "sk"
+   ],
+   "menu": [
+    {
+     "id": "U_inkcommander",
+     "path": "applications/InkCommander.app",
+     "title": {
+      "en": "Ink Commander"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/ink-commander/releases/download/v0.1.0/ink-commander-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 475118,
+     "sha256": "0e985823dae4bbd6a2176d1e45bd5ad44462c0aa8413f0f5f2399fe59809cea8"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/misko903/ink-commander/releases/download/v0.1.0/ink-commander-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 475118,
+     "sha256": "0e985823dae4bbd6a2176d1e45bd5ad44462c0aa8413f0f5f2399fe59809cea8"
+    }
+   ],
+   "data": [
+    "system/config/ink-commander"
+   ],
+   "icon": "eNrtmT0OgzAMhXuDTj0NKxcpUy9QdcxW9RzhnIQidUBxEufPBKjem+1+KomfbZhnCIKgs8mMH16jKQxepS8x6cLgVSqapgqDrbTuFVZHGenBVppijktRRnowGGCAcTSGY6k/C/UzkoLdNO23UD8jKXgfhhmJifLPKiEYd/ekDE1nBi3PMKM9+/iHmzpGliQYkb+R4Vfh31mOY5i8M2a2X2mGYUF0uV8FGdNgQ3SxXzHPnEBojsy9Mo8Fcp+2vbssRKo+OIhYDTIQuToPQwS9JAjJYkT2vveNFGMJI773eUv1cAxn7rD1vAo8qxZnvvfdbVCDDbykgSfWeXtKP3d7lHw/r+21LWaGlH7uzj7y/bx2httxFm0xU7fYDbCr4X0J3pfg7oIBxr8zemb16ykjPdhK2/zbXYtvkJHVzx4bs4IhCILOoi803sK9",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkcommander-a097d0a4af40.mkp",
+     "sha256": "a097d0a4af405241d506496c41c8806222a4614fe9b951a1ab29823f5c949008"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkcommander-743358e2a7b4.mkp",
+     "sha256": "743358e2a7b4cae86b470c27a3836c145df321f0a83d688fd9fa358542fb7a89"
     }
    ]
   },
