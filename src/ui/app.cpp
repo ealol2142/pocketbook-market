@@ -530,7 +530,7 @@ void Ui::buildRows() {
                 commentPage_ = 0;
                 open(Screen::Comments);
             }, "", -1, "", static_cast<int>(about->comments.size())});
-        if (confirmedHere(feedbackId_)) rows_.push_back({T("works_here"), T("works_done"), Icon::Check, nullptr, ""});
+        if (confirmedHere(feedbackId_)) rows_.push_back({T("works_here"), T("works_done"), Icon::Check, [this] { askUndoConfirm(feedbackId_); }, ""});
         else if (market || (about && stateOf(*about) != State::None))
             rows_.push_back({T("works_here"), T("works_tap"), Icon::Check, [this] { askConfirm(feedbackId_); }, ""});
         form("write_comment", Icon::Plus, Feedback::Comment, "comment_text");
@@ -968,12 +968,21 @@ void Ui::askConfirm(const std::string& appId) {
     if (device_.model.empty() || !a) return showForm(Feedback::Works, "works_text");
     dialog(ICON_QUESTION, Tf("works_ask", pick(a->name, lang_).c_str(), orUnknown(GetDeviceModel()).c_str()), T("works_send"), T("cancel"),
            nullptr, [this, appId](int b) {
-        if (b == 1) sendConfirmation(appId);
+        if (b == 1) sendConfirmation(appId, false);
         else draw();
     });
 }
 
-void Ui::sendConfirmation(const std::string& appId) {
+void Ui::askUndoConfirm(const std::string& appId) {
+    const App* a = catalog_.find(appId);
+    if (!a) return;
+    dialog(ICON_QUESTION, Tf("works_undo_ask", pick(a->name, lang_).c_str()), T("works_undo"), T("close"), nullptr, [this, appId](int b) {
+        if (b == 1) sendConfirmation(appId, true);
+        else draw();
+    });
+}
+
+void Ui::sendConfirmation(const std::string& appId, bool undo) {
     const App* a = catalog_.find(appId);
     if (!a) return;
     std::string secret;
@@ -985,9 +994,9 @@ void Ui::sendConfirmation(const std::string& appId) {
         if (!makeDirs(CONFIG) || !writeFileAtomic(SECRET_PATH, secret)) return error("write: secret");
     }
     if (!online()) return;
-    const std::string body = confirmation(appId, appId == MARKET_ID ? MK_VERSION : installer_.version(*a), device_, secret);
-    appLog("confirmation: %s", body.c_str());
-    run(T("works_sending"), [body](Task& t, std::string& err) {
+    const std::string body = confirmation(appId, appId == MARKET_ID ? MK_VERSION : installer_.version(*a), device_, secret, undo);
+    appLog("confirmation%s: %s", undo ? " taken back" : "", appId.c_str());
+    run(T(undo ? "works_undoing" : "works_sending"), [body](Task& t, std::string& err) {
         Http http;
         http.setCancel(&t.cancel);
         HttpResponse r;
@@ -995,9 +1004,10 @@ void Ui::sendConfirmation(const std::string& appId) {
         if (!http.request("POST", WORKS_URL, {"Content-Type: text/plain", "Firebase: no"}, body, 30, r, err)) return false;
         if (r.code != 200) err = "HTTP " + std::to_string(r.code);
         return r.code == 200;
-    }, [this, appId](bool ok, const std::string& err) {
+    }, [this, appId, undo](bool ok, const std::string& err) {
         if (!ok) {
             draw();
+            if (undo) return error(err);
             if (err == "cancelled") return;
             appLog("error: %s", err.c_str());
             return dialog(ICON_ERROR, T("works_failed"), T("works_phone"), T("close"), nullptr, [this, appId](int b) {
@@ -1006,12 +1016,21 @@ void Ui::sendConfirmation(const std::string& appId) {
                 else draw();
             });
         }
-        std::string saved;
+        std::string saved, now;
         readFile(WORKS_PATH, saved);
-        writeFileAtomic(WORKS_PATH, saved + appId + " " + device_.model + "\n");
-        addOwnConfirmations(catalog_);
+        std::istringstream lines(saved);
+        for (std::string id, model; lines >> id >> model;)
+            if (id != appId) now += id + " " + model + "\n";
+        if (!undo) now += appId + " " + device_.model + "\n";
+        writeFileAtomic(WORKS_PATH, now);
+        if (undo) {
+            for (App& a : catalog_.apps)
+                if (a.id == appId && a.confirmed.count(device_.model) && --a.confirmed[device_.model] < 1) a.confirmed.erase(device_.model);
+        } else {
+            addOwnConfirmations(catalog_);
+        }
         draw();
-        info(ICON_INFORMATION, T("works_thanks"));
+        info(ICON_INFORMATION, T(undo ? "works_undone" : "works_thanks"));
     });
 }
 

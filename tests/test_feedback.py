@@ -1,5 +1,5 @@
 """python3 tests/test_feedback.py"""
-import json, os, sys, unittest
+import hashlib, json, os, sys, unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 import feedback
@@ -41,13 +41,24 @@ class Feedback(unittest.TestCase):
         votes = {"market": {"700": ["f" * 16]}}
         bad = [None, "hello", "[]", "5", "[" * 100000, vote(app="gone"), vote(app=[]), vote(model="<b>"), vote(model="634\n"),
                vote(firmware="5.1"), vote(id="x"), vote(format=2)]
-        self.assertEqual(feedback.take(votes, bad + [vote(), vote(), vote(model="743k3")], KNOWN), 2)
-        self.assertEqual(feedback.take(votes, [vote()], KNOWN), 0)
+        self.assertEqual(feedback.take(votes, bad + [vote(), vote(), vote(model="743k3")], KNOWN), True)
+        self.assertEqual(feedback.take(votes, [vote()], KNOWN), False)
         self.assertEqual(votes, {"market": {"700": ["f" * 16]}, "brogue": {"634": ["0123456789abcdef"], "743k3": ["0123456789abcdef"]}})
         flood = [vote(id=f"{i:016x}") for i in range(100)]
-        self.assertEqual(feedback.take(votes, flood, KNOWN), feedback.MAX_NEW)
+        self.assertTrue(feedback.take(votes, flood, KNOWN))
+        self.assertEqual(len(votes["brogue"]["634"]), 1 + feedback.MAX_NEW)
         self.assertEqual(feedback.add({"market": {"700": 1}}, {"market": {"700": ["a"], "710": ["b"]}, "brogue": {"634": []}}),
                          {"market": {"700": 2, "710": 1}})
+
+    def test_a_reader_takes_its_confirmation_back(self):
+        key = "a" * 64
+        vote = {"format": 1, "app": "brogue", "model": "634", "firmware": "6.10.3425", "id": hashlib.sha256(key.encode()).hexdigest()[:16]}
+        sent, undone, forged = (json.dumps({**vote, **more}) for more in ({}, {"undo": key}, {"undo": "b" * 64}))
+        for texts, count in (([sent, forged], 1), ([sent, undone], 0), ([sent, undone], 0), ([sent, undone, sent], 1), ([undone], 0),
+                             ([undone, json.dumps({**vote, "undo": ["\ud800"]})], 0)):
+            votes = votes if texts == [undone] else {}
+            feedback.take(votes, texts, KNOWN)
+            self.assertEqual(len(votes["brogue"]["634"]), count)
 
     def test_text_waits_for_approval(self):
         result, todo = feedback.collect([issue(1, "comment", text="Good"), issue(2, "works", text="Runs well")], KNOWN)

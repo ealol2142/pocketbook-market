@@ -179,7 +179,8 @@ std::string confirmedModels(const App& app, size_t max) {
     return out;
 }
 
-std::string confirmation(const std::string& app, const std::string& version, const Device& device, const std::string& secret) {
+std::string confirmation(const std::string& app, const std::string& version, const Device& device, const std::string& secret,
+                         bool undo) {
     if (device.model.empty() || secret.empty()) return "";
     std::unique_ptr<cJSON, void (*)(cJSON*)> root(cJSON_CreateObject(), cJSON_Delete);
     cJSON_AddNumberToObject(root.get(), "format", 1);
@@ -187,7 +188,9 @@ std::string confirmation(const std::string& app, const std::string& version, con
     cJSON_AddStringToObject(root.get(), "version", version.c_str());
     cJSON_AddStringToObject(root.get(), "model", device.model.c_str());
     cJSON_AddStringToObject(root.get(), "firmware", device.firmware.c_str());
-    cJSON_AddStringToObject(root.get(), "id", sha256Hex(secret + "\n" + app + "\n" + device.model).substr(0, 16).c_str());
+    const std::string key = sha256Hex(secret + "\n" + app + "\n" + device.model);
+    cJSON_AddStringToObject(root.get(), "id", sha256Hex(key).substr(0, 16).c_str());
+    if (undo) cJSON_AddStringToObject(root.get(), "undo", key.c_str());
     std::unique_ptr<char, void (*)(void*)> text(cJSON_PrintUnformatted(root.get()), cJSON_free);
     return text ? text.get() : "";
 }

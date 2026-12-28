@@ -6,12 +6,13 @@ for each account, application and model. A text is shown only when the owner gav
 author has not edited it since; after an edit the label is taken away. A form closed as not planned does not count.
 The market also sends confirmations itself, without an account, as messages to WORKS_URL (confirmation in src/core/view.h),
 which keeps them for 12 hours; votes.json holds those taken over: {application: {model: [identifiers]}}. Anybody can write
-there, so every message is checked and one run takes over at most MAX_NEW for an application and model.
+there, so every message is checked and one run takes over at most MAX_NEW for an application and model. A reader takes its
+confirmation back with "undo": the key of which the public identifier is a hash, so nobody else can do it.
 Confirmations from elsewhere, such as Reddit, are written by hand into catalog/confirmed.json.
 What is done with gets closed, so the open ones are those that wait for the owner.
 The file is not signed: the readers only show it, as plain text (addFeedback in src/core/catalog.h).
 """
-import glob, json, os, re, sys, unicodedata, urllib.request
+import glob, hashlib, json, os, re, sys, unicodedata, urllib.request
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIELDS = ("Application", "Reader model", "Firmware", "Version of the application", "Comment")
@@ -111,8 +112,8 @@ def messages():
 
 
 def take(votes, texts, known):
-    """Adds the valid new messages to votes and returns how many there were."""
-    new = {}
+    """Goes through the messages from the oldest one: adds the valid confirmations to votes, takes the undone ones out."""
+    new, before = {}, json.dumps(votes)
     for text in texts:
         try:
             vote = json.loads(text)
@@ -125,10 +126,13 @@ def take(votes, texts, known):
                 not re.fullmatch(r"6(\.[0-9]{1,6}){1,3}", firmware) or not re.fullmatch(r"[0-9a-f]{16}", number):
             continue
         numbers = votes.setdefault(app, {}).setdefault(reader, [])
-        if number not in numbers and new.get((app, reader), 0) < MAX_NEW and len(numbers) < MAX_VOTES:
+        if "undo" in vote:
+            if hashlib.sha256(str(vote["undo"]).encode("utf-8", "replace")).hexdigest()[:16] == number and number in numbers:
+                numbers.remove(number)
+        elif number not in numbers and new.get((app, reader), 0) < MAX_NEW and len(numbers) < MAX_VOTES:
             numbers.append(number)
             new[app, reader] = new.get((app, reader), 0) + 1
-    return sum(new.values())
+    return json.dumps(votes) != before
 
 
 def add(elsewhere, votes):
@@ -183,7 +187,7 @@ def main(repo, target, votes_path):
     if os.path.exists(votes_path):
         with open(votes_path, encoding="utf-8") as f:
             votes = json.load(f)
-    print(take(votes, messages(), known), "new confirmations from the readers")
+    print("Something new from the readers:", take(votes, messages(), known))
     with open(votes_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(votes, indent=1, sort_keys=True) + "\n")
     with open(os.path.join(root, "catalog", "confirmed.json"), encoding="utf-8") as f:

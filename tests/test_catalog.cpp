@@ -5,6 +5,7 @@
 #include "fsutil.h"
 #include "helpers.h"
 #include "safepath.h"
+#include "sha256.h"
 #include "test.h"
 
 namespace {
@@ -369,6 +370,10 @@ TEST(feedback_of_users) {
     CHECK_EQ(mk::confirmation("notes", "1.2", reader, "secret"), sent);  // counts once
     CHECK(mk::confirmation("notes", "1.2", reader, "another") != sent);
     CHECK_EQ(mk::confirmation("notes", "1.2", mk::deviceFrom("allwinner", "6.5.1"), "secret"), "");
+    const std::string back = mk::confirmation("notes", "1.2", reader, "secret", true), start = sent.substr(0, sent.size() - 1) + R"(,"undo":")";
+    CHECK_EQ(back.substr(0, start.size()), start);
+    const std::string key = back.substr(start.size(), 64);
+    CHECK(sent.find("\"id\":\"" + mk::sha256Hex(key).substr(0, 16) + "\"") != std::string::npos);
     CHECK_EQ(mk::commentHeader(a.comments[0]), "anna · PB635 · 2026-12-27");
     CHECK_EQ(mk::reviewCount(*c.find("other")), 0);
     mk::Device d;
