@@ -32,8 +32,11 @@ int main(int argc, char** argv) {
             return 1;
         }
         std::cout << "ok      own updates " << c.ownSerial << "\n";
-        for (const mk::App& a : c.apps)
-            if (a.version != before.find(a.id)->version) std::cout << "        " << a.id << " " << a.version << "\n";
+        for (const mk::App& a : c.apps) {
+            const mk::App* known = before.find(a.id);
+            if (!known || a.version != known->version)
+                std::cout << "        " << a.id << " " << a.version << (known ? "" : " (added)") << "\n";
+        }
         return 0;
     }
     std::set<std::string> owners;

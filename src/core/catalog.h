@@ -94,6 +94,9 @@ bool ownApp(const std::string& id);
 // The field "others" brings new versions of all the other applications in the same way: a person signs an application only
 // once, when it comes into the catalogue. The package must be a release of the repository that the signed catalogue has for
 // it; an entry that does not fit is left out alone. The markets up to 0.6.0 do not know this field.
+// The field "added" brings whole applications that the owner has approved on GitHub and a person has not signed yet. Their
+// packages must be releases of the repository named as their source. One that does not fit, or whose id, program or menu
+// entry the catalogue already has, is left out alone. The markets up to 0.6.8 do not know this field.
 // The field "dates" tells since when the catalogue has every application and its version; it is only shown.
 bool addOwnUpdates(const std::string& json, const std::string& minisig, const std::vector<std::string>& keys,
                    long long minSerial, Catalog& catalog, std::string& err);

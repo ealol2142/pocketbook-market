@@ -1,5 +1,5 @@
 """python3 tests/test_own_updates.py"""
-import contextlib, io, json, os, sys, tempfile, unittest
+import contextlib, hashlib, io, json, os, sys, tempfile, unittest
 from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
@@ -14,6 +14,7 @@ def app(name, version="1.0", **build):
 class OwnUpdates(unittest.TestCase):
     def setUp(self):
         self.releases, self.bad, self.last, self.downloads = {}, set(), None, []
+        self.next, self.approved = [], {}
         self.apps = [app("market"), app("notes", max_firmware="6.10"), app("clock")]
 
     def run_robot(self):
@@ -23,6 +24,8 @@ class OwnUpdates(unittest.TestCase):
             own_updates.save(os.path.join(root, "catalog", "catalog.json"), {"format": 1, "serial": 1, "apps": self.apps})
             last, folder = os.path.join(root, "last.json"), os.path.join(root, "new")
             os.mkdir(folder)
+            own_updates.save(os.path.join(root, "next.json"), {"apps": self.apps + self.next})
+            own_updates.save(os.path.join(root, "approved.json"), self.approved)
             if self.last:
                 own_updates.save(last, self.last)
 
@@ -38,7 +41,7 @@ class OwnUpdates(unittest.TestCase):
             for p in (mock.patch.object(own_updates, "root", root), mock.patch.object(own_updates, "fetch", fetch),
                       mock.patch.object(own_updates.check_updates, "latest", latest),
                       mock.patch.object(own_updates.check_updates, "exists", lambda url: "missing" not in url),
-                      mock.patch.object(own_updates, "passes", lambda catalog, a, folder: a["id"] not in self.bad)):
+                      mock.patch.object(own_updates, "passes", lambda catalog, a, folder, downloaded=True: a["id"] not in self.bad)):
                 patched.enter_context(p)
             with contextlib.redirect_stdout(io.StringIO()):
                 own_updates.main(last, folder)
@@ -95,6 +98,50 @@ class OwnUpdates(unittest.TestCase):
         result = self.run_robot()
         self.assertEqual({a["id"]: a["version"] for a in result["others"]}, {"notes": "1.2", "clock": "3.0"})
         self.assertEqual(result["refused"], {})
+
+    def proposed(self, app_id="chess", content=None, **more):
+        a = {**app(app_id), "source": f"https://github.com/anna/{app_id}", "name": {"en": app_id}, **more}
+        a["builds"][0]["sha256"] = hashlib.sha256((content or a["builds"][0]["url"]).encode()).hexdigest()
+        return a
+
+    def test_approved_applications(self):
+        self.next = [self.proposed(), self.proposed("draughts")]
+        self.assertEqual(self.run_robot()["added"], [])  # nobody has approved them
+        self.approved = {"chess": "anna/chess", "market": "eva/market"}
+        result = self.run_robot()
+        self.assertEqual([a["id"] for a in result["added"]], ["chess"])
+        self.assertIn("chess", result["dates"])
+        self.downloads.clear()
+        self.assertIsNone(self.run_robot())
+        self.assertEqual(self.downloads, [])
+        # better texts need no new download, a new version comes as for the others
+        self.next[0] = self.proposed(name={"en": "Chess"})
+        self.assertEqual(self.run_robot()["added"][0]["name"], {"en": "Chess"})
+        self.assertEqual(self.downloads, [])
+        self.releases["chess"] = "v1.1"
+        result = self.run_robot()
+        self.assertEqual([(a["id"], a["version"]) for a in result["others"]], [("chess", "1.1")])
+        self.assertEqual(result["added"][0]["version"], "1.0")
+        # signed by a person
+        self.apps.append(self.next[0])
+        result = self.run_robot()
+        self.assertEqual(result["added"], [])
+        self.assertEqual([a["id"] for a in result["others"]], ["chess"])
+
+    def test_not_what_was_approved(self):
+        self.approved = {"chess": "anna/chess"}
+        for wrong in (self.proposed(content="another file"), self.proposed(source="https://github.com/eva/chess"),
+                      self.proposed(builds=app("notes")["builds"])):
+            self.next = [wrong]
+            self.assertEqual((self.run_robot() or self.last)["added"], [])
+        self.next, self.bad = [self.proposed()], {"chess"}
+        self.assertEqual((self.run_robot() or self.last)["added"], [])
+        self.bad = set()
+        first = self.run_robot()["added"]
+        self.next = [self.proposed(content="exchanged")]  # under the same version
+        self.assertEqual((self.run_robot() or self.last)["added"], first)
+        self.next = []  # withdrawn
+        self.assertEqual(self.run_robot()["added"], [])
 
 
 unittest.main()

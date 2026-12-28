@@ -1,6 +1,6 @@
 """Puts what users say about the applications together for the market: .github/workflows/feedback.yml.
 
-Usage: GH_TOKEN=... python3 tools/feedback.py <owner/repo> <feedback.json to write> <votes.json to read and write>
+Usage: GH_TOKEN=... python3 tools/feedback.py <owner/repo> <feedback.json to write> <votes.json to read and write> [own.json]
 Reads the forms "It works for me" (label "works") and "Comment" (label "comment"). A confirmation counts by itself, once
 for each account, application and model. A text is shown only when the owner gave the form the label "approved" and its
 author has not edited it since; after an edit the label is taken away. A form closed as not planned does not count.
@@ -82,8 +82,13 @@ def model(form):
     return m[1].lower() if m else ""
 
 
-def names():
+def names(own_path=""):
+    """The applications by their ids and names; also those that only the robot has added so far, from its own.json."""
     out = {}
+    if os.path.exists(own_path):
+        with open(own_path, encoding="utf-8") as f:
+            for app in json.load(f).get("added", []):
+                out.update({name.casefold(): app["id"] for name in [app["id"], *app["name"].values()]})
     for path in glob.glob(os.path.join(root, "catalog", "apps", "*.json")):
         with open(path, encoding="utf-8") as f:
             app = json.load(f)
@@ -197,8 +202,8 @@ def collect(found, known, elsewhere=None, votes=None):
     return {"format": 1, "apps": dict(sorted(apps.items()))}, todo
 
 
-def main(repo, target, votes_path):
-    votes, known = {}, names()
+def main(repo, target, votes_path, own_path=""):
+    votes, known = {}, names(own_path)
     if os.path.exists(votes_path):
         with open(votes_path, encoding="utf-8") as f:
             votes = json.load(f)
@@ -221,4 +226,4 @@ def main(repo, target, votes_path):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

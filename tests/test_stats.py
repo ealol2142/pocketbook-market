@@ -62,6 +62,8 @@ class Stats(unittest.TestCase):
                           {"id": "clock", "version": "1.1", "news": {}, "builds": [{"platform": "allwinner", "url": "old"}]}]}
         apps = stats.offered({"apps": [app(), app("clock")]}, own)
         self.assertEqual([(a["version"], a["builds"][0]["url"][-3:]) for a in apps], [("1.10", "new"), ("1.2", "zip")])
+        added = {"added": [app("chess"), app("clock")]}
+        self.assertEqual([a["id"] for a in stats.offered({"apps": [app("clock")]}, added)], ["clock", "chess"])
 
 
 if __name__ == "__main__":

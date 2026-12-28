@@ -39,6 +39,10 @@ jobs:
               git show "FETCH_HEAD:$file" > "$RUNNER_TEMP/last/$file"
             fi
           done
+          # pictures of the applications that the robot has added before the catalogue with them is signed
+          if git fetch -q --depth 1 origin novy-katalog; then
+            git archive FETCH_HEAD catalog/icons catalog/shots | tar -x --skip-old-files
+          fi
       - name: Count
         env:
           GH_TOKEN: ${{ github.token }}

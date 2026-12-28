@@ -443,3 +443,40 @@ TEST(downloads_and_notes) {
     CHECK(mk::addStats(R"({"format":1,"apps":{}})", c));  // replaces what was there
     CHECK_EQ(c.find("notes")->notes, "");
 }
+
+TEST(applications_added_by_the_robot) {
+    Signer s;
+    mk::Catalog signedOne;
+    std::string err;
+    CHECK(mk::parseCatalog(catalog(app("notes", R"("menu":[{"id":"U_Notes","path":"applications/notes.app","title":{"en":"N"}}],)")),
+                           signedOne, err));
+    const std::string source = "https://github.com/anna/chess", base = source + "/releases/download/";
+    auto entry = [&](const std::string& id, const std::string& url, const std::string& extra = "") {
+        std::string json = app(id, "\"source\":\"" + source + "\"," + extra);
+        return json.replace(json.find("https://x/y.zip"), 15, url);
+    };
+    auto after = [&](const std::string& added, const std::string& others = "") {
+        const std::string own = R"({"format":1,"serial":7,"apps":[],"added":[)" + added + R"(],"others":[)" + others + "]}";
+        mk::Catalog c = signedOne;
+        CHECK(mk::addOwnUpdates(own, s.sign(own, "market own 7"), {s.key}, 0, c, err));
+        CHECK_EQ(c.find("notes")->version, "1.2.0");
+        return c;
+    };
+    const std::string good = entry("chess", base + "v1/chess.zip");
+    CHECK_EQ(after(good).apps.size(), 2u);
+    CHECK_EQ(after(good).find("chess")->main, "applications/chess.app");
+    CHECK_EQ(after(good + "," + good).apps.size(), 2u);
+    // the next version comes in "others", as for a signed application
+    CHECK_EQ(after(good, R"({"id":"chess","version":"2.0","builds":[{"platform":"allwinner","min_firmware":"6.8","url":")" + base +
+                         R"(v2/chess.zip","size":9,"sha256":")" + std::string(64, 'b') + "\"}]}").find("chess")->version, "2.0");
+    // what does not fit is left out alone
+    CHECK_EQ(after(entry("chess", "https://example.com/chess.zip") + "," + entry("go", base + "v1/go.zip")).apps.size(), 2u);
+    for (const std::string& bad : {
+             entry("chess", "https://github.com/eva/chess/releases/download/v1/chess.zip"),
+             entry("chess", base + "../../../../eva/chess/releases/download/v1/chess.zip"),
+             entry("notes", base + "v2/notes.zip"), entry("market", base + "v1/x.zip"), entry("brogue", base + "v1/x.zip"),
+             entry("chess", base + "v1/chess.zip", R"("menu":[{"id":"U_Notes","path":"applications/chess.app","title":{"en":"C"}}],)"),
+             entry("chess", base + "v1/chess.zip", R"("menu":[{"id":"U_Chess","path":"applications/Notes.app","title":{"en":"C"}}],)"),
+             std::string("{}"), std::string("5")})
+        CHECK_EQ(after(bad).apps.size(), 1u);
+}
