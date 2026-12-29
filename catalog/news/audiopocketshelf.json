@@ -1,11 +1,11 @@
 {
-  "version": "1.4.0",
-  "sk": "Aj e-knihy: stiahnete ich zo servera do čítačky (EPUB, PDF, MOBI, AZW3, CBR, CBZ) a otvoríte priamo z appky.",
-  "cs": "I e-knihy: stáhnete je ze serveru do čtečky (EPUB, PDF, MOBI, AZW3, CBR, CBZ) a otevřete přímo z aplikace.",
-  "en": "E-books too: download them from the server to the reader (EPUB, PDF, MOBI, AZW3, CBR, CBZ) and open them from the app.",
-  "de": "Jetzt auch E-Books: vom Server auf den Reader laden (EPUB, PDF, MOBI, AZW3, CBR, CBZ) und direkt aus der App öffnen.",
-  "pl": "Także e-booki: pobierz je z serwera na czytnik (EPUB, PDF, MOBI, AZW3, CBR, CBZ) i otwórz prosto z aplikacji.",
-  "fr": "Les livres numériques aussi : téléchargez-les du serveur sur la liseuse (EPUB, PDF, MOBI, AZW3, CBR, CBZ) et ouvrez-les depuis l’appli.",
-  "es": "También libros electrónicos: descárguelos del servidor al lector (EPUB, PDF, MOBI, AZW3, CBR, CBZ) y ábralos desde la aplicación.",
-  "it": "Anche gli e-book: li scarichi dal server sul lettore (EPUB, PDF, MOBI, AZW3, CBR, CBZ) e li apra direttamente dall’app."
+  "version": "1.4.1",
+  "sk": "Tmavý režim podľa čítačky. Appka sa pri zlyhaní pripojenia skúsi pripojiť znova a návrat zo stiahnutých kníh ju už nezatvorí.",
+  "cs": "Tmavý režim podle čtečky. Aplikace se při selhání připojení zkusí připojit znovu a návrat ze stažených knih ji už nezavře.",
+  "en": "Dark mode, following the reader. The app tries again when it cannot connect, and going back from the downloaded books no longer closes it.",
+  "de": "Dunkelmodus wie auf dem Reader. Bei Verbindungsfehlern versucht es die App erneut, und das Zurück aus den heruntergeladenen Büchern schließt sie nicht mehr.",
+  "pl": "Tryb ciemny zgodny z ustawieniem czytnika. Gdy połączenie się nie uda, aplikacja próbuje ponownie, a powrót z pobranych książek już jej nie zamyka.",
+  "fr": "Mode sombre, comme sur la liseuse. L’appli réessaie si la connexion échoue, et le retour depuis les livres téléchargés ne la ferme plus.",
+  "es": "Modo oscuro, según el lector. La aplicación lo intenta de nuevo si falla la conexión, y al volver de los libros descargados ya no se cierra.",
+  "it": "Modalità scura, come sul lettore. L’app riprova se la connessione non riesce, e tornando dai libri scaricati non si chiude più."
 }
