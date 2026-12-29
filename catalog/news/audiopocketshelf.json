@@ -1,11 +1,11 @@
 {
-  "version": "1.3.0",
-  "sk": "Nové kategórie: knižnicu si otvoríte podľa žánru, autora, série, interpreta alebo štítku. Zvlášť sú aj rozpočúvané knihy.",
-  "cs": "Nové kategorie: knihovnu otevřete podle žánru, autora, série, interpreta nebo štítku. Zvlášť jsou i rozposlouchané knihy.",
-  "en": "New categories: open a library by genre, author, series, narrator or tag. Books in progress have their own list.",
-  "de": "Neue Kategorien: Öffnen Sie eine Bibliothek nach Genre, Autor, Serie, Sprecher oder Tag. Angefangene Bücher haben eine eigene Liste.",
-  "pl": "Nowe kategorie: bibliotekę można otworzyć według gatunku, autora, serii, lektora lub tagu. Rozpoczęte książki mają osobną listę.",
-  "fr": "Nouvelles catégories : ouvrez une bibliothèque par genre, auteur, série, narrateur ou étiquette. Les livres en cours ont leur propre liste.",
-  "es": "Nuevas categorías: abra una biblioteca por género, autor, serie, narrador o etiqueta. Los libros empezados tienen su propia lista.",
-  "it": "Nuove categorie: apra una biblioteca per genere, autore, serie, narratore o etichetta. I libri iniziati hanno un elenco a parte."
+  "version": "1.4.0",
+  "sk": "Aj e-knihy: stiahnete ich zo servera do čítačky (EPUB, PDF, MOBI, AZW3, CBR, CBZ) a otvoríte priamo z appky.",
+  "cs": "I e-knihy: stáhnete je ze serveru do čtečky (EPUB, PDF, MOBI, AZW3, CBR, CBZ) a otevřete přímo z aplikace.",
+  "en": "E-books too: download them from the server to the reader (EPUB, PDF, MOBI, AZW3, CBR, CBZ) and open them from the app.",
+  "de": "Jetzt auch E-Books: vom Server auf den Reader laden (EPUB, PDF, MOBI, AZW3, CBR, CBZ) und direkt aus der App öffnen.",
+  "pl": "Także e-booki: pobierz je z serwera na czytnik (EPUB, PDF, MOBI, AZW3, CBR, CBZ) i otwórz prosto z aplikacji.",
+  "fr": "Les livres numériques aussi : téléchargez-les du serveur sur la liseuse (EPUB, PDF, MOBI, AZW3, CBR, CBZ) et ouvrez-les depuis l’appli.",
+  "es": "También libros electrónicos: descárguelos del servidor al lector (EPUB, PDF, MOBI, AZW3, CBR, CBZ) y ábralos desde la aplicación.",
+  "it": "Anche gli e-book: li scarichi dal server sul lettore (EPUB, PDF, MOBI, AZW3, CBR, CBZ) e li apra direttamente dall’app."
 }
