@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612291455,
+ "serial": 202612291630,
  "version": "2026.12.16",
  "apps": [
   {
@@ -86,14 +86,14 @@
     "it": "Audiolibri dal proprio server"
    },
    "description": {
-    "sk": "Pokračovanie appky ABS Client od autora Lee. Stiahne audioknihy zo servera Audiobookshelf a prehrá ich v prehrávači čítačky, aj bez Wi-Fi. Celá sa dá ovládať tlačidlami. Potrebuje vlastný server a čítačku so zvukom.",
-    "cs": "Pokračování aplikace ABS Client od autora Lee. Stáhne audioknihy ze serveru Audiobookshelf a přehraje je v přehrávači čtečky, i bez Wi-Fi. Celá se dá ovládat tlačítky. Potřebuje vlastní server a čtečku se zvukem.",
-    "en": "A continuation of ABS Client by Lee. Downloads audiobooks from an Audiobookshelf server and plays them in the reader's own player, also without Wi-Fi. Works with the keys alone. Needs your own server and a reader with audio.",
-    "de": "Eine Fortführung von ABS Client von Lee. Lädt Hörbücher von einem Audiobookshelf-Server und spielt sie im Player des Readers ab, auch ohne WLAN. Lässt sich ganz mit den Tasten bedienen. Braucht einen eigenen Server und einen Reader mit Ton.",
-    "pl": "Kontynuacja aplikacji ABS Client autorstwa Lee. Pobiera audiobooki z serwera Audiobookshelf i odtwarza je w odtwarzaczu czytnika, także bez Wi-Fi. Można ją w całości obsługiwać przyciskami. Wymaga własnego serwera i czytnika z dźwiękiem.",
-    "fr": "Une suite d'ABS Client de Lee. Télécharge les livres audio d'un serveur Audiobookshelf et les lit dans le lecteur audio de la liseuse, même sans Wi-Fi. S'utilise entièrement avec les touches. Nécessite votre propre serveur et une liseuse avec son.",
-    "es": "Una continuación de ABS Client de Lee. Descarga audiolibros de un servidor Audiobookshelf y los reproduce en el reproductor del lector, también sin Wi-Fi. Se maneja por completo con los botones. Necesita su propio servidor y un lector con sonido.",
-    "it": "Una continuazione di ABS Client di Lee. Scarica audiolibri da un server Audiobookshelf e li riproduce nel lettore audio del dispositivo, anche senza Wi-Fi. Si usa interamente con i tasti. Richiede un proprio server e un lettore con audio."
+    "sk": "Pokračovanie appky ABS Client od autora Lee. Stiahne audioknihy zo servera Audiobookshelf a prehrá ich v prehrávači čítačky, aj bez Wi-Fi. Vie stiahnuť aj e-knihy a otvoriť ich v čítačke. Celá sa dá ovládať tlačidlami. Potrebuje vlastný server a čítačku so zvukom.",
+    "cs": "Pokračování aplikace ABS Client od autora Lee. Stáhne audioknihy ze serveru Audiobookshelf a přehraje je v přehrávači čtečky, i bez Wi-Fi. Umí stáhnout i e-knihy a otevřít je ve čtečce. Celá se dá ovládat tlačítky. Potřebuje vlastní server a čtečku se zvukem.",
+    "en": "A continuation of ABS Client by Lee. Downloads audiobooks from an Audiobookshelf server and plays them in the reader's own player, also without Wi-Fi. It can also download e-books and open them in the reader. Works with the keys alone. Needs your own server and a reader with audio.",
+    "de": "Eine Fortführung von ABS Client von Lee. Lädt Hörbücher von einem Audiobookshelf-Server und spielt sie im Player des Readers ab, auch ohne WLAN. Lädt auch E-Books und öffnet sie im Reader. Lässt sich ganz mit den Tasten bedienen. Braucht einen eigenen Server und einen Reader mit Ton.",
+    "pl": "Kontynuacja aplikacji ABS Client autorstwa Lee. Pobiera audiobooki z serwera Audiobookshelf i odtwarza je w odtwarzaczu czytnika, także bez Wi-Fi. Pobiera też e-booki i otwiera je w czytniku. Można ją w całości obsługiwać przyciskami. Wymaga własnego serwera i czytnika z dźwiękiem.",
+    "fr": "Une suite d'ABS Client de Lee. Télécharge les livres audio d'un serveur Audiobookshelf et les lit dans le lecteur audio de la liseuse, même sans Wi-Fi. Télécharge aussi les e-books et les ouvre dans la liseuse. S'utilise entièrement avec les touches. Nécessite votre propre serveur et une liseuse avec son.",
+    "es": "Una continuación de ABS Client de Lee. Descarga audiolibros de un servidor Audiobookshelf y los reproduce en el reproductor del lector, también sin Wi-Fi. También descarga e-books y los abre en el lector. Se maneja por completo con los botones. Necesita su propio servidor y un lector con sonido.",
+    "it": "Una continuazione di ABS Client di Lee. Scarica audiolibri da un server Audiobookshelf e li riproduce nel lettore audio del dispositivo, anche senza Wi-Fi. Scarica anche gli e-book e li apre nel lettore. Si usa interamente con i tasti. Richiede un proprio server e un lettore con audio."
    },
    "main": "applications/AudioPocketShelf/audiopocketshelf",
    "tested": [],
