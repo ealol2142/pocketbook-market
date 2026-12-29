@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612291400,
+ "serial": 202612291403,
  "version": "2026.12.16",
  "apps": [
   {
@@ -2014,14 +2014,14 @@
     "it": "Doom sul lettore, servono i dati del gioco"
    },
    "description": {
-    "sk": "Bez dát hry sa nespustí: súbor WAD, napríklad doom1.wad z voľne šíriteľnej ukážky alebo doom2.wad z kúpenej hry, dajte cez počítač do priečinka applications/pbdoom. Názov musí byť malými písmenami. Ovláda sa len dotykom. Ak je obraz pomalý, skúste v ponuke iné Render. Po anglicky.",
-    "cs": "Bez dat hry se nespustí: soubor WAD, například doom1.wad z volně šiřitelné ukázky nebo doom2.wad z koupené hry, dejte přes počítač do složky applications/pbdoom. Název musí být malými písmeny. Ovládá se jen dotykem. Je-li obraz pomalý, zkuste v nabídce jiné Render. Anglicky.",
-    "en": "Does not start without the game data: copy a WAD file on a computer into the folder applications/pbdoom, such as doom1.wad of the free shareware or doom2.wad of a bought game. The name must be in lower case. Played by touch only. If the picture is slow, try another Render in the menu. In English.",
-    "de": "Startet nicht ohne Spieldaten: Legen Sie am Computer eine WAD-Datei in den Ordner applications/pbdoom, etwa doom1.wad der freien Shareware oder doom2.wad eines gekauften Spiels. Der Name muss klein geschrieben sein. Nur mit Touch spielbar. Ist das Bild langsam, hilft ein anderes Render im Menü. Auf Englisch.",
-    "pl": "Bez danych gry się nie uruchomi: skopiuj na komputerze plik WAD do folderu applications/pbdoom, na przykład doom1.wad z darmowej wersji shareware lub doom2.wad z kupionej gry. Nazwa musi być małymi literami. Sterowanie tylko dotykiem. Jeśli obraz jest wolny, wybierz w menu inny Render. Po angielsku.",
-    "fr": "Ne démarre pas sans les données du jeu : copiez depuis un ordinateur un fichier WAD dans applications/pbdoom, comme doom1.wad de la version shareware gratuite ou doom2.wad d’un jeu acheté. Nom en minuscules. Se joue uniquement au toucher. Si l’image est lente, essayez un autre Render dans le menu. En anglais.",
-    "es": "No arranca sin los datos del juego: copie desde un ordenador un archivo WAD en applications/pbdoom, como doom1.wad de la versión shareware gratuita o doom2.wad de un juego comprado. El nombre debe ir en minúsculas. Solo se juega con el tacto. Si la imagen va lenta, pruebe otro Render en el menú. En inglés.",
-    "it": "Non si avvia senza i dati del gioco: copi da un computer un file WAD in applications/pbdoom, come doom1.wad della versione shareware gratuita o doom2.wad di un gioco acquistato. Il nome va in minuscolo. Si gioca solo con il tocco. Se l’immagine è lenta, provi un altro Render nel menu. In inglese."
+    "sk": "Na PB634 (firmvér 6.10) funguje len ponuka, po spustení hry appka spadne. Bez dát hry sa nespustí: súbor WAD, napríklad doom1.wad z voľne šíriteľnej ukážky alebo doom2.wad z kúpenej hry, dajte cez počítač do priečinka applications/pbdoom. Názov musí byť malými písmenami. Ovláda sa len dotykom. Ak je obraz pomalý, skúste v ponuke iné Render. Po anglicky.",
+    "cs": "Na PB634 (firmware 6.10) funguje jen nabídka, po spuštění hry aplikace spadne. Bez dat hry se nespustí: soubor WAD, například doom1.wad z volně šiřitelné ukázky nebo doom2.wad z koupené hry, dejte přes počítač do složky applications/pbdoom. Název musí být malými písmeny. Ovládá se jen dotykem. Je-li obraz pomalý, zkuste v nabídce jiné Render. Anglicky.",
+    "en": "On the PB634 (firmware 6.10) only the menu works, the app crashes when a game starts. Does not start without the game data: copy a WAD file on a computer into the folder applications/pbdoom, such as doom1.wad of the free shareware or doom2.wad of a bought game. The name must be in lower case. Played by touch only. If the picture is slow, try another Render in the menu. In English.",
+    "de": "Auf dem PB634 (Firmware 6.10) geht nur das Menü, beim Spielstart stürzt die App ab. Startet nicht ohne Spieldaten: Legen Sie am Computer eine WAD-Datei in den Ordner applications/pbdoom, etwa doom1.wad der freien Shareware oder doom2.wad eines gekauften Spiels. Der Name muss klein geschrieben sein. Nur mit Touch spielbar. Ist das Bild langsam, hilft ein anderes Render im Menü. Auf Englisch.",
+    "pl": "Na PB634 (oprogramowanie 6.10) działa tylko menu, po starcie gry aplikacja się zamyka. Bez danych gry się nie uruchomi: skopiuj na komputerze plik WAD do folderu applications/pbdoom, na przykład doom1.wad z darmowej wersji shareware lub doom2.wad z kupionej gry. Nazwa musi być małymi literami. Sterowanie tylko dotykiem. Jeśli obraz jest wolny, wybierz w menu inny Render. Po angielsku.",
+    "fr": "Sur la PB634 (firmware 6.10), seul le menu marche, l’appli plante au lancement d’une partie. Ne démarre pas sans les données du jeu : copiez depuis un ordinateur un fichier WAD dans applications/pbdoom, comme doom1.wad de la version shareware gratuite ou doom2.wad d’un jeu acheté. Nom en minuscules. Se joue uniquement au toucher. Si l’image est lente, essayez un autre Render dans le menu. En anglais.",
+    "es": "En el PB634 (firmware 6.10) solo funciona el menú; la app se cierra al empezar una partida. No arranca sin los datos del juego: copie desde un ordenador un archivo WAD en applications/pbdoom, como doom1.wad de la versión shareware gratuita o doom2.wad de un juego comprado. El nombre debe ir en minúsculas. Solo se juega con el tacto. Si la imagen va lenta, pruebe otro Render en el menú. En inglés.",
+    "it": "Sul PB634 (firmware 6.10) funziona solo il menu, l’app si chiude all’avvio di una partita. Non si avvia senza i dati del gioco: copi da un computer un file WAD in applications/pbdoom, come doom1.wad della versione shareware gratuita o doom2.wad di un gioco acquistato. Il nome va in minuscolo. Si gioca solo con il tocco. Se l’immagine è lenta, provi un altro Render nel menu. In inglese."
    },
    "main": "applications/pbdoom/game.app",
    "tested": [],
