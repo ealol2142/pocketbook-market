@@ -11,6 +11,9 @@ icon can be added to that branch later, the robot takes them over. Only the owne
 To withdraw an application that is not signed yet, take it out of that list.
 
 ## Adding or changing an application
+Whenever a catalogue is prepared, go through the open issues first. What they say about an application in it (a model or
+firmware where it fails, a mistake in the texts) belongs in `catalog/apps`; then close those issues.
+
 1. Edit `catalog/apps/<id>.json` and add the icon `catalog/icons/<id>.png` (100 × 100 points, gray). An application that
    has an icon of its own keeps it; otherwise draw one with lines as thick as in the menu of PocketBook
    (`tools/make_app_icons.py`). Pictures of the application are optional: `catalog/shots/<id>-1.png` to `-9.png`, upright
