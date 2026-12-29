@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612291403,
+ "serial": 202612291423,
  "version": "2026.12.16",
  "apps": [
   {
@@ -1027,7 +1027,7 @@
   },
   {
    "id": "inkcommander",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "category": "tools",
    "license": "GPL-3.0",
    "author": "misko903",
@@ -1046,14 +1046,14 @@
     "it": "Gestore di file a due pannelli"
    },
    "description": {
-    "sk": "Skúšobná verzia, na PB634 beží. Či presunutej knihe ostane strana a záložky, zatiaľ nie je overené, preto to skúste najprv na kópii. Čítačka sa drží naležato. Súbory kopíruje, presúva, premenúva a maže do koša, z ktorého sa dajú vrátiť. Hľadá podľa názvu vo všetkých priečinkoch a triedi podľa názvu, dátumu, veľkosti a typu. Priečinok system sa v nej nedá meniť. Pred odstránením appky vyprázdnite kôš.",
-    "cs": "Zkušební verze, na PB634 běží. Jestli přesunuté knize zůstane strana a záložky, zatím není ověřeno, proto to zkuste nejdřív na kopii. Čtečka se drží naležato. Soubory kopíruje, přesouvá, přejmenovává a maže do koše, ze kterého jdou vrátit. Hledá podle názvu ve všech složkách a řadí podle názvu, data, velikosti a typu. Složka system se v ní nedá měnit. Před odebráním aplikace vyprázdněte koš.",
-    "en": "Test version, runs on the PB634. Whether a moved book keeps its page and bookmarks has not been checked yet, so try that on a copy first. The reader is held sideways. Copies, moves and renames files and deletes them to a trash, from which they can be brought back. Searches by name in all folders and sorts by name, date, size and type. The folder system cannot be changed in it. Empty the trash before you remove the app.",
-    "de": "Testversion, läuft auf dem PB634. Ob ein verschobenes Buch Seite und Lesezeichen behält, ist noch nicht geprüft; probieren Sie das zuerst mit einer Kopie. Der Reader wird quer gehalten. Kopiert, verschiebt und benennt Dateien um und löscht sie in einen Papierkorb, aus dem sie zurückgeholt werden können. Sucht nach Namen in allen Ordnern und sortiert nach Name, Datum, Größe und Typ. Der Ordner system lässt sich darin nicht ändern. Leeren Sie den Papierkorb, bevor Sie die App entfernen.",
-    "pl": "Wersja testowa, działa na PB634. Nie sprawdzono jeszcze, czy przeniesiona książka zachowuje stronę i zakładki, więc najpierw wypróbuj to na kopii. Czytnik trzyma się poziomo. Kopiuje, przenosi i zmienia nazwy plików, a usunięte trafiają do kosza, skąd można je przywrócić. Szuka po nazwie we wszystkich folderach i sortuje według nazwy, daty, rozmiaru i typu. Folderu system nie można w niej zmieniać. Przed usunięciem aplikacji opróżnij kosz.",
-    "fr": "Version de test, fonctionne sur la PB634. On n’a pas encore vérifié si un livre déplacé garde sa page et ses signets : essayez d’abord avec une copie. La liseuse se tient à l’horizontale. Copie, déplace et renomme les fichiers, et les supprime vers une corbeille d’où ils peuvent être restaurés. Recherche par nom dans tous les dossiers et trie par nom, date, taille et type. Le dossier system n’y est pas modifiable. Videz la corbeille avant de retirer l’application.",
-    "es": "Versión de prueba, funciona en el PB634. Aún no se ha comprobado si un libro movido conserva la página y los marcadores; pruébalo primero con una copia. El lector se sostiene en horizontal. Copia, mueve y renombra archivos y los elimina a una papelera, de donde se pueden recuperar. Busca por nombre en todas las carpetas y ordena por nombre, fecha, tamaño y tipo. La carpeta system no se puede modificar. Vacía la papelera antes de quitar la aplicación.",
-    "it": "Versione di prova, funziona sul PB634. Non è ancora verificato se un libro spostato conserva pagina e segnalibri: prova prima con una copia. Il lettore si tiene in orizzontale. Copia, sposta e rinomina i file e li elimina in un cestino da cui si possono recuperare. Cerca per nome in tutte le cartelle e ordina per nome, data, dimensione e tipo. La cartella system non si può modificare. Svuota il cestino prima di rimuovere l’app."
+    "sk": "Skúšobná verzia, na PB634 beží. Či presunutej alebo premenovanej knihe ostane strana a záložky, zatiaľ nie je overené, preto to skúste najprv na kópii. Dva panely vedľa seba naležato, nad sebou nastojato, alebo len jeden panel. Súbory kopíruje, presúva, premenúva a maže do koša, z ktorého sa dajú vrátiť. Hľadá podľa názvu vo všetkých priečinkoch a triedi podľa názvu, dátumu, veľkosti a typu. Obľúbené priečinky, prehľad obsadeného miesta a premenovanie viacerých súborov naraz. Priečinok system sa v nej nedá meniť. Pred odstránením appky vyprázdnite kôš.",
+    "cs": "Zkušební verze, na PB634 běží. Jestli přesunuté nebo přejmenované knize zůstane strana a záložky, zatím není ověřeno, proto to zkuste nejdřív na kopii. Dva panely vedle sebe naležato, nad sebou nastojato, nebo jen jeden panel. Soubory kopíruje, přesouvá, přejmenovává a maže do koše, ze kterého jdou vrátit. Hledá podle názvu ve všech složkách a řadí podle názvu, data, velikosti a typu. Oblíbené složky, přehled obsazeného místa a přejmenování více souborů najednou. Složka system se v ní nedá měnit. Před odebráním aplikace vyprázdněte koš.",
+    "en": "Test version, runs on the PB634. Whether a moved or renamed book keeps its page and bookmarks has not been checked yet, so try that on a copy first. Two panels side by side with the reader held sideways, one above the other upright, or a single panel. Copies, moves and renames files and deletes them to a trash, from which they can be brought back. Searches by name in all folders and sorts by name, date, size and type. Favorite folders, an overview of the used space and renaming of many files at once. The folder system cannot be changed in it. Empty the trash before you remove the app.",
+    "de": "Testversion, läuft auf dem PB634. Ob ein verschobenes oder umbenanntes Buch Seite und Lesezeichen behält, ist noch nicht geprüft; probieren Sie das zuerst mit einer Kopie. Zwei Fenster nebeneinander im Querformat, übereinander im Hochformat oder nur ein Fenster. Kopiert, verschiebt und benennt Dateien um und löscht sie in einen Papierkorb, aus dem sie zurückgeholt werden können. Sucht nach Namen in allen Ordnern und sortiert nach Name, Datum, Größe und Typ. Lieblingsordner, Übersicht des belegten Platzes und Umbenennen vieler Dateien auf einmal. Der Ordner system lässt sich darin nicht ändern. Leeren Sie den Papierkorb, bevor Sie die App entfernen.",
+    "pl": "Wersja testowa, działa na PB634. Nie sprawdzono jeszcze, czy przeniesiona lub przemianowana książka zachowuje stronę i zakładki, więc najpierw wypróbuj to na kopii. Dwa panele obok siebie w poziomie, jeden nad drugim w pionie albo tylko jeden panel. Kopiuje, przenosi i zmienia nazwy plików, a usunięte trafiają do kosza, skąd można je przywrócić. Szuka po nazwie we wszystkich folderach i sortuje według nazwy, daty, rozmiaru i typu. Ulubione foldery, przegląd zajętego miejsca i zmiana nazw wielu plików naraz. Folderu system nie można w niej zmieniać. Przed usunięciem aplikacji opróżnij kosz.",
+    "fr": "Version de test, fonctionne sur la PB634. On n’a pas encore vérifié si un livre déplacé ou renommé garde sa page et ses signets : essayez d’abord avec une copie. Deux volets côte à côte à l’horizontale, l’un au-dessus de l’autre à la verticale, ou un seul volet. Copie, déplace et renomme les fichiers, et les supprime vers une corbeille d’où ils peuvent être restaurés. Recherche par nom dans tous les dossiers et trie par nom, date, taille et type. Dossiers favoris, aperçu de l’espace occupé et renommage de plusieurs fichiers à la fois. Le dossier system n’y est pas modifiable. Videz la corbeille avant de retirer l’application.",
+    "es": "Versión de prueba, funciona en el PB634. Aún no se ha comprobado si un libro movido o renombrado conserva la página y los marcadores; pruébalo primero con una copia. Dos paneles uno al lado del otro en horizontal, uno encima del otro en vertical, o un solo panel. Copia, mueve y renombra archivos y los elimina a una papelera, de donde se pueden recuperar. Busca por nombre en todas las carpetas y ordena por nombre, fecha, tamaño y tipo. Carpetas favoritas, resumen del espacio ocupado y cambio de nombre de muchos archivos a la vez. La carpeta system no se puede modificar. Vacía la papelera antes de quitar la aplicación.",
+    "it": "Versione di prova, funziona sul PB634. Non è ancora verificato se un libro spostato o rinominato conserva pagina e segnalibri: prova prima con una copia. Due pannelli affiancati in orizzontale, uno sopra l’altro in verticale, o un solo pannello. Copia, sposta e rinomina i file e li elimina in un cestino da cui si possono recuperare. Cerca per nome in tutte le cartelle e ordina per nome, data, dimensione e tipo. Cartelle preferite, panoramica dello spazio occupato e rinomina di molti file insieme. La cartella system non si può modificare. Svuota il cestino prima di rimuovere l’app."
    },
    "main": "applications/inkcommander/inkcommander",
    "tested": [
@@ -1081,43 +1081,43 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/ink-commander/releases/download/v0.2.0/ink-commander-pocketbook.zip",
+     "url": "https://github.com/misko903/ink-commander/releases/download/v0.3.0/ink-commander-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 499775,
-     "sha256": "5d89adc76f66a2439b41b5a1dcbcfdf8d0f23b0a8bf4f117b45e9fd7feef4ea6"
+     "size": 561329,
+     "sha256": "235096fd5e0fdee9505439d803814b942fd280679fc61d817ce4bd5fac9cddfa"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/misko903/ink-commander/releases/download/v0.2.0/ink-commander-pocketbook.zip",
+     "url": "https://github.com/misko903/ink-commander/releases/download/v0.3.0/ink-commander-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 499775,
-     "sha256": "5d89adc76f66a2439b41b5a1dcbcfdf8d0f23b0a8bf4f117b45e9fd7feef4ea6"
+     "size": 561329,
+     "sha256": "235096fd5e0fdee9505439d803814b942fd280679fc61d817ce4bd5fac9cddfa"
     }
    ],
    "data": [
     "system/config/ink-commander"
    ],
    "news": {
-    "sk": "Hľadanie podľa časti názvu vo všetkých priečinkoch, triedenie panelov podľa názvu, dátumu, veľkosti a typu.",
-    "cs": "Hledání podle části názvu ve všech složkách, řazení panelů podle názvu, data, velikosti a typu.",
-    "en": "Search by a part of the name in all folders, panels sorted by name, date, size or type.",
-    "de": "Suche nach einem Teil des Namens in allen Ordnern, Fenster sortiert nach Name, Datum, Größe oder Typ.",
-    "pl": "Szukanie po części nazwy we wszystkich folderach, sortowanie paneli według nazwy, daty, rozmiaru i typu.",
-    "fr": "Recherche par partie du nom dans tous les dossiers, volets triés par nom, date, taille ou type.",
-    "es": "Búsqueda por parte del nombre en todas las carpetas, paneles ordenados por nombre, fecha, tamaño o tipo.",
-    "it": "Ricerca per parte del nome in tutte le cartelle, pannelli ordinati per nome, data, dimensione o tipo."
+    "sk": "Nižšie tlačidlá, panely nad sebou alebo jeden panel, obľúbené priečinky, čo zaberá miesto, premenovanie viacerých súborov naraz.",
+    "cs": "Nižší tlačítka, panely nad sebou nebo jeden panel, oblíbené složky, co zabírá místo, přejmenování více souborů najednou.",
+    "en": "Lower buttons, panels one above the other or a single one, favorite folders, what takes up space, renaming many files at once.",
+    "de": "Niedrigere Tasten, Fenster übereinander oder nur eines, Lieblingsordner, was Platz belegt, viele Dateien auf einmal umbenennen.",
+    "pl": "Niższe przyciski, panele jeden nad drugim lub jeden panel, ulubione foldery, co zajmuje miejsce, zmiana nazw wielu plików naraz.",
+    "fr": "Boutons plus bas, volets l’un au-dessus de l’autre ou un seul, dossiers favoris, ce qui prend de la place, renommage de plusieurs fichiers.",
+    "es": "Botones más bajos, paneles uno encima del otro o uno solo, carpetas favoritas, qué ocupa espacio, cambiar el nombre de muchos archivos.",
+    "it": "Pulsanti più bassi, pannelli uno sopra l’altro o uno solo, cartelle preferite, cosa occupa spazio, rinomina di molti file insieme."
    },
    "icon": "eNrtmT0OgzAMhXuDTj0NKxcpUy9QdcxW9RzhnIQidUBxEufPBKjem+1+KomfbZhnCIKgs8mMH16jKQxepS8x6cLgVSqapgqDrbTuFVZHGenBVppijktRRnowGGCAcTSGY6k/C/UzkoLdNO23UD8jKXgfhhmJifLPKiEYd/ekDE1nBi3PMKM9+/iHmzpGliQYkb+R4Vfh31mOY5i8M2a2X2mGYUF0uV8FGdNgQ3SxXzHPnEBojsy9Mo8Fcp+2vbssRKo+OIhYDTIQuToPQwS9JAjJYkT2vveNFGMJI773eUv1cAxn7rD1vAo8qxZnvvfdbVCDDbykgSfWeXtKP3d7lHw/r+21LWaGlH7uzj7y/bx2httxFm0xU7fYDbCr4X0J3pfg7oIBxr8zemb16ykjPdhK2/zbXYtvkJHVzx4bs4IhCILOoi803sK9",
    "shots": [
     {
-     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkcommander-a097d0a4af40.mkp",
-     "sha256": "a097d0a4af405241d506496c41c8806222a4614fe9b951a1ab29823f5c949008"
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkcommander-8c2ce15ed616.mkp",
+     "sha256": "8c2ce15ed6162b1a831c78156a84898227a252195dfef4aa52c2c589c11d1868"
     },
     {
-     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkcommander-743358e2a7b4.mkp",
-     "sha256": "743358e2a7b4cae86b470c27a3836c145df321f0a83d688fd9fa358542fb7a89"
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkcommander-fb8b13194a61.mkp",
+     "sha256": "fb8b13194a619e58959a6ed61c884bbd0767fd2fd9ffa22bd9996489ecd470f3"
     }
    ]
   },
