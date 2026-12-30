@@ -1,6 +1,6 @@
 {
   "id": "audiopocketshelf",
-  "version": "1.3.0",
+  "version": "1.4.1",
   "category": "audio",
   "license": "MIT",
   "author": "leelynne, misko903",
@@ -52,13 +52,13 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.3.0/audiopocketshelf.zip",
+      "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.4.1/audiopocketshelf.zip",
       "kind": "zip",
       "to": ""
     },
     {
       "platform": "rk3566",
-      "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.3.0/audiopocketshelf.zip",
+      "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.4.1/audiopocketshelf.zip",
       "kind": "zip",
       "to": ""
     }

@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612291630,
+ "serial": 202612302102,
  "version": "2026.12.16",
  "apps": [
   {
@@ -67,7 +67,7 @@
   },
   {
    "id": "audiopocketshelf",
-   "version": "1.3.0",
+   "version": "1.4.1",
    "category": "audio",
    "license": "MIT",
    "author": "leelynne, misko903",
@@ -119,19 +119,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.3.0/audiopocketshelf.zip",
+     "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.4.1/audiopocketshelf.zip",
      "kind": "zip",
      "to": "",
-     "size": 1471501,
-     "sha256": "2ac26d4ceb45cd61bca4676e1b71a20d8702ad52d5444336acbf23e22f209697"
+     "size": 1481999,
+     "sha256": "b29536a838b9d0988161d51a44f5b6b8598833b83714a70ad2fc94759c0e2220"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.3.0/audiopocketshelf.zip",
+     "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.4.1/audiopocketshelf.zip",
      "kind": "zip",
      "to": "",
-     "size": 1471501,
-     "sha256": "2ac26d4ceb45cd61bca4676e1b71a20d8702ad52d5444336acbf23e22f209697"
+     "size": 1481999,
+     "sha256": "b29536a838b9d0988161d51a44f5b6b8598833b83714a70ad2fc94759c0e2220"
     }
    ],
    "data": [
@@ -1190,7 +1190,7 @@
   },
   {
    "id": "inkshelf",
-   "version": "1.3.2",
+   "version": "1.4.0",
    "category": "library",
    "license": "MIT",
    "author": "N-Combinator",
@@ -1235,19 +1235,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.3.2/inkshelf-v1.3.2-b288.zip",
+     "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.4.0/inkshelf-v1.4.0-b288.zip",
      "kind": "zip",
      "to": "applications/",
-     "size": 38057,
-     "sha256": "17b451397db5de884aad62a2840e7eada9145a2e56361a7da967c21371bdc0d2"
+     "size": 42953,
+     "sha256": "aeb7d558d2ec37e44960c46249096e20de4eb9b9090b3d68a0c3e6d51888330d"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.3.2/inkshelf-v1.3.2-rk3566.zip",
+     "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.4.0/inkshelf-v1.4.0-rk3566.zip",
      "kind": "zip",
      "to": "applications/",
-     "size": 44649,
-     "sha256": "eb0b26fb40837787c56515b379a9cf4f2c981c8197a5a7f232113a8285d11777"
+     "size": 50316,
+     "sha256": "e7c9be71c7261ccdbae14c1c19df5769c1ed8aeea47045866f0a17a68129a517"
     }
    ],
    "data": [
@@ -1598,7 +1598,7 @@
   },
   {
    "id": "market",
-   "version": "0.6.1",
+   "version": "0.6.9",
    "category": "system",
    "license": "GPL-3.0",
    "author": "misko903",
@@ -1644,19 +1644,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.6.1/market-pocketbook.zip",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.6.9/market-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 1384936,
-     "sha256": "66b17279d022029ea4c41d5a7f11118f94861eb4ae6a495382c40ad66b3dbbb6"
+     "size": 1527506,
+     "sha256": "de355ffc87a6bcc372697cf87a5f4d1653d6997e64c6f8476efe5fad8d5948a5"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.6.1/market-pocketbook.zip",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.6.9/market-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 1384936,
-     "sha256": "66b17279d022029ea4c41d5a7f11118f94861eb4ae6a495382c40ad66b3dbbb6"
+     "size": 1527506,
+     "sha256": "de355ffc87a6bcc372697cf87a5f4d1653d6997e64c6f8476efe5fad8d5948a5"
     }
    ],
    "icon": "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"
@@ -2195,7 +2195,7 @@
   },
   {
    "id": "pocketbook-statistics",
-   "version": "2.1.1",
+   "version": "2.2.0",
    "category": "reading",
    "license": "MIT",
    "author": "winst0niuss",
@@ -2268,13 +2268,13 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/winst0niuss/pocketbook-statistics/releases/download/v2.1.1/PocketBookStatistics.zip",
+     "url": "https://github.com/winst0niuss/pocketbook-statistics/releases/download/v2.2.0/PocketBookStatistics.zip",
      "kind": "zip",
      "to": "applications/",
      "min_firmware": "6.10",
      "max_firmware": "6.10",
-     "size": 696602,
-     "sha256": "bfa5a8a891b1d29c67cc29687fe299fcffde6566afd40a42456da073b9e17e5f"
+     "size": 708623,
+     "sha256": "5ee62e5b3fd5e34758e4cd90e1c6e7f40991faff3d8442f42c95c8e00070ea70"
     }
    ],
    "data": [
@@ -2588,7 +2588,7 @@
   },
   {
    "id": "pokopds",
-   "version": "0.1.0",
+   "version": "0.2.1",
    "category": "library",
    "license": "AGPL-3.0",
    "author": "realcnbs",
@@ -2635,19 +2635,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/realcnbs/PokOPDS/releases/download/v0.1.0/PokOPDS-0.1.0.zip",
+     "url": "https://github.com/realcnbs/PokOPDS/releases/download/v0.2.1/PokOPDS-0.2.1.zip",
      "kind": "zip",
      "to": "",
-     "size": 65378672,
-     "sha256": "e390d20d7e19bac4df55996242910e5109bdbe3fd09d9beb04ac2733c0297f5b"
+     "size": 65408920,
+     "sha256": "559c0626e18165b3db06dbf0f81b6cb4a86aba84ce08514ca062a8d52faf3fe0"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/realcnbs/PokOPDS/releases/download/v0.1.0/PokOPDS-0.1.0.zip",
+     "url": "https://github.com/realcnbs/PokOPDS/releases/download/v0.2.1/PokOPDS-0.2.1.zip",
      "kind": "zip",
      "to": "",
-     "size": 65378672,
-     "sha256": "e390d20d7e19bac4df55996242910e5109bdbe3fd09d9beb04ac2733c0297f5b"
+     "size": 65408920,
+     "sha256": "559c0626e18165b3db06dbf0f81b6cb4a86aba84ce08514ca062a8d52faf3fe0"
     }
    ],
    "data": [

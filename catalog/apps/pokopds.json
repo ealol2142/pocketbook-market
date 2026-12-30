@@ -1,6 +1,6 @@
 {
   "id": "pokopds",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "category": "library",
   "license": "AGPL-3.0",
   "author": "realcnbs",
@@ -47,13 +47,13 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/realcnbs/PokOPDS/releases/download/v0.1.0/PokOPDS-0.1.0.zip",
+      "url": "https://github.com/realcnbs/PokOPDS/releases/download/v0.2.1/PokOPDS-0.2.1.zip",
       "kind": "zip",
       "to": ""
     },
     {
       "platform": "rk3566",
-      "url": "https://github.com/realcnbs/PokOPDS/releases/download/v0.1.0/PokOPDS-0.1.0.zip",
+      "url": "https://github.com/realcnbs/PokOPDS/releases/download/v0.2.1/PokOPDS-0.2.1.zip",
       "kind": "zip",
       "to": ""
     }

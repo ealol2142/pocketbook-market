@@ -1,6 +1,6 @@
 {
   "id": "pocketbook-statistics",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "category": "reading",
   "license": "MIT",
   "author": "winst0niuss",
@@ -73,7 +73,7 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/winst0niuss/pocketbook-statistics/releases/download/v2.1.1/PocketBookStatistics.zip",
+      "url": "https://github.com/winst0niuss/pocketbook-statistics/releases/download/v2.2.0/PocketBookStatistics.zip",
       "kind": "zip",
       "to": "applications/",
       "min_firmware": "6.10",
