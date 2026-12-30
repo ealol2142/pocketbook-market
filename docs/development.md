@@ -13,6 +13,8 @@ To withdraw an application that is not signed yet, take it out of that list.
 ## Adding or changing an application
 Whenever a catalogue is prepared, go through the open issues first. What they say about an application in it (a model or
 firmware where it fails, a mistake in the texts) belongs in `catalog/apps`; then close those issues.
+The catalogue only says whether an application runs and on which model and firmware. A fault of somebody else's
+application is a matter for its author: report it in that repository, with the consent of the owner, and link it in ours.
 
 1. Edit `catalog/apps/<id>.json` and add the icon `catalog/icons/<id>.png` (100 × 100 points, gray). An application that
    has an icon of its own keeps it; otherwise draw one with lines as thick as in the menu of PocketBook
